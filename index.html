@@ -946,6 +946,16 @@ textarea.pf-input.pf-about { min-height:110px; }
 .job-acc a { color:#000; text-decoration:underline; }
 .ob-show { display:flex; align-items:center; gap:10px; margin-top:14px; font-size:15px; font-weight:700; color:#000; }
 .ob-show input { width:22px; height:22px; accent-color:#ea580c; }
+.chip.cat { font-weight:800; border:2px solid #000; color:#000; }
+.chip.cat.active { background:#fdba74; }
+.drawer-cat { grid-column:1 / -1; flex-basis:100%; width:100%; margin-top:10px; font-size:13px; font-weight:800; color:#000; }
+.rate-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:12px; }
+.rate-l { font-size:13px; font-weight:800; color:#000; margin-top:4px; }
+.rate-btn { width:46px; height:46px; font-size:26px; line-height:1; background:#fff; color:#000; border:2px solid #000; border-radius:12px; cursor:pointer; }
+.rate-btn.on { background:#fde047; }
+.ob-lang { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:14px; }
+.ob-lang-btn { padding:9px 4px; font:inherit; font-size:14px; font-weight:700; background:#fff; color:#000; border:2px solid #000; border-radius:12px; cursor:pointer; }
+.ob-lang-btn.active { background:#fdba74; box-shadow:0 2px 0 #000; }
 </style>
 </head>
 <body>
@@ -979,6 +989,7 @@ textarea.pf-input.pf-about { min-height:110px; }
     <!-- 1. होम स्क्रीन -->
     <section id="screen-home" class="screen active">
 <div id="my-need-card"></div>
+      <div class="filter-scroll" id="home-cat-filters"></div>
       <div class="filter-scroll" id="home-skill-filters">
         <button type="button" class="chip active" data-skill="सभी" data-i18n="skillAll">सभी काम</button>
         <button type="button" class="chip" data-skill="राजमिस्त्री" data-i18n="skillMason">राजमिस्त्री</button>
@@ -1119,6 +1130,8 @@ textarea.pf-input.pf-about { min-height:110px; }
 
 <!-- स्टेप 1: मोबाइल नंबर + पासवर्ड -->
 <section class="ob-step" id="ob-auth">
+<div class="pf-label" style="margin-top:0;">🌐 <span data-i18n="langMenuTitle">भाषा चुनें</span></div>
+<div class="ob-lang" id="ob-lang"></div>
 <div class="ob-title" id="ob-auth-title"></div>
 <div class="ob-sub" data-i18n="obSub">मोबाइल नंबर और पासवर्ड डालें</div>
 <label class="pf-label" for="ob-phone" data-i18n="obPhone">मोबाइल नंबर</label>
@@ -1160,6 +1173,8 @@ textarea.pf-input.pf-about { min-height:110px; }
 <section class="ob-step" id="ob-customer" hidden>
 <div class="ob-title" data-i18n="obCustTitle">आप क्या काम करवाना चाहते हैं?</div>
 <div class="ob-sub" data-i18n="obCustSub">अपना काम यहाँ लिखें</div>
+<label class="pf-label" for="ob-cname" data-i18n="profileName">नाम</label>
+<input class="pf-input" id="ob-cname" type="text" maxlength="40">
 <textarea class="pf-input" id="ob-need-text" rows="4" maxlength="200" style="resize:none;"></textarea>
 <div class="ob-err" id="ob-need-err"></div>
 <button type="button" class="btn btn-primary btn-block" id="ob-need-btn" data-i18n="obNext" style="margin-top:10px;">आगे बढ़ें →</button>
@@ -1173,11 +1188,13 @@ textarea.pf-input.pf-about { min-height:110px; }
 <input class="pf-input" id="wf-name" type="text" maxlength="40">
 <label class="pf-label" for="wf-skill" data-i18n="wfSkill">आपको कौन सा काम आता है? (जैसे: मैं फिटर हूँ)</label>
 <input class="pf-input" id="wf-skill" type="text" maxlength="60" list="work-list" autocomplete="off">
-<datalist id="work-list"><option value="राजमिस्त्री"><option value="लेबर"><option value="टाइल मिस्त्री"><option value="फिटर"><option value="प्लंबर"><option value="इलेक्ट्रीशियन"><option value="पेंटर"><option value="कारपेंटर / बढ़ई"><option value="वेल्डर"><option value="POP / फॉल्स सीलिंग"><option value="वॉटरप्रूफिंग"><option value="सरिया / बार बेंडिंग"><option value="सेंटरिंग / शटरिंग"><option value="ढलाई / कंक्रीट मज़दूर"><option value="खुदाई मज़दूर"><option value="पत्थर / मार्बल / ग्रेनाइट"><option value="ग्लास / एल्युमिनियम"><option value="लोहार / ग्रिल-गेट"><option value="AC / फ्रिज मैकेनिक"><option value="पंप / मोटर मैकेनिक"><option value="फ़र्नीचर / पॉलिश"><option value="छत / टीन शेड"><option value="CCTV / कैमरा"><option value="सफ़ाई / झाड़ू-पोछा"><option value="लोडिंग / अनलोडिंग"><option value="शिफ्टिंग / पैकर्स"><option value="ड्राइवर"><option value="JCB / ट्रैक्टर / क्रेन"><option value="माली / बागवानी"><option value="सिक्योरिटी गार्ड"><option value="रसोइया / कैटरिंग"><option value="अन्य काम"></datalist>
+<datalist id="work-list"><option value="राजमिस्त्री"><option value="लेबर"><option value="टाइल मिस्त्री"><option value="फिटर"><option value="प्लंबर"><option value="इलेक्ट्रीशियन"><option value="पेंटर"><option value="कारपेंटर / बढ़ई"><option value="वेल्डर"><option value="POP / फॉल्स सीलिंग"><option value="वॉटरप्रूफिंग"><option value="सरिया / बार बेंडिंग"><option value="सेंटरिंग / शटरिंग"><option value="ढलाई / कंक्रीट मज़दूर"><option value="खुदाई मज़दूर"><option value="पत्थर / मार्बल / ग्रेनाइट"><option value="ग्लास / एल्युमिनियम"><option value="लोहार / ग्रिल-गेट"><option value="AC / फ्रिज मैकेनिक"><option value="पंप / मोटर मैकेनिक"><option value="फ़र्नीचर / पॉलिश"><option value="छत / टीन शेड"><option value="CCTV / कैमरा"><option value="सफ़ाई / झाड़ू-पोछा"><option value="लोडिंग / अनलोडिंग"><option value="शिफ्टिंग / पैकर्स"><option value="ड्राइवर"><option value="JCB / ट्रैक्टर / क्रेन"><option value="माली / बागवानी"><option value="सिक्योरिटी गार्ड"><option value="रसोइया / कैटरिंग"><option value="प्लास्टर / पुट्टी मिस्त्री"><option value="फ़्लोर घिसाई / पॉलिश"><option value="स्कैफ़ोल्डिंग / भारा वाला"><option value="सड़क / डामर मज़दूर"><option value="ईंट भट्ठा मज़दूर"><option value="बोरवेल / कुआँ खुदाई"><option value="सीवर / नाली / सेप्टिक सफ़ाई"><option value="वॉलपेपर / वॉल पैनल"><option value="शटर / गेट रिपेयर"><option value="इंटीरियर / मॉड्यूलर किचन"><option value="ठेकेदार / सुपरवाइज़र"><option value="सोलर पैनल / इन्वर्टर"><option value="RO / वॉटर प्यूरीफ़ायर"><option value="गीज़र / वॉशिंग मशीन / TV मरम्मत"><option value="लाइनमैन (बिजली लाइन)"><option value="बाइक / कार मैकेनिक"><option value="पंचर वाला"><option value="हैंडपंप / ट्यूबवेल मिस्त्री"><option value="घरेलू मददगार (कामवाली / आया)"><option value="पानी की टंकी सफ़ाई"><option value="पेस्ट कंट्रोल"><option value="सोफ़ा / कारपेट सफ़ाई"><option value="गाड़ी धुलाई"><option value="खेत मज़दूर (बुवाई-कटाई)"><option value="फ़ैक्ट्री हेल्पर / पैकिंग"><option value="गोदाम (वेयरहाउस) मज़दूर"><option value="होटल / ढाबा हेल्पर"><option value="डिलीवरी बॉय"><option value="टेंट / मंडप वाला"><option value="डेकोरेशन / लाइटिंग"><option value="वेटर / कैटरिंग हेल्पर"><option value="DJ / साउंड हेल्पर"><option value="ट्रक ड्राइवर"><option value="ऑटो / ई-रिक्शा ड्राइवर"><option value="ट्रैक्टर ड्राइवर"><option value="अन्य काम"></datalist>
 <label class="pf-label" for="wf-exp" data-i18n="wfExp">काम का अनुभव (कितने साल)</label>
 <input class="pf-input" id="wf-exp" type="tel" inputmode="numeric" maxlength="2">
 <label class="pf-label" for="wf-rate" data-i18n="wfRate">रोज़ की दिहाड़ी / सैलरी (₹)</label>
 <input class="pf-input" id="wf-rate" type="tel" inputmode="numeric" maxlength="6">
+<label class="pf-label" for="wf-city" data-i18n="jfCity">शहर</label>
+<select class="pf-input" id="wf-city"></select>
 <div class="ob-err" id="wf-err"></div>
 <button type="button" class="btn btn-primary btn-block" id="wf-save" data-i18n="wfSave" style="margin-top:10px;">सेव करें और आगे बढ़ें</button>
 </section>
@@ -1258,7 +1275,7 @@ textarea.pf-input.pf-about { min-height:110px; }
           // स्टोरेज उपलब्ध न होने पर शांत रहें
         }
         try {
-          if (/^mb_(role|wtype|need|wprofile|profile|photo)_/.test(key)) cloud.schedule();
+          if (/^mb_(role|wtype|need|wprofile|profile|photo|online)_/.test(key)) cloud.schedule();
         } catch (err) { /* क्लाउड तैयार नहीं */ }
       }
     };
@@ -1330,7 +1347,7 @@ textarea.pf-input.pf-about { min-height:110px; }
         await this.db("PATCH", "users/" + uid, { phone: ph, role, wtype, need: Storage.get("mb_need_" + ph, ""), wprofile: wp, profile: pr });
         if (photo && photo !== this.sentU) { await this.db("PUT", "users/" + uid + "/photo", photo); this.sentU = photo; }
         if (role === "worker" && wp) {
-          await this.db("PATCH", "workers/" + uid, { name: wp.name, skill: mapSkill(wp.skill), city: pr.city || "", rate: wp.rate || "", exp: wp.exp || "", phone: ph, about: pr.about || "", wtype, online: true });
+          await this.db("PATCH", "workers/" + uid, { name: wp.name, skill: mapSkill(wp.skill), city: pr.city || "", rate: wp.rate || "", exp: wp.exp || "", phone: ph, about: pr.about || "", wtype, online: Storage.get("mb_online_" + ph, true) !== false });
           if (photo && photo !== this.sentW) { await this.db("PUT", "workers/" + uid + "/photo", photo); this.sentW = photo; }
         } else if (role) {
           await this.db("DELETE", "workers/" + uid);
@@ -1349,7 +1366,12 @@ textarea.pf-input.pf-about { min-height:110px; }
         if (cloud.s) {
           try {
             const d = await cloud.db("GET", "workers", undefined, 'orderBy="online"&equalTo=true');
-            return Object.keys(d || {}).map((k) => ({ id: k, ...d[k] })).filter((w) => w.online === true);
+            let rt = {};
+            try { rt = (await cloud.db("GET", "ratings")) || {}; } catch (err) { /* नियम न हो तो रेटिंग छोड़ दें */ }
+            return Object.keys(d || {}).map((k) => {
+              const vals = Object.values(rt[k] || {}).map((x) => Number(x.s)).filter((n) => n >= 1 && n <= 5);
+              return { id: k, ...d[k], rCount: vals.length, rAvg: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0, myRate: rt[k] && cloud.s && rt[k][cloud.s.uid] ? Number(rt[k][cloud.s.uid].s) : 0 };
+            }).filter((w) => w.online === true);
           } catch (err) { /* नीचे मोबाइल की कॉपी */ }
         }
         return Storage.get("mb_real_workers", []).filter((w) => w.online === true);
@@ -1425,7 +1447,7 @@ textarea.pf-input.pf-about { min-height:110px; }
         jfErrWage: "रोज़ की दिहाड़ी लिखें", jfErrCity: "शहर चुनें", jobPosted: "काम डाल दिया गया",
         jobPeople: "आदमी चाहिए", jobDaysL: "दिन", jobWageL: "दिहाड़ी", jobIWill: "✋ मैं करूँगा", jobAccepted: "✅ आप तैयार हैं (वापस लें)",
         jobCall: "📞 कॉल करें", jobDelete: "🗑️ काम हटाएँ", jobSure: "पक्का हटाएँ?", jobReady: "तैयार लोग",
-        jobToday: "आज", jobYesterday: "कल", jobDaysAgo: "दिन पहले", jobBy: "डालने वाले", jobCustomer: "ग्राहक", needEdit: "काम बदलें",
+        jobToday: "आज", jobYesterday: "कल", jobDaysAgo: "दिन पहले", jobBy: "डालने वाले", jobCustomer: "ग्राहक", catAll: "सभी श्रेणी", onlineOn: "🟢 आप ऑनलाइन हैं (दबाकर ऑफ़लाइन करें)", onlineOff: "⚪ आप ऑफ़लाइन हैं (दबाकर ऑनलाइन करें)", onlineToastOn: "अब आप ऑनलाइन हैं", onlineToastOff: "अब आप ऑफ़लाइन हैं, ग्राहकों को नहीं दिखेंगे", rateTitle: "रेटिंग दीजिए:", rateThanks: "रेटिंग दे दी, धन्यवाद", rateErr: "रेटिंग नहीं हो सकी", needEdit: "काम बदलें",
         photoHint: "फ़ोटो लगाने / बदलने के लिए दबाएँ", photoSaved: "फ़ोटो सेव हो गई", photoErr: "फ़ोटो नहीं खुल सकी", cropTitle: "फ़ोटो सेट करें", cropHint: "उँगली से सरकाएँ और नीचे स्लाइडर से बड़ा-छोटा करें", cropCancel: "रद्द करें", cropSave: "फ़ोटो लगाएँ", profileAbout: "अपने बारे में कुछ भी लिखें",
         navProfile: "प्रोफ़ाइल व रिडीम",
         drawerSub: "काम, शहर और सेवाएं चुनें",
@@ -1512,7 +1534,7 @@ textarea.pf-input.pf-about { min-height:110px; }
         jfErrWage: "Enter the daily wage", jfErrCity: "Select a city", jobPosted: "Work posted",
         jobPeople: "people needed", jobDaysL: "days", jobWageL: "Daily wage", jobIWill: "✋ I will do it", jobAccepted: "✅ You are ready (withdraw)",
         jobCall: "📞 Call", jobDelete: "🗑️ Delete work", jobSure: "Really delete?", jobReady: "People ready",
-        jobToday: "Today", jobYesterday: "Yesterday", jobDaysAgo: "days ago", jobBy: "Posted by", jobCustomer: "Customer", needEdit: "Change work",
+        jobToday: "Today", jobYesterday: "Yesterday", jobDaysAgo: "days ago", jobBy: "Posted by", jobCustomer: "Customer", catAll: "All categories", onlineOn: "🟢 You are online (tap to go offline)", onlineOff: "⚪ You are offline (tap to go online)", onlineToastOn: "You are online now", onlineToastOff: "You are offline, customers cannot see you", rateTitle: "Rate:", rateThanks: "Thanks for rating", rateErr: "Could not save the rating", needEdit: "Change work",
         photoHint: "Tap to add / change photo", photoSaved: "Photo saved", photoErr: "Could not open the photo", cropTitle: "Adjust photo", cropHint: "Drag to move, use the slider to zoom", cropCancel: "Cancel", cropSave: "Use photo", profileAbout: "Write anything about yourself",
         navProfile: "Profile & Redeem",
         drawerSub: "Choose work, city & services",
@@ -2052,7 +2074,11 @@ textarea.pf-input.pf-about { min-height:110px; }
       },
     };
 
-// ऐप की वर्तमान स्टेट
+// लॉगिन और "क्या करना है" वाली स्क्रीन का अनुवाद (बाकी भाषाओं के लिए)
+    const EXTRA_I18N = {"bn": {"obSub": "আপনার মোবাইল নম্বর ও পাসওয়ার্ড দিন", "obPhone": "মোবাইল নম্বর", "obPass": "পাসওয়ার্ড", "obPass2": "পাসওয়ার্ড আবার দিন", "obShowPw": "পাসওয়ার্ড দেখান", "obSignupTitle": "নতুন অ্যাকাউন্ট খুলুন", "obLoginTitle": "লগইন করুন", "obSignupBtn": "অ্যাকাউন্ট খুলুন", "obLoginBtn": "লগইন", "obToLogin": "আগে থেকেই অ্যাকাউন্ট আছে? লগইন করুন", "obToSignup": "নতুন অ্যাকাউন্ট খুলুন", "obRoleTitle": "আপনি কী করতে চান?", "obRoleSub": "একটি বেছে নিন", "obRoleWorker": "💼 আমি কাজ করতে চাই", "obRoleCustomer": "🏠 আমি কাজ করাতে চাই", "obErrPhone": "১০ সংখ্যার সঠিক মোবাইল নম্বর দিন", "obErrPassLen": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে", "obErrMatch": "দুটি পাসওয়ার্ড মেলেনি", "obErrExists": "এই নম্বর আগে থেকেই আছে, লগইন করুন", "obErrWrong": "নম্বর বা পাসওয়ার্ড ভুল", "obLoading": "লোড হচ্ছে…"}, "te": {"obSub": "మీ మొబైల్ నంబర్ మరియు పాస్‌వర్డ్ ఇవ్వండి", "obPhone": "మొబైల్ నంబర్", "obPass": "పాస్‌వర్డ్", "obPass2": "పాస్‌వర్డ్ మళ్లీ ఇవ్వండి", "obShowPw": "పాస్‌వర్డ్ చూపించు", "obSignupTitle": "కొత్త ఖాతా తెరవండి", "obLoginTitle": "లాగిన్ చేయండి", "obSignupBtn": "ఖాతా తెరవండి", "obLoginBtn": "లాగిన్", "obToLogin": "ఇప్పటికే ఖాతా ఉందా? లాగిన్ చేయండి", "obToSignup": "కొత్త ఖాతా తెరవండి", "obRoleTitle": "మీరు ఏమి చేయాలనుకుంటున్నారు?", "obRoleSub": "ఒకటి ఎంచుకోండి", "obRoleWorker": "💼 నేను పని చేయాలనుకుంటున్నాను", "obRoleCustomer": "🏠 నేను పని చేయించుకోవాలనుకుంటున్నాను", "obErrPhone": "సరైన 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి", "obErrPassLen": "పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి", "obErrMatch": "రెండు పాస్‌వర్డ్‌లు సరిపోలలేదు", "obErrExists": "ఈ నంబర్ ఇప్పటికే ఉంది, లాగిన్ చేయండి", "obErrWrong": "నంబర్ లేదా పాస్‌వర్డ్ తప్పు", "obLoading": "లోడ్ అవుతోంది…"}, "ta": {"obSub": "உங்கள் மொபைல் எண் மற்றும் கடவுச்சொல்லை உள்ளிடுங்கள்", "obPhone": "மொபைல் எண்", "obPass": "கடவுச்சொல்", "obPass2": "கடவுச்சொல்லை மீண்டும் உள்ளிடுங்கள்", "obShowPw": "கடவுச்சொல்லைக் காட்டு", "obSignupTitle": "புதிய கணக்கு உருவாக்குங்கள்", "obLoginTitle": "உள்நுழையுங்கள்", "obSignupBtn": "கணக்கு உருவாக்கு", "obLoginBtn": "உள்நுழை", "obToLogin": "ஏற்கனவே கணக்கு உள்ளதா? உள்நுழையுங்கள்", "obToSignup": "புதிய கணக்கு உருவாக்குங்கள்", "obRoleTitle": "நீங்கள் என்ன செய்ய விரும்புகிறீர்கள்?", "obRoleSub": "ஒன்றைத் தேர்ந்தெடுங்கள்", "obRoleWorker": "💼 நான் வேலை செய்ய விரும்புகிறேன்", "obRoleCustomer": "🏠 நான் வேலை செய்து கொள்ள விரும்புகிறேன்", "obErrPhone": "சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடுங்கள்", "obErrPassLen": "கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்", "obErrMatch": "இரண்டு கடவுச்சொற்களும் பொருந்தவில்லை", "obErrExists": "இந்த எண் ஏற்கனவே உள்ளது, உள்நுழையுங்கள்", "obErrWrong": "எண் அல்லது கடவுச்சொல் தவறு", "obLoading": "ஏற்றுகிறது…"}, "mr": {"obSub": "तुमचा मोबाइल नंबर आणि पासवर्ड टाका", "obPhone": "मोबाइल नंबर", "obPass": "पासवर्ड", "obPass2": "पासवर्ड पुन्हा टाका", "obShowPw": "पासवर्ड दाखवा", "obSignupTitle": "नवीन खाते उघडा", "obLoginTitle": "लॉगिन करा", "obSignupBtn": "खाते उघडा", "obLoginBtn": "लॉगिन", "obToLogin": "आधीच खाते आहे? लॉगिन करा", "obToSignup": "नवीन खाते उघडा", "obRoleTitle": "तुम्हाला काय करायचे आहे?", "obRoleSub": "एक निवडा", "obRoleWorker": "💼 मला काम करायचे आहे", "obRoleCustomer": "🏠 मला काम करून घ्यायचे आहे", "obErrPhone": "१० अंकी बरोबर मोबाइल नंबर टाका", "obErrPassLen": "पासवर्ड किमान ६ अक्षरांचा असावा", "obErrMatch": "दोन्ही पासवर्ड जुळत नाहीत", "obErrExists": "हा नंबर आधीच आहे, लॉगिन करा", "obErrWrong": "नंबर किंवा पासवर्ड चुकीचा आहे", "obLoading": "लोड होत आहे…"}, "gu": {"obSub": "તમારો મોબાઇલ નંબર અને પાસવર્ડ નાખો", "obPhone": "મોબાઇલ નંબર", "obPass": "પાસવર્ડ", "obPass2": "પાસવર્ડ ફરી નાખો", "obShowPw": "પાસવર્ડ બતાવો", "obSignupTitle": "નવું ખાતું બનાવો", "obLoginTitle": "લોગિન કરો", "obSignupBtn": "ખાતું બનાવો", "obLoginBtn": "લોગિન", "obToLogin": "પહેલેથી ખાતું છે? લોગિન કરો", "obToSignup": "નવું ખાતું બનાવો", "obRoleTitle": "તમે શું કરવા માંગો છો?", "obRoleSub": "એક પસંદ કરો", "obRoleWorker": "💼 મારે કામ કરવું છે", "obRoleCustomer": "🏠 મારે કામ કરાવવું છે", "obErrPhone": "૧૦ અંકનો સાચો મોબાઇલ નંબર નાખો", "obErrPassLen": "પાસવર્ડ ઓછામાં ઓછા ૬ અક્ષરનો હોવો જોઈએ", "obErrMatch": "બંને પાસવર્ડ મેળ ખાતા નથી", "obErrExists": "આ નંબર પહેલેથી છે, લોગિન કરો", "obErrWrong": "નંબર અથવા પાસવર્ડ ખોટો છે", "obLoading": "લોડ થઈ રહ્યું છે…"}, "kn": {"obSub": "ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ", "obPhone": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ", "obPass": "ಪಾಸ್‌ವರ್ಡ್", "obPass2": "ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತೆ ನಮೂದಿಸಿ", "obShowPw": "ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ", "obSignupTitle": "ಹೊಸ ಖಾತೆ ತೆರೆಯಿರಿ", "obLoginTitle": "ಲಾಗಿನ್ ಮಾಡಿ", "obSignupBtn": "ಖಾತೆ ತೆರೆಯಿರಿ", "obLoginBtn": "ಲಾಗಿನ್", "obToLogin": "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? ಲಾಗಿನ್ ಮಾಡಿ", "obToSignup": "ಹೊಸ ಖಾತೆ ತೆರೆಯಿರಿ", "obRoleTitle": "ನೀವು ಏನು ಮಾಡಲು ಬಯಸುತ್ತೀರಿ?", "obRoleSub": "ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ", "obRoleWorker": "💼 ನಾನು ಕೆಲಸ ಮಾಡಲು ಬಯಸುತ್ತೇನೆ", "obRoleCustomer": "🏠 ನಾನು ಕೆಲಸ ಮಾಡಿಸಿಕೊಳ್ಳಲು ಬಯಸುತ್ತೇನೆ", "obErrPhone": "ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ", "obErrPassLen": "ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳಿರಬೇಕು", "obErrMatch": "ಎರಡೂ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ", "obErrExists": "ಈ ಸಂಖ್ಯೆ ಈಗಾಗಲೇ ಇದೆ, ಲಾಗಿನ್ ಮಾಡಿ", "obErrWrong": "ಸಂಖ್ಯೆ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ", "obLoading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ…"}, "ml": {"obSub": "നിങ്ങളുടെ മൊബൈൽ നമ്പറും പാസ്‌വേഡും നൽകുക", "obPhone": "മൊബൈൽ നമ്പർ", "obPass": "പാസ്‌വേഡ്", "obPass2": "പാസ്‌വേഡ് വീണ്ടും നൽകുക", "obShowPw": "പാസ്‌വേഡ് കാണിക്കുക", "obSignupTitle": "പുതിയ അക്കൗണ്ട് തുടങ്ങുക", "obLoginTitle": "ലോഗിൻ ചെയ്യുക", "obSignupBtn": "അക്കൗണ്ട് തുടങ്ങുക", "obLoginBtn": "ലോഗിൻ", "obToLogin": "ഇതിനകം അക്കൗണ്ട് ഉണ്ടോ? ലോഗിൻ ചെയ്യുക", "obToSignup": "പുതിയ അക്കൗണ്ട് തുടങ്ങുക", "obRoleTitle": "നിങ്ങൾ എന്താണ് ചെയ്യാൻ ആഗ്രഹിക്കുന്നത്?", "obRoleSub": "ഒന്ന് തിരഞ്ഞെടുക്കുക", "obRoleWorker": "💼 എനിക്ക് ജോലി ചെയ്യണം", "obRoleCustomer": "🏠 എനിക്ക് ജോലി ചെയ്യിക്കണം", "obErrPhone": "ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക", "obErrPassLen": "പാസ്‌വേഡിന് കുറഞ്ഞത് 6 അക്ഷരം വേണം", "obErrMatch": "രണ്ട് പാസ്‌വേഡുകളും ഒന്നല്ല", "obErrExists": "ഈ നമ്പർ ഇതിനകം ഉണ്ട്, ലോഗിൻ ചെയ്യുക", "obErrWrong": "നമ്പറോ പാസ്‌വേഡോ തെറ്റാണ്", "obLoading": "ലോഡ് ചെയ്യുന്നു…"}, "pa": {"obSub": "ਆਪਣਾ ਮੋਬਾਈਲ ਨੰਬਰ ਅਤੇ ਪਾਸਵਰਡ ਪਾਓ", "obPhone": "ਮੋਬਾਈਲ ਨੰਬਰ", "obPass": "ਪਾਸਵਰਡ", "obPass2": "ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਪਾਓ", "obShowPw": "ਪਾਸਵਰਡ ਦਿਖਾਓ", "obSignupTitle": "ਨਵਾਂ ਖਾਤਾ ਬਣਾਓ", "obLoginTitle": "ਲੌਗਇਨ ਕਰੋ", "obSignupBtn": "ਖਾਤਾ ਬਣਾਓ", "obLoginBtn": "ਲੌਗਇਨ", "obToLogin": "ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ? ਲੌਗਇਨ ਕਰੋ", "obToSignup": "ਨਵਾਂ ਖਾਤਾ ਬਣਾਓ", "obRoleTitle": "ਤੁਸੀਂ ਕੀ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?", "obRoleSub": "ਇੱਕ ਚੁਣੋ", "obRoleWorker": "💼 ਮੈਂ ਕੰਮ ਕਰਨਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ", "obRoleCustomer": "🏠 ਮੈਂ ਕੰਮ ਕਰਵਾਉਣਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ", "obErrPhone": "10 ਅੰਕਾਂ ਦਾ ਸਹੀ ਮੋਬਾਈਲ ਨੰਬਰ ਪਾਓ", "obErrPassLen": "ਪਾਸਵਰਡ ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰਾਂ ਦਾ ਹੋਵੇ", "obErrMatch": "ਦੋਵੇਂ ਪਾਸਵਰਡ ਇੱਕੋ ਜਿਹੇ ਨਹੀਂ ਹਨ", "obErrExists": "ਇਹ ਨੰਬਰ ਪਹਿਲਾਂ ਹੀ ਹੈ, ਲੌਗਇਨ ਕਰੋ", "obErrWrong": "ਨੰਬਰ ਜਾਂ ਪਾਸਵਰਡ ਗਲਤ ਹੈ", "obLoading": "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…"}, "or": {"obSub": "ଆପଣଙ୍କ ମୋବାଇଲ ନମ୍ବର ଏବଂ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ", "obPhone": "ମୋବାଇଲ ନମ୍ବର", "obPass": "ପାସୱାର୍ଡ", "obPass2": "ପାସୱାର୍ଡ ପୁଣି ଦିଅନ୍ତୁ", "obShowPw": "ପାସୱାର୍ଡ ଦେଖାନ୍ତୁ", "obSignupTitle": "ନୂଆ ଖାତା ଖୋଲନ୍ତୁ", "obLoginTitle": "ଲଗଇନ୍ କରନ୍ତୁ", "obSignupBtn": "ଖାତା ଖୋଲନ୍ତୁ", "obLoginBtn": "ଲଗଇନ୍", "obToLogin": "ଆଗରୁ ଖାତା ଅଛି? ଲଗଇନ୍ କରନ୍ତୁ", "obToSignup": "ନୂଆ ଖାତା ଖୋଲନ୍ତୁ", "obRoleTitle": "ଆପଣ କ'ଣ କରିବାକୁ ଚାହାଁନ୍ତି?", "obRoleSub": "ଗୋଟିଏ ବାଛନ୍ତୁ", "obRoleWorker": "💼 ମୁଁ କାମ କରିବାକୁ ଚାହେଁ", "obRoleCustomer": "🏠 ମୁଁ କାମ କରାଇବାକୁ ଚାହେଁ", "obErrPhone": "୧୦ ଅଙ୍କର ସଠିକ୍ ମୋବାଇଲ ନମ୍ବର ଦିଅନ୍ତୁ", "obErrPassLen": "ପାସୱାର୍ଡ ଅତି କମରେ ୬ ଅକ୍ଷରର ହେବା ଉଚିତ", "obErrMatch": "ଦୁଇଟି ପାସୱାର୍ଡ ମେଳ ଖାଉନାହିଁ", "obErrExists": "ଏହି ନମ୍ବର ଆଗରୁ ଅଛି, ଲଗଇନ୍ କରନ୍ତୁ", "obErrWrong": "ନମ୍ବର କିମ୍ବା ପାସୱାର୍ଡ ଭୁଲ୍", "obLoading": "ଲୋଡ୍ ହେଉଛି…"}};
+    Object.keys(EXTRA_I18N).forEach((k) => { if (i18n[k]) Object.assign(i18n[k], EXTRA_I18N[k]); });
+
+    // ऐप की वर्तमान स्टेट
     const state = {
       lang: (function () { const l = Storage.get("mb_lang", "hi"); return i18n[l] ? l : "hi"; })(),
       activeTab: "home",
@@ -2062,6 +2088,7 @@ textarea.pf-input.pf-about { min-height:110px; }
       selectedWorkerId: null,
       userGPS: null,
       farCity: "सभी शहर",
+      selectedCat: "सभी",
     };
 
     const screens = {
@@ -2119,7 +2146,10 @@ textarea.pf-input.pf-about { min-height:110px; }
     };
 
     // काम / मज़दूर की पूरी सूची (v = हिंदी नाम जो डेटाबेस में रखा जाता है, kw = पहचानने वाले शब्द)
-    const WORKS = [{"v": "राजमिस्त्री", "en": "Mason", "ic": "🧱", "kw": ["मिस्त्री", "mason", "mistri"], "g": true}, {"v": "लेबर", "en": "Labour / Helper", "ic": "👷", "kw": ["लेबर", "मज़दूर", "मजदूर", "हेल्पर", "बेलदार", "labour", "labor", "helper"], "g": true}, {"v": "टाइल मिस्त्री", "en": "Tile Mason", "ic": "🟦", "kw": ["टाइल", "tile"], "g": false}, {"v": "फिटर", "en": "Fitter", "ic": "🔧", "kw": ["फिटर", "fitter", "fetar", "fiter"], "g": false}, {"v": "प्लंबर", "en": "Plumber", "ic": "🚰", "kw": ["प्लंबर", "plumber"], "g": false}, {"v": "इलेक्ट्रीशियन", "en": "Electrician", "ic": "⚡", "kw": ["इलेक्ट्रीशियन", "electrician", "बिजली", "वायरिंग", "wiring"], "g": false}, {"v": "पेंटर", "en": "Painter", "ic": "🎨", "kw": ["पेंटर", "पेंट", "रंग", "painter", "paint"], "g": false}, {"v": "कारपेंटर / बढ़ई", "en": "Carpenter", "ic": "🪚", "kw": ["कारपेंटर", "बढ़ई", "बढई", "carpenter"], "g": false}, {"v": "वेल्डर", "en": "Welder", "ic": "🔥", "kw": ["वेल्डर", "वेल्डिंग", "welder", "welding"], "g": false}, {"v": "POP / फॉल्स सीलिंग", "en": "POP / False Ceiling", "ic": "🏠", "kw": ["pop", "पीओपी", "सीलिंग", "ceiling"], "g": false}, {"v": "वॉटरप्रूफिंग", "en": "Waterproofing", "ic": "💧", "kw": ["वॉटरप्रूफ", "waterproof"], "g": false}, {"v": "सरिया / बार बेंडिंग", "en": "Bar Bender", "ic": "⛓️", "kw": ["सरिया", "बार बेंड", "bar bend", "बेंडर"], "g": false}, {"v": "सेंटरिंग / शटरिंग", "en": "Centering / Shuttering", "ic": "🏗️", "kw": ["सेंटरिंग", "शटरिंग", "centering", "shuttering"], "g": false}, {"v": "ढलाई / कंक्रीट मज़दूर", "en": "Slab / Concrete Labour", "ic": "🪣", "kw": ["ढलाई", "कंक्रीट", "concrete", "slab", "mixer"], "g": false}, {"v": "खुदाई मज़दूर", "en": "Digging Labour", "ic": "⛏️", "kw": ["खुदाई", "digging", "गड्ढा"], "g": false}, {"v": "पत्थर / मार्बल / ग्रेनाइट", "en": "Stone / Marble / Granite", "ic": "🪨", "kw": ["पत्थर", "मार्बल", "ग्रेनाइट", "marble", "granite", "stone"], "g": false}, {"v": "ग्लास / एल्युमिनियम", "en": "Glass / Aluminium", "ic": "🪟", "kw": ["ग्लास", "शीशा", "एल्युमिनियम", "aluminium", "aluminum", "glass"], "g": false}, {"v": "लोहार / ग्रिल-गेट", "en": "Grill / Gate Maker", "ic": "🚪", "kw": ["लोहार", "ग्रिल", "grill"], "g": false}, {"v": "AC / फ्रिज मैकेनिक", "en": "AC / Fridge Mechanic", "ic": "❄️", "kw": ["एसी", "फ्रिज", "fridge", "ac mech"], "g": false}, {"v": "पंप / मोटर मैकेनिक", "en": "Pump / Motor Mechanic", "ic": "⚙️", "kw": ["पंप", "मोटर", "pump", "motor", "बोरिंग"], "g": false}, {"v": "फ़र्नीचर / पॉलिश", "en": "Furniture / Polish", "ic": "🪑", "kw": ["फर्नीचर", "फ़र्नीचर", "पॉलिश", "furniture", "polish"], "g": false}, {"v": "छत / टीन शेड", "en": "Roof / Tin Shed", "ic": "🏚️", "kw": ["टीन", "शेड", "shed", "roof"], "g": false}, {"v": "CCTV / कैमरा", "en": "CCTV Installer", "ic": "📹", "kw": ["cctv", "सीसीटीवी", "कैमरा", "camera"], "g": false}, {"v": "सफ़ाई / झाड़ू-पोछा", "en": "Cleaning", "ic": "🧹", "kw": ["सफाई", "सफ़ाई", "झाड़ू", "पोछा", "cleaning"], "g": false}, {"v": "लोडिंग / अनलोडिंग", "en": "Loading / Unloading", "ic": "📦", "kw": ["लोडिंग", "अनलोडिंग", "loader", "loading", "पल्लेदार", "हम्माल"], "g": false}, {"v": "शिफ्टिंग / पैकर्स", "en": "Shifting / Packers", "ic": "🚚", "kw": ["शिफ्टिंग", "पैकर", "shifting", "packer"], "g": false}, {"v": "ड्राइवर", "en": "Driver", "ic": "🚗", "kw": ["ड्राइवर", "driver", "चालक"], "g": false}, {"v": "JCB / ट्रैक्टर / क्रेन", "en": "JCB / Tractor / Crane", "ic": "🚜", "kw": ["jcb", "जेसीबी", "ट्रैक्टर", "tractor", "क्रेन", "crane"], "g": false}, {"v": "माली / बागवानी", "en": "Gardener", "ic": "🌳", "kw": ["माली", "बागवानी", "gardener", "garden"], "g": false}, {"v": "सिक्योरिटी गार्ड", "en": "Security Guard", "ic": "💂", "kw": ["गार्ड", "चौकीदार", "security", "guard"], "g": false}, {"v": "रसोइया / कैटरिंग", "en": "Cook / Catering", "ic": "🍳", "kw": ["रसोइया", "कुक", "cook", "कैटरिंग"], "g": false}, {"v": "अन्य काम", "en": "Other Work", "ic": "🛠️", "kw": ["अन्य"], "g": true}];
+    const WORKS = [{"v": "राजमिस्त्री", "en": "Mason", "ic": "🧱", "kw": ["मिस्त्री", "mason", "mistri"], "g": true, "c": "build"}, {"v": "लेबर", "en": "Labour / Helper", "ic": "👷", "kw": ["लेबर", "मज़दूर", "मजदूर", "हेल्पर", "बेलदार", "labour", "labor", "helper"], "g": true, "c": "build"}, {"v": "टाइल मिस्त्री", "en": "Tile Mason", "ic": "🟦", "kw": ["टाइल", "tile"], "g": false, "c": "build"}, {"v": "फिटर", "en": "Fitter", "ic": "🔧", "kw": ["फिटर", "fitter", "fetar", "fiter"], "g": false, "c": "tech"}, {"v": "प्लंबर", "en": "Plumber", "ic": "🚰", "kw": ["प्लंबर", "plumber"], "g": false, "c": "tech"}, {"v": "इलेक्ट्रीशियन", "en": "Electrician", "ic": "⚡", "kw": ["इलेक्ट्रीशियन", "electrician", "बिजली", "वायरिंग", "wiring"], "g": false, "c": "tech"}, {"v": "पेंटर", "en": "Painter", "ic": "🎨", "kw": ["पेंटर", "पेंट", "रंग", "painter", "paint"], "g": false, "c": "build"}, {"v": "कारपेंटर / बढ़ई", "en": "Carpenter", "ic": "🪚", "kw": ["कारपेंटर", "बढ़ई", "बढई", "carpenter"], "g": false, "c": "build"}, {"v": "वेल्डर", "en": "Welder", "ic": "🔥", "kw": ["वेल्डर", "वेल्डिंग", "welder", "welding"], "g": false, "c": "build"}, {"v": "POP / फॉल्स सीलिंग", "en": "POP / False Ceiling", "ic": "🏠", "kw": ["pop", "पीओपी", "सीलिंग", "ceiling"], "g": false, "c": "build"}, {"v": "वॉटरप्रूफिंग", "en": "Waterproofing", "ic": "💧", "kw": ["वॉटरप्रूफ", "waterproof"], "g": false, "c": "build"}, {"v": "सरिया / बार बेंडिंग", "en": "Bar Bender", "ic": "⛓️", "kw": ["सरिया", "बार बेंड", "bar bend", "बेंडर"], "g": false, "c": "build"}, {"v": "सेंटरिंग / शटरिंग", "en": "Centering / Shuttering", "ic": "🏗️", "kw": ["सेंटरिंग", "शटरिंग", "centering", "shuttering"], "g": false, "c": "build"}, {"v": "ढलाई / कंक्रीट मज़दूर", "en": "Slab / Concrete Labour", "ic": "🪣", "kw": ["ढलाई", "कंक्रीट", "concrete", "slab", "mixer"], "g": false, "c": "build"}, {"v": "खुदाई मज़दूर", "en": "Digging Labour", "ic": "⛏️", "kw": ["खुदाई", "digging", "गड्ढा"], "g": false, "c": "build"}, {"v": "पत्थर / मार्बल / ग्रेनाइट", "en": "Stone / Marble / Granite", "ic": "🪨", "kw": ["पत्थर", "मार्बल", "ग्रेनाइट", "marble", "granite", "stone"], "g": false, "c": "build"}, {"v": "ग्लास / एल्युमिनियम", "en": "Glass / Aluminium", "ic": "🪟", "kw": ["ग्लास", "शीशा", "एल्युमिनियम", "aluminium", "aluminum", "glass"], "g": false, "c": "build"}, {"v": "लोहार / ग्रिल-गेट", "en": "Grill / Gate Maker", "ic": "🚪", "kw": ["लोहार", "ग्रिल", "grill"], "g": false, "c": "build"}, {"v": "AC / फ्रिज मैकेनिक", "en": "AC / Fridge Mechanic", "ic": "❄️", "kw": ["एसी", "फ्रिज", "fridge", "ac mech"], "g": false, "c": "tech"}, {"v": "पंप / मोटर मैकेनिक", "en": "Pump / Motor Mechanic", "ic": "⚙️", "kw": ["पंप", "मोटर", "pump", "motor", "बोरिंग"], "g": false, "c": "tech"}, {"v": "फ़र्नीचर / पॉलिश", "en": "Furniture / Polish", "ic": "🪑", "kw": ["फर्नीचर", "फ़र्नीचर", "पॉलिश", "furniture", "polish"], "g": false, "c": "home"}, {"v": "छत / टीन शेड", "en": "Roof / Tin Shed", "ic": "🏚️", "kw": ["टीन", "शेड", "shed", "roof"], "g": false, "c": "build"}, {"v": "CCTV / कैमरा", "en": "CCTV Installer", "ic": "📹", "kw": ["cctv", "सीसीटीवी", "कैमरा", "camera"], "g": false, "c": "tech"}, {"v": "सफ़ाई / झाड़ू-पोछा", "en": "Cleaning", "ic": "🧹", "kw": ["सफाई", "सफ़ाई", "झाड़ू", "पोछा", "cleaning"], "g": false, "c": "home"}, {"v": "लोडिंग / अनलोडिंग", "en": "Loading / Unloading", "ic": "📦", "kw": ["लोडिंग", "अनलोडिंग", "loader", "loading", "पल्लेदार", "हम्माल"], "g": false, "c": "farm"}, {"v": "शिफ्टिंग / पैकर्स", "en": "Shifting / Packers", "ic": "🚚", "kw": ["शिफ्टिंग", "पैकर", "shifting", "packer"], "g": false, "c": "drive"}, {"v": "ड्राइवर", "en": "Driver", "ic": "🚗", "kw": ["ड्राइवर", "driver", "चालक"], "g": false, "c": "drive"}, {"v": "JCB / ट्रैक्टर / क्रेन", "en": "JCB / Tractor / Crane", "ic": "🚜", "kw": ["jcb", "जेसीबी", "ट्रैक्टर", "tractor", "क्रेन", "crane"], "g": false, "c": "drive"}, {"v": "माली / बागवानी", "en": "Gardener", "ic": "🌳", "kw": ["माली", "बागवानी", "gardener", "garden"], "g": false, "c": "home"}, {"v": "सिक्योरिटी गार्ड", "en": "Security Guard", "ic": "💂", "kw": ["गार्ड", "चौकीदार", "security", "guard"], "g": false, "c": "home"}, {"v": "रसोइया / कैटरिंग", "en": "Cook / Catering", "ic": "🍳", "kw": ["रसोइया", "कुक", "cook", "कैटरिंग"], "g": false, "c": "home"}, {"v": "प्लास्टर / पुट्टी मिस्त्री", "en": "Plaster / Putty", "ic": "🧽", "kw": ["प्लास्टर", "पुट्टी", "plaster", "putty"], "g": false, "c": "build"}, {"v": "फ़्लोर घिसाई / पॉलिश", "en": "Floor Grinding / Polish", "ic": "💎", "kw": ["घिसाई", "घिसाइ", "grinding"], "g": false, "c": "build"}, {"v": "स्कैफ़ोल्डिंग / भारा वाला", "en": "Scaffolding", "ic": "🪜", "kw": ["स्कैफ", "भारा", "scaffold"], "g": false, "c": "build"}, {"v": "सड़क / डामर मज़दूर", "en": "Road / Tar Labour", "ic": "🛣️", "kw": ["सड़क", "डामर", "road", "tar"], "g": false, "c": "build"}, {"v": "ईंट भट्ठा मज़दूर", "en": "Brick Kiln Labour", "ic": "🧱", "kw": ["भट्ठा", "भट्टा", "kiln"], "g": false, "c": "build"}, {"v": "बोरवेल / कुआँ खुदाई", "en": "Borewell / Well", "ic": "🕳️", "kw": ["बोरवेल", "कुआँ", "कुआं", "borewell"], "g": false, "c": "build"}, {"v": "सीवर / नाली / सेप्टिक सफ़ाई", "en": "Sewer / Septic Cleaning", "ic": "🚿", "kw": ["सीवर", "सेप्टिक", "नाली", "sewer", "septic"], "g": false, "c": "build"}, {"v": "वॉलपेपर / वॉल पैनल", "en": "Wallpaper / Wall Panel", "ic": "🖼️", "kw": ["वॉलपेपर", "वॉल पैनल", "wallpaper"], "g": false, "c": "build"}, {"v": "शटर / गेट रिपेयर", "en": "Shutter / Gate Repair", "ic": "🔩", "kw": ["शटर", "shutter"], "g": false, "c": "build"}, {"v": "इंटीरियर / मॉड्यूलर किचन", "en": "Interior / Modular Kitchen", "ic": "🛋️", "kw": ["इंटीरियर", "मॉड्यूलर", "interior", "modular"], "g": false, "c": "build"}, {"v": "ठेकेदार / सुपरवाइज़र", "en": "Contractor / Supervisor", "ic": "📋", "kw": ["ठेकेदार", "सुपरवाइज", "contractor", "supervisor", "मेट"], "g": false, "c": "build"}, {"v": "सोलर पैनल / इन्वर्टर", "en": "Solar / Inverter", "ic": "☀️", "kw": ["सोलर", "इन्वर्टर", "solar", "inverter"], "g": false, "c": "tech"}, {"v": "RO / वॉटर प्यूरीफ़ायर", "en": "RO / Water Purifier", "ic": "🚰", "kw": ["आरओ", "प्यूरीफ", "purifier"], "g": false, "c": "tech"}, {"v": "गीज़र / वॉशिंग मशीन / TV मरम्मत", "en": "Geyser / Washing Machine / TV Repair", "ic": "📺", "kw": ["गीज़र", "गीजर", "वॉशिंग", "टीवी", "geyser", "washing", "tv "], "g": false, "c": "tech"}, {"v": "लाइनमैन (बिजली लाइन)", "en": "Lineman", "ic": "🔌", "kw": ["लाइनमैन", "lineman"], "g": false, "c": "tech"}, {"v": "बाइक / कार मैकेनिक", "en": "Bike / Car Mechanic", "ic": "🏍️", "kw": ["बाइक", "कार मैकेनिक", "गैराज", "bike", "garage", "mechanic"], "g": false, "c": "tech"}, {"v": "पंचर वाला", "en": "Puncture Repair", "ic": "🛞", "kw": ["पंचर", "puncture"], "g": false, "c": "tech"}, {"v": "हैंडपंप / ट्यूबवेल मिस्त्री", "en": "Handpump / Tubewell", "ic": "💦", "kw": ["हैंडपंप", "ट्यूबवेल", "handpump", "tubewell"], "g": false, "c": "tech"}, {"v": "घरेलू मददगार (कामवाली / आया)", "en": "Domestic Help / Nanny", "ic": "🧺", "kw": ["कामवाली", "आया", "नौकर", "domestic", "maid", "nanny"], "g": false, "c": "home"}, {"v": "पानी की टंकी सफ़ाई", "en": "Water Tank Cleaning", "ic": "🪣", "kw": ["टंकी", "tank"], "g": false, "c": "home"}, {"v": "पेस्ट कंट्रोल", "en": "Pest Control", "ic": "🐜", "kw": ["पेस्ट", "pest"], "g": false, "c": "home"}, {"v": "सोफ़ा / कारपेट सफ़ाई", "en": "Sofa / Carpet Cleaning", "ic": "🛋️", "kw": ["सोफ़ा", "सोफा", "कारपेट", "sofa", "carpet"], "g": false, "c": "home"}, {"v": "गाड़ी धुलाई", "en": "Car Wash", "ic": "🚿", "kw": ["धुलाई", "car wash", "carwash"], "g": false, "c": "home"}, {"v": "खेत मज़दूर (बुवाई-कटाई)", "en": "Farm Labour", "ic": "🌾", "kw": ["खेत", "बुवाई", "कटाई", "farm"], "g": false, "c": "farm"}, {"v": "फ़ैक्ट्री हेल्पर / पैकिंग", "en": "Factory Helper / Packing", "ic": "🏭", "kw": ["फ़ैक्ट्री", "फैक्ट्री", "पैकिंग", "factory", "packing"], "g": false, "c": "farm"}, {"v": "गोदाम (वेयरहाउस) मज़दूर", "en": "Warehouse Labour", "ic": "🏬", "kw": ["गोदाम", "वेयरहाउस", "warehouse"], "g": false, "c": "farm"}, {"v": "होटल / ढाबा हेल्पर", "en": "Hotel / Dhaba Helper", "ic": "🍽️", "kw": ["होटल", "ढाबा", "hotel", "dhaba"], "g": false, "c": "farm"}, {"v": "डिलीवरी बॉय", "en": "Delivery Boy", "ic": "🛵", "kw": ["डिलीवरी", "delivery"], "g": false, "c": "farm"}, {"v": "टेंट / मंडप वाला", "en": "Tent / Mandap", "ic": "⛺", "kw": ["टेंट", "मंडप", "tent", "mandap"], "g": false, "c": "event"}, {"v": "डेकोरेशन / लाइटिंग", "en": "Decoration / Lighting", "ic": "🎊", "kw": ["डेकोरेशन", "सजावट", "लाइटिंग", "decoration", "lighting"], "g": false, "c": "event"}, {"v": "वेटर / कैटरिंग हेल्पर", "en": "Waiter / Catering Helper", "ic": "🥘", "kw": ["वेटर", "waiter"], "g": false, "c": "event"}, {"v": "DJ / साउंड हेल्पर", "en": "DJ / Sound Helper", "ic": "🎧", "kw": ["dj", "साउंड", "sound"], "g": false, "c": "event"}, {"v": "ट्रक ड्राइवर", "en": "Truck Driver", "ic": "🚛", "kw": ["ट्रक", "truck"], "g": false, "c": "drive"}, {"v": "ऑटो / ई-रिक्शा ड्राइवर", "en": "Auto / E-Rickshaw Driver", "ic": "🛺", "kw": ["रिक्शा", "ऑटो", "rickshaw"], "g": false, "c": "drive"}, {"v": "ट्रैक्टर ड्राइवर", "en": "Tractor Driver", "ic": "🚜", "kw": ["ट्रैक्टर ड्राइवर", "tractor driver"], "g": false, "c": "drive"}, {"v": "अन्य काम", "en": "Other Work", "ic": "🛠️", "kw": ["अन्य"], "g": true, "c": "other"}];
+    const CATS = [{"id": "build", "hi": "🏗️ निर्माण", "en": "Construction"}, {"id": "tech", "hi": "🔧 मैकेनिक / तकनीकी", "en": "Mechanic / Technical"}, {"id": "home", "hi": "🏠 घर की सेवाएँ", "en": "Home Services"}, {"id": "farm", "hi": "🌾 खेत / कारख़ाना / दुकान", "en": "Farm / Factory / Shop"}, {"id": "event", "hi": "🎉 शादी / कार्यक्रम", "en": "Wedding / Events"}, {"id": "drive", "hi": "🚗 ड्राइविंग / ट्रांसपोर्ट", "en": "Driving / Transport"}, {"id": "other", "hi": "🛠️ अन्य", "en": "Other"}];
+    const catLabel = (id) => { const c = CATS.find((x) => x.id === id); return c ? (state.lang === "en" ? c.en : c.hi) : ""; };
+    const catOf = (v) => { const w = WORKS.find((x) => x.v === v); return w ? w.c : ""; };
     const workIcon = (v) => { const w = WORKS.find((x) => x.v === v); return w ? w.ic : "🛠️"; };
 
     function valueLabel(v) {
@@ -2132,13 +2162,18 @@ textarea.pf-input.pf-about { min-height:110px; }
 
     // होम फ़िल्टर और साइड-मेन्यू के काम वाले बटन, पूरी सूची से
     function buildWorkChips() {
-      const sel = state.selectedSkill;
-      document.getElementById("home-skill-filters").innerHTML =
-        [["सभी", t("skillAll")]].concat(WORKS.map((w) => [w.v, valueLabel(w.v)]))
+      const sel = state.selectedSkill, cat = state.selectedCat;
+      document.getElementById("home-cat-filters").innerHTML =
+        [["सभी", t("catAll")]].concat(CATS.map((c) => [c.id, catLabel(c.id)]))
+          .map(([id, l]) => `<button type="button" class="chip cat${id === cat ? " active" : ""}" data-cat="${id}">${escapeHtml(l)}</button>`).join("");
+      const inCat = cat === "सभी" ? [] : WORKS.filter((w) => w.c === cat);
+      document.getElementById("home-skill-filters").innerHTML = cat === "सभी" ? "" :
+        [["सभी", t("skillAll")]].concat(inCat.map((w) => [w.v, valueLabel(w.v)]))
           .map(([v, l]) => `<button type="button" class="chip${v === sel ? " active" : ""}" data-skill="${escapeHtml(v)}">${escapeHtml(l)}</button>`).join("");
       document.getElementById("drawer-works-grid").innerHTML =
-        [["सभी", "✨", t("skillAll")]].concat(WORKS.map((w) => [w.v, w.ic, valueLabel(w.v)]))
-          .map(([v, ic, l]) => `<button type="button" class="drawer-chip-btn${v === sel ? " active" : ""}" data-work="${escapeHtml(v)}" data-icon="${ic}">${ic} ${escapeHtml(l)}</button>`).join("");
+        `<button type="button" class="drawer-chip-btn${sel === "सभी" && cat === "सभी" ? " active" : ""}" data-work="सभी" data-icon="✨">✨ ${escapeHtml(t("skillAll"))}</button>` +
+        CATS.map((c) => `<div class="drawer-cat">${escapeHtml(catLabel(c.id))}</div>` +
+          WORKS.filter((w) => w.c === c.id).map((w) => `<button type="button" class="drawer-chip-btn${w.v === sel ? " active" : ""}" data-work="${escapeHtml(w.v)}" data-icon="${w.ic}">${w.ic} ${escapeHtml(valueLabel(w.v))}</button>`).join("")).join("");
     }
 
     function langName(code) {
@@ -2149,6 +2184,19 @@ textarea.pf-input.pf-about { min-height:110px; }
     function updateActiveCityText() {
       document.getElementById("active-city-text").textContent = valueLabel(state.selectedCity);
     }
+
+    function renderObLang() {
+      document.getElementById("ob-lang").innerHTML = LANGS.map((l) =>
+        `<button type="button" class="ob-lang-btn${l.code === state.lang ? " active" : ""}" data-lang="${l.code}" lang="${l.code}">${escapeHtml(l.name)}</button>`).join("");
+    }
+
+    document.getElementById("ob-lang").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-lang]");
+      if (!b || !i18n[b.dataset.lang]) return;
+      state.lang = b.dataset.lang;
+      Storage.set("mb_lang", state.lang);
+      applyLanguage();
+    });
 
     function renderLangMenu() {
       const list = document.getElementById("lang-list");
@@ -2184,6 +2232,7 @@ textarea.pf-input.pf-about { min-height:110px; }
 
       updateActiveCityText();
       renderLangMenu();
+      renderObLang();
       renderHomeWorkers();
       renderJobs("daily");
       renderJobs("far");
@@ -2271,7 +2320,7 @@ textarea.pf-input.pf-about { min-height:110px; }
     function getFilteredWorkers() {
       return state.workers.filter((w) => {
         const cityOk = state.selectedCity === "सभी शहर" || w.city === state.selectedCity;
-        const skillOk = state.selectedSkill === "सभी" || w.skill === state.selectedSkill;
+        const skillOk = state.selectedSkill !== "सभी" ? w.skill === state.selectedSkill : (state.selectedCat === "सभी" || catOf(w.skill) === state.selectedCat);
         return w.online && cityOk && skillOk;
       });
     }
@@ -2308,7 +2357,7 @@ textarea.pf-input.pf-about { min-height:110px; }
               <div class="wk-photo">${w.photo ? `<img src="${escapeHtml(String(w.photo))}" alt="">` : escapeHtml((wName.charAt(0) || "?").toUpperCase())}<span class="wk-dot"></span></div>
               <div class="wk-who">
                 <div class="wk-name">${escapeHtml(wName)}</div>
-                <div class="wk-online">${escapeHtml(t("badgeOnline"))}</div>
+                <div class="wk-online">${escapeHtml(t("badgeOnline"))}${w.rCount ? " • ⭐ " + w.rAvg.toFixed(1) + " (" + w.rCount + ")" : ""}</div>
                 ${wCity ? `<div class="wk-city">📍 ${escapeHtml(valueLabel(wCity))}</div>` : ""}
               </div>
               ${(String(w.id) === "u" + Storage.get("mb_session", "") || (cloud.s && w.id === cloud.s.uid))
@@ -2404,6 +2453,7 @@ textarea.pf-input.pf-about { min-height:110px; }
           ${distRow}
           ${worker.about ? `<div style="margin-top:8px; font-size:13px; line-height:1.5; white-space:pre-wrap;">${escapeHtml(String(worker.about))}</div>` : ""}
         </div>
+        ${(cloud.s && worker.id !== cloud.s.uid) ? `<div class="rate-row"><span class="rate-l">${escapeHtml(t("rateTitle"))}</span>${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="rate-btn${worker.myRate >= n ? " on" : ""}" data-rate="${n}" data-wid="${escapeHtml(String(worker.id))}">★</button>`).join("")}</div>${worker.rCount ? `<div class="rate-l">⭐ ${worker.rAvg.toFixed(1)} (${worker.rCount})</div>` : ""}` : ""}
         ${contactActionsHtml}
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" id="modal-back-btn">${escapeHtml(t("btnBackHome"))}</button>
@@ -2504,7 +2554,7 @@ textarea.pf-input.pf-about { min-height:110px; }
     function openJobForm(kind) {
       jobForm.kind = kind;
       document.getElementById("jf-title").textContent = t(kind === "far" ? "jfTitleFar" : "jfTitleDaily");
-      document.getElementById("jf-cat").innerHTML = WORKS.map((w) => `<option value="${escapeHtml(w.v)}">${w.ic} ${escapeHtml(valueLabel(w.v))}</option>`).join("");
+      document.getElementById("jf-cat").innerHTML = CATS.map((c) => `<optgroup label="${escapeHtml(catLabel(c.id))}">` + WORKS.filter((w) => w.c === c.id).map((w) => `<option value="${escapeHtml(w.v)}">${w.ic} ${escapeHtml(valueLabel(w.v))}</option>`).join("") + "</optgroup>").join("");
       document.getElementById("jf-city").innerHTML = `<option value="">${escapeHtml(t("jfCityPick"))}</option>` + PROFILE_CITIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(valueLabel(c))}</option>`).join("");
       ["jf-days", "jf-wage", "jf-place", "jf-desc"].forEach((id) => { document.getElementById(id).value = ""; });
       document.getElementById("jf-count").value = "1";
@@ -2560,6 +2610,7 @@ textarea.pf-input.pf-about { min-height:110px; }
       // लॉगिन के समय भरी जानकारी फ़ोटो के बगल वाले बॉक्स में
       const sess = Storage.get("mb_session", "");
       const wtypeKey = Storage.get("mb_wtype_" + sess, "");
+      const isOnline = Storage.get("mb_online_" + sess, true) !== false;
       const needTxt = Storage.get("mb_need_" + sess, "");
       let heroDetails = "";
       if (role === "worker" && wpSignup) {
@@ -2601,6 +2652,7 @@ textarea.pf-input.pf-about { min-height:110px; }
           <select class="pf-input" id="pf-city"><option value="">${escapeHtml(t("profileCityPick"))}</option>${opts}</select>
           <button type="button" class="btn btn-primary btn-block" id="pf-save" style="margin-top:12px;">${escapeHtml(t("profileSave"))}</button>
         </div>
+        ${role === "worker" ? `<div class="card"><button type="button" class="job-btn${isOnline ? " on" : ""}" id="pf-online">${escapeHtml(t(isOnline ? "onlineOn" : "onlineOff"))}</button></div>` : ""}
         <div class="card points-card">
           <div style="font-size:26px;">🎁</div>
           <div>
@@ -2642,6 +2694,13 @@ textarea.pf-input.pf-about { min-height:110px; }
         return;
       }
       if (e.target.closest("#pf-role")) { showOnboard("role"); return; }
+      if (e.target.closest("#pf-online")) {
+        const ph = Storage.get("mb_session", "");
+        Storage.set("mb_online_" + ph, Storage.get("mb_online_" + ph, true) === false);
+        renderProfile();
+        showToast(t(Storage.get("mb_online_" + ph, true) !== false ? "onlineToastOn" : "onlineToastOff"));
+        return;
+      }
       if (e.target.closest("#pf-wedit")) { showOnboard("wprofile"); return; }
       if (e.target.closest("#pf-neededit")) { showOnboard("customer"); return; }
       if (!e.target.closest("#pf-save")) return;
@@ -2662,6 +2721,15 @@ textarea.pf-input.pf-about { min-height:110px; }
     });
 
     // होम इवेंट्स
+    document.getElementById("home-cat-filters").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-cat]");
+      if (!chip) return;
+      state.selectedCat = chip.dataset.cat;
+      state.selectedSkill = "सभी";
+      buildWorkChips();
+      renderHomeWorkers();
+    });
+
     document.getElementById("home-skill-filters").addEventListener("click", (e) => {
       const chip = e.target.closest(".chip");
       if (!chip) return;
@@ -2679,6 +2747,17 @@ textarea.pf-input.pf-about { min-height:110px; }
       Storage.set(profileKey(), cur);
       syncWorkerRecord();
       showToast(t("profileSaved"));
+    });
+
+    document.getElementById("worker-modal-content").addEventListener("click", async (e) => {
+      const b = e.target.closest(".rate-btn");
+      if (!b || !cloud.s) return;
+      try {
+        await cloud.db("PUT", "ratings/" + b.dataset.wid + "/" + cloud.s.uid, { s: Number(b.dataset.rate), ts: Date.now() });
+        await loadWorkersFromDB();
+        openWorkerModal(b.dataset.wid);
+        showToast(t("rateThanks"));
+      } catch (err) { showToast(t("rateErr")); }
     });
 
     document.getElementById("online-workers-list").addEventListener("click", (e) => {
@@ -2713,6 +2792,8 @@ textarea.pf-input.pf-about { min-height:110px; }
       const btn = e.target.closest("[data-work]");
       if (!btn) return;
       state.selectedSkill = btn.dataset.work;
+      state.selectedCat = catOf(state.selectedSkill) || "सभी";
+      buildWorkChips();
       document.querySelectorAll("#drawer-works-grid .drawer-chip-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.work === state.selectedSkill);
       });
@@ -2762,6 +2843,8 @@ textarea.pf-input.pf-about { min-height:110px; }
         document.getElementById("wf-skill").value = wp.skill || "";
         document.getElementById("wf-exp").value = wp.exp || "";
         document.getElementById("wf-rate").value = wp.rate || "";
+        document.getElementById("wf-city").innerHTML = `<option value="">${escapeHtml(t("jfCityPick"))}</option>` + PROFILE_CITIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(valueLabel(c))}</option>`).join("");
+        document.getElementById("wf-city").value = Storage.get(profileKey(), {}).city || "";
         document.getElementById("wf-err").textContent = "";
       }
       if (step === "auth") {
@@ -2869,8 +2952,13 @@ textarea.pf-input.pf-about { min-height:110px; }
     // काम करने वाले की जानकारी (नाम, कौन सा काम, अनुभव, दिहाड़ी)
     function mapSkill(txt) {
       const x = String(txt).toLowerCase();
-      const order = WORKS.filter((w) => !w.g).concat(WORKS.filter((w) => w.g));
-      const hit = order.find((w) => w.kw.some((k) => x.includes(k.toLowerCase())));
+      // सबसे लंबा मिलने वाला शब्द जीतता है; सामान्य (राजमिस्त्री, लेबर) सबसे आखिर में
+      const best = (list) => {
+        let hit = null, len = 0;
+        list.forEach((w) => w.kw.forEach((k) => { if (x.includes(k.toLowerCase()) && k.length > len) { hit = w; len = k.length; } }));
+        return hit;
+      };
+      const hit = best(WORKS.filter((w) => !w.g)) || best(WORKS.filter((w) => w.g));
       return hit ? hit.v : txt;
     }
 
@@ -2995,6 +3083,9 @@ textarea.pf-input.pf-about { min-height:110px; }
       if (!skill) { errEl.textContent = t("obErrWSkill"); return; }
       const phone = Storage.get("mb_session", "");
       Storage.set("mb_wprofile_" + phone, { name, skill, exp, rate });
+      const prc = Storage.get(profileKey(), { name: "", phone: "", city: "" });
+      prc.city = document.getElementById("wf-city").value; if (!prc.name) prc.name = name;
+      Storage.set(profileKey(), prc);
       await syncWorkerRecord();
       showOnboard(null);
       switchScreen(Storage.get("mb_wtype_" + phone, "") || "home");
@@ -3014,6 +3105,10 @@ textarea.pf-input.pf-about { min-height:110px; }
       const text = document.getElementById("ob-need-text").value.trim();
       if (!text) { document.getElementById("ob-need-err").textContent = t("obErrNeed"); return; }
       Storage.set("mb_need_" + Storage.get("mb_session", ""), text);
+      const cn = document.getElementById("ob-cname").value.trim();
+      if (cn) { const pr = Storage.get(profileKey(), { name: "", phone: "", city: "" }); pr.name = cn; Storage.set(profileKey(), pr); }
+      const hit = WORKS.find((x) => x.v === mapSkill(text));
+      if (hit) { state.selectedSkill = hit.v; state.selectedCat = hit.c; buildWorkChips(); renderHomeWorkers(); }
       showOnboard(null);
       switchScreen("home");
       showToast(t("obWelcome"));
