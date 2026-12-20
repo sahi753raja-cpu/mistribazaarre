@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mistri Online</title>
+  <style>
+    :root {
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --primary-light: #fff7ed;
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+      --red: #dc2626;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya", sans-serif;
+      background: #e2e8f0;
+      color: var(--navy);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 32px rgba(15, 23, 42, 0.16);
+    }
+
+    /* ऊपर की पट्टी (Header) */
+    .top-bar {
+      background: linear-gradient(135deg, var(--navy), var(--navy-soft));
+      color: #ffffff;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 19px;
+      transition: background 0.2s;
+    }
+
+    .icon-btn:active {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lang-btn {
+      background: rgba(234, 88, 12, 0.22);
+      border: 1px solid #fb923c;
+      color: #ffedd5;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .lang-btn:active {
+      background: rgba(234, 88, 12, 0.4);
+    }
+
+    /* शहर सब-बार */
+    .city-strip {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .city-strip-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #fed7aa;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* मुख्य स्क्रीन एरिया */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 14px 24px;
+      scroll-behavior: smooth;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* कार्ड व सामान्य घटक */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-online {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .badge-blue {
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+
+    .dot-online {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      text-decoration: none;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--navy);
+    }
+
+    .btn-call {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* फ़िल्टर चिप्स */
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--slate);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chip.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* खाली अवस्था (Empty State) */
+    .empty-state {
+      background: #ffffff;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 28px 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .empty-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .empty-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .empty-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    /* वर्कर कार्ड (जब असली डेटा मौजूद हो) */
+    .worker-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .worker-card:active {
+      border-color: var(--primary);
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+      position: relative;
+      border: 1.5px solid #fdba74;
+    }
+
+    .avatar-status {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2px solid #ffffff;
+    }
+
+    /* लाइव मैप */
+    .map-container {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background: #e2e8f0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .map-grid {
+      position: absolute;
+      inset: 0;
+      background-color: #f1f5f9;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .map-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .map-top-overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      z-index: 6;
+      font-size: 12px;
+    }
+
+    .map-empty-banner {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      text-align: center;
+      z-index: 6;
+    }
+
+    .user-pin {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .user-radar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: radar 2s infinite;
+    }
+
+    @keyframes radar {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      70% { transform: scale(1.3); opacity: 0.2; }
+      100% { transform: scale(0.85); opacity: 0.9; }
+    }
+
+    .user-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    .pin-label {
+      margin-top: 2px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .map-worker-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pin-bubble {
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      color: var(--navy);
+      padding: 4px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+      white-space: nowrap;
+    }
+
+    .map-worker-pin.selected .pin-bubble {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+
+    /* नीचे के 4 मुख्य टैब */
+    .bottom-nav {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px 8px;
+      flex-shrink: 0;
+      z-index: 30;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 2px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      position: relative;
+    }
+
+    .nav-tab.active {
+      color: var(--primary);
+    }
+
+    .nav-tab.active::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      width: 28px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 0 0 4px 4px;
+    }
+
+    .nav-icon {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    /* 3-लाइन साइड मेन्यू (Drawer) */
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+      opacity: 1;
+    }
+
+    .side-drawer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 84%;
+      max-width: 320px;
+      background: #ffffff;
+      z-index: 55;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease-out;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+    }
+
+    .drawer-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 14px 0 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .drawer-section-title:first-child {
+      margin-top: 2px;
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .drawer-chip-btn {
+      padding: 8px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .drawer-chip-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* मोडल व टोस्ट */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 70;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-overlay.center {
+      align-items: center;
+    }
+
+    .modal-box {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+    }
+
+    .modal-contact-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13px;
+      gap: 8px;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .toast {
+      position: absolute;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(15px);
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      white-space: nowrap;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    /* भाषा चुनने का मेन्यू */
+    .lang-modal-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lang-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .lang-option:active {
+      border-color: var(--primary);
+    }
+
+    .lang-option.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .lang-option .lang-code {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .lang-option .lang-tick {
+      color: var(--primary);
+      font-size: 15px;
+    }
+  
+.screen-hint { font-size: 12px; color: var(--muted); margin: -4px 2px 10px; }
+.profile-hero { display:flex; align-items:center; gap:14px; padding:16px; margin-bottom:12px; border-radius:16px; color:#fff; background:linear-gradient(135deg,#ea580c,#c2410c); }
+.profile-avatar { width:58px; height:58px; flex:none; border-radius:50%; background:#fff; color:#c2410c; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800; }
+.profile-name { font-size:17px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.profile-sub { font-size:12px; opacity:.85; }
+.card .profile-sub { color: var(--muted); opacity:1; }
+.pf-label { display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin:10px 0 4px; }
+.pf-input { width:100%; box-sizing:border-box; padding:10px 12px; font:inherit; font-size:14px; border:1px solid #d6d3d1; border-radius:10px; background:#fff; color:inherit; }
+.points-card { display:flex; align-items:center; gap:12px; }
+.onboard { position:fixed; inset:0; z-index:1000; background:#fff7ed; display:flex; align-items:center; justify-content:center; padding:20px; overflow:auto; }
+.onboard[hidden], .ob-step[hidden] { display:none; }
+.ob-card { width:100%; max-width:400px; }
+.ob-brand { text-align:center; font-weight:800; font-size:16px; color:#c2410c; margin-bottom:18px; }
+.ob-title { font-size:21px; font-weight:800; margin-bottom:4px; }
+.ob-sub { font-size:13px; color:var(--muted); margin-bottom:12px; }
+.ob-err { min-height:18px; margin-top:8px; font-size:12.5px; font-weight:600; color:#dc2626; }
+.ob-role-btn { display:block; width:100%; padding:20px 16px; margin-top:14px; font:inherit; font-size:16px; font-weight:700; text-align:left; border:2px solid #fdba74; border-radius:16px; background:#fff; color:inherit; cursor:pointer; }
+.ob-role-btn:active { background:#ffedd5; }
+.ob-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+.ob-grid .ob-role-btn { margin-top:0; padding:16px 10px; font-size:14px; text-align:center; }
+/* बड़े और सुंदर इनपुट बॉक्स */
+.pf-label { font-size:14px; font-weight:700; color:#44403c; margin:16px 0 6px; }
+.pf-input { min-height:54px; padding:14px 16px; font-size:17px; border:2px solid #fed7aa; border-radius:14px; background:#fff; box-shadow:0 2px 6px rgba(194,65,12,.08); transition:border-color .15s, box-shadow .15s; }
+.pf-input:focus { outline:none; border-color:#ea580c; box-shadow:0 0 0 4px rgba(234,88,12,.18); }
+textarea.pf-input { min-height:140px; line-height:1.5; }
+.ob-card { background:#fff; padding:24px 20px; border-radius:24px; box-shadow:0 10px 30px rgba(194,65,12,.15); }
+.ob-title { font-size:24px; }
+.ob-sub { font-size:14px; line-height:1.5; }
+.ob-step .btn { min-height:54px; font-size:16px; border-radius:14px; }
+.ob-role-btn { padding:24px 18px; font-size:17px; box-shadow:0 3px 10px rgba(194,65,12,.1); }
+.card .pf-input { margin-bottom:2px; }
+@keyframes obIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.ob-step:not([hidden]) { animation:obIn .3s ease; }
+/* काले बॉर्डर वाले खाने */
+.pf-input { border:2px solid #000; background:#fffaf5; box-shadow:0 2px 0 #000; }
+.pf-input:focus { border-color:#000; background:#fff; box-shadow:0 0 0 4px rgba(234,88,12,.35); }
+.pf-label { color:#000; }
+.ob-role-btn { border:2px solid #000; box-shadow:0 3px 0 #000; }
+.ob-role-btn:active { background:#ffedd5; box-shadow:0 1px 0 #000; transform:translateY(2px); }
+/* प्रोफ़ाइल फ़ोटो */
+.profile-hero { flex-direction:column; text-align:center; padding:22px 16px; gap:8px; }
+.pf-photo-wrap { position:relative; width:112px; height:112px; }
+.profile-avatar { width:112px; height:112px; font-size:46px; border:4px solid #fff; padding:0; overflow:hidden; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.25); }
+.profile-avatar img, .avatar img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
+.pf-cam { position:absolute; right:-2px; bottom:-2px; width:36px; height:36px; border-radius:50%; background:#000; color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; border:3px solid #fff; pointer-events:none; }
+.pf-photo-hint { font-size:12px; opacity:.9; }
+textarea.pf-input.pf-about { min-height:110px; }
+/* फ़ोटो कोने में, "अपने बारे में" बॉक्स उसके पास */
+.profile-hero { flex-direction:row; align-items:flex-start; text-align:left; gap:14px; padding:14px; }
+.pf-photo-wrap { width:84px; height:84px; flex:none; }
+.profile-avatar { width:84px; height:84px; font-size:34px; }
+.pf-cam { width:30px; height:30px; font-size:14px; }
+.pf-hero-body { flex:1; min-width:0; }
+.profile-hero textarea.pf-input { min-height:78px; margin-top:8px; padding:10px 12px; font-size:14px; line-height:1.4; border-radius:12px; resize:none; color:#000; background:#fff; box-shadow:none; }
+/* फ़ोटो पर सीधे दबाने से गैलरी खुले: असली फ़ाइल-इनपुट गोल फ़ोटो के ऊपर पारदर्शी रखा है */
+.pf-photo-input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; border-radius:50%; z-index:2; font-size:0; }
+.profile-avatar { pointer-events:none; }
+/* फ़ोटो काटने / ज़ूम करने की स्क्रीन */
+.crop-overlay { position:fixed; inset:0; z-index:1100; background:rgba(0,0,0,.75); display:flex; align-items:center; justify-content:center; padding:16px; }
+.crop-overlay[hidden] { display:none; }
+.crop-card { width:100%; max-width:360px; background:#fff; border-radius:24px; padding:20px; text-align:center; }
+.crop-stage { position:relative; width:280px; height:280px; margin:8px auto 14px; overflow:hidden; border-radius:12px; background:#000; touch-action:none; cursor:grab; }
+.crop-stage canvas { width:280px; height:280px; display:block; }
+.crop-mask { position:absolute; inset:14px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 400px rgba(0,0,0,.55); pointer-events:none; }
+.crop-zoom { display:flex; align-items:center; gap:10px; margin-bottom:16px; font-size:18px; }
+.crop-zoom input { flex:1; accent-color:#ea580c; height:32px; }
+.crop-actions { display:flex; gap:10px; }
+.crop-actions .btn { flex:1; min-height:52px; font-size:15px; border-radius:14px; }
+/* लॉगिन के समय भरी जानकारी: प्रोफ़ाइल बॉक्स और होम कार्ड */
+.pf-detail-box { margin-top:8px; padding:8px; border-radius:12px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.45); }
+.pf-chip { display:inline-block; margin:2px 4px 2px 0; padding:4px 10px; border-radius:999px; background:#fff; color:#9a3412; font-size:12.5px; font-weight:700; }
+.pf-need-label { font-size:11px; opacity:.85; }
+.pf-need { font-size:14px; font-weight:700; line-height:1.4; white-space:pre-wrap; }
+.profile-hero textarea.pf-input { min-height:56px; }
+.wc-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+.wc-chip { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; }
+.wc-about { font-size:12px; color:var(--muted); margin-top:5px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+/* बड़ा, एकदम नज़र पड़ने वाला जानकारी का बॉक्स (पूरी चौड़ाई) */
+.profile-hero { flex-wrap:wrap; }
+.pf-hero-body { align-self:center; }
+.pf-big { flex-basis:100%; width:100%; box-sizing:border-box; background:#fff; color:#000; border:3px solid #000; border-radius:20px; padding:16px 14px; box-shadow:0 4px 0 #000; text-align:center; }
+.pf-big-skill { font-size:30px; line-height:1.2; font-weight:800; color:#c2410c; word-break:break-word; white-space:pre-wrap; }
+.pf-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(80px,1fr)); gap:6px; margin-top:12px; }
+.pf-tile { background:#fff7ed; border:2px solid #000; border-radius:14px; padding:8px 6px; }
+.pf-tile-l { font-size:11.5px; font-weight:700; color:#57534e; }
+.pf-tile-v { font-size:14px; font-weight:800; color:#000; margin-top:2px; }
+.profile-hero textarea.pf-input { flex-basis:100%; width:100%; box-sizing:border-box; margin-top:0; }
+/* होम की लिस्ट: बड़े कार्ड, सब कुछ काला */
+.worker-card.wk-big { display:block; padding:14px; margin-bottom:16px; background:#fff; border:3px solid #000; border-radius:20px; box-shadow:0 4px 0 #000; color:#000; }
+.worker-card.wk-big:active { transform:translateY(2px); box-shadow:0 2px 0 #000; }
+.wk-big, .wk-big * { color:#000; }
+.wk-head { display:flex; align-items:center; gap:14px; }
+.wk-photo { position:relative; flex:none; width:84px; height:84px; border-radius:50%; border:3px solid #000; background:#fff7ed; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:800; overflow:visible; }
+.wk-photo img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
+.wk-dot { position:absolute; right:2px; bottom:2px; width:18px; height:18px; border-radius:50%; background:#16a34a; border:3px solid #fff; }
+.wk-who { min-width:0; }
+.wk-name { font-size:22px; font-weight:800; line-height:1.2; word-break:break-word; }
+.wk-online { font-size:13px; font-weight:700; margin-top:3px; }
+.wk-city { font-size:13px; font-weight:600; margin-top:2px; }
+.wk-skill { margin-top:12px; padding:10px 12px; font-size:26px; font-weight:800; line-height:1.2; text-align:center; background:#ffedd5; border:2px solid #000; border-radius:14px; word-break:break-word; }
+.wk-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(88px,1fr)); gap:8px; margin-top:10px; }
+.wk-tile { text-align:center; padding:8px 6px; background:#fff7ed; border:2px solid #000; border-radius:14px; }
+.wk-tile-l { font-size:11.5px; font-weight:700; }
+.wk-tile-v { font-size:15px; font-weight:800; margin-top:2px; }
+.wk-about { margin-top:10px; font-size:13.5px; line-height:1.45; font-weight:600; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+/* कार्ड के दाएँ खाली हिस्से में कारीगर की अपनी लिखी जानकारी */
+.wk-head { align-items:stretch; }
+.wk-photo { align-self:center; }
+.wk-who { align-self:center; flex:0 1 auto; }
+.wk-aboutbox { flex:1; min-width:0; display:flex; align-items:center; padding:8px 10px; background:#fffbeb; border:2px solid #000; border-radius:14px; overflow:hidden; }
+.wk-aboutbox-t { font-size:12.5px; line-height:1.4; font-weight:600; word-break:break-word; display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
+.wk-aboutbox-t.empty { font-weight:400; font-style:italic; }
+.wk-aboutedit { width:100%; height:100%; min-height:72px; box-sizing:border-box; border:0; outline:0; resize:none; background:transparent; font:inherit; font-size:13px; font-weight:600; line-height:1.4; color:#000; padding:0; }
+.wk-aboutedit::placeholder { color:#000; opacity:.55; font-weight:600; }
+.wk-aboutbox:has(.wk-aboutedit):focus-within { box-shadow:0 0 0 4px rgba(234,88,12,.35); }
+/* सभी बॉक्स में लिखा हुआ बिल्कुल काला */
+.pf-input, .pf-input option, select.pf-input, textarea.pf-input { color:#000 !important; }
+.pf-input::placeholder, .wk-aboutedit::placeholder { color:#000 !important; opacity:1 !important; }
+.wk-aboutedit, .wk-aboutbox-t, .pf-big, .pf-big *, .pf-tile-l, .pf-tile-v, .wk-tile-l, .wk-tile-v, .pf-need, .pf-need-label, .ob-role-btn { color:#000 !important; }
+.pf-label { color:#000 !important; }
+.card .info-row span, .card .info-row strong { color:#000; }
+.pf-big .pf-big-skill { color:#000 !important; }
+/* काम डालने का फ़ॉर्म और काम के कार्ड */
+.post-job-btn { margin:6px 0 12px; min-height:54px; font-size:17px; border:3px solid #000; border-radius:16px; box-shadow:0 4px 0 #000; color:#000 !important; background:#fdba74 !important; font-weight:800; }
+.job-form { max-height:92vh; overflow:auto; text-align:left; }
+.job-form .ob-title { margin-bottom:2px; }
+.job-card { background:#fff; border:3px solid #000; border-radius:20px; box-shadow:0 4px 0 #000; padding:14px; margin-bottom:16px; color:#000; }
+.job-card, .job-card * { color:#000; }
+.job-top { display:flex; justify-content:space-between; gap:8px; font-size:12.5px; font-weight:700; }
+.job-desc { margin-top:10px; font-size:14px; font-weight:600; line-height:1.45; white-space:pre-wrap; }
+.job-place { margin-top:8px; font-size:14px; font-weight:700; }
+.job-actions { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+.job-btn { display:block; box-sizing:border-box; width:100%; min-height:48px; padding:10px; font:inherit; font-size:15px; font-weight:800; text-align:center; text-decoration:none; background:#fed7aa; border:2px solid #000; border-radius:14px; cursor:pointer; }
+.job-btn.on { background:#bbf7d0; }
+.job-acc { margin-top:10px; padding:8px 10px; background:#fffbeb; border:2px solid #000; border-radius:14px; font-size:13px; font-weight:700; }
+.job-acc a { color:#000; text-decoration:underline; }
+.ob-show { display:flex; align-items:center; gap:10px; margin-top:14px; font-size:15px; font-weight:700; color:#000; }
+.ob-show input { width:22px; height:22px; accent-color:#ea580c; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- ऊपर की पट्टी -->
+  <header class="top-bar">
+    <div class="top-left">
+      <button type="button" class="icon-btn" id="open-menu-btn" aria-label="Menu" data-i18n-aria="menuAria">☰</button>
+      <div class="brand-title" data-i18n="brandTitle">राजमिस्त्री बाजार / Mistri Online</div>
+    </div>
+    <button type="button" class="lang-btn" id="lang-toggle-btn" aria-haspopup="dialog" aria-controls="lang-modal">
+      <span>🌐</span>
+      <span id="lang-label">हिंदी</span>
+      <span aria-hidden="true">▾</span>
+    </button>
+  </header>
+
+  <!-- चुना गया शहर बार -->
+  <div class="city-strip">
+    <span style="color:var(--slate); font-weight:600;">
+      <span data-i18n="selectedCityLabel">चुना गया शहर:</span>
+      <strong id="active-city-text" style="color:var(--navy);">सभी शहर</strong>
+    </span>
+    <button type="button" class="city-strip-btn" id="city-strip-change" data-i18n="changeCityBtn">📍 शहर बदलें</button>
+  </div>
+
+  <!-- मुख्य स्क्रीन -->
+  <main class="main-content" id="main-scroll">
+
+    <!-- 1. होम स्क्रीन -->
+    <section id="screen-home" class="screen active">
+<div id="my-need-card"></div>
+      <div class="filter-scroll" id="home-skill-filters">
+        <button type="button" class="chip active" data-skill="सभी" data-i18n="skillAll">सभी काम</button>
+        <button type="button" class="chip" data-skill="राजमिस्त्री" data-i18n="skillMason">राजमिस्त्री</button>
+        <button type="button" class="chip" data-skill="फिटर" data-i18n="skillFitter">फिटर</button>
+        <button type="button" class="chip" data-skill="टाइल मिस्त्री" data-i18n="skillTile">टाइल मिस्त्री</button>
+        <button type="button" class="chip" data-skill="प्लंबर" data-i18n="skillPlumber">प्लंबर</button>
+        <button type="button" class="chip" data-skill="इलेक्ट्रीशियन" data-i18n="skillElec">इलेक्ट्रीशियन</button>
+        <button type="button" class="chip" data-skill="लेबर" data-i18n="skillLabor">लेबर / हेल्पर</button>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">
+          <span class="dot-online"></span>
+          <span data-i18n="onlineWorkersHeading">ऑनलाइन मिस्त्री व लेबर</span>
+          <span>(<span id="online-count">0</span>)</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="refresh-db-btn" style="padding:5px 10px; font-size:11.5px;" data-i18n="refreshBtn">🔄 रिफ्रेश</button>
+      </div>
+
+      <div id="online-workers-list"></div>
+
+    </section>
+
+    <!-- 2. डेली काम स्क्रीन -->
+<section id="screen-daily" class="screen">
+<div class="section-header">
+<div class="section-title" data-i18n="dailyTitle">🛠️ डेली काम</div>
+</div>
+<div class="screen-hint" data-i18n="dailyHint">रोज़ का काम और दिहाड़ी यहाँ दिखेगी</div>
+<button type="button" class="btn btn-primary btn-block post-job-btn" data-kind="daily" data-i18n="postJob">➕ काम डालें</button>
+<div id="daily-jobs-list"></div>
+</section>
+
+<!-- 3. दूर का काम (दूसरे शहर में काम ढूंढें) -->
+<section id="screen-far" class="screen">
+<div class="section-header">
+<div class="section-title" data-i18n="farTitle">🚆 दूर का काम</div>
+</div>
+<div class="screen-hint" data-i18n="farHint">दूसरे शहर में काम ढूंढें</div>
+<button type="button" class="btn btn-primary btn-block post-job-btn" data-kind="far" data-i18n="postJob">➕ काम डालें</button>
+<div class="filter-scroll" id="far-city-filters">
+<button type="button" class="chip active" data-city="सभी शहर" data-i18n="cityAll">सभी शहर</button>
+<button type="button" class="chip" data-city="मुंबई" data-i18n="cityMumbai">मुंबई</button>
+<button type="button" class="chip" data-city="दिल्ली" data-i18n="cityDelhi">दिल्ली</button>
+<button type="button" class="chip" data-city="हैदराबाद" data-i18n="cityHyderabad">हैदराबाद</button>
+<button type="button" class="chip" data-city="चेन्नई" data-i18n="cityChennai">चेन्नई</button>
+<button type="button" class="chip" data-city="कोलकाता" data-i18n="cityKolkata">कोलकाता</button>
+<button type="button" class="chip" data-city="चोपड़ा" data-i18n="cityChopra">चोपड़ा</button>
+<button type="button" class="chip" data-city="बेंगलुरु" data-i18n="cityBengaluru">बेंगलुरु</button>
+</div>
+<div id="far-jobs-list"></div>
+</section>
+
+<!-- 4. प्रोफ़ाइल (ग्राहक) -->
+<section id="screen-profile" class="screen"></section>
+
+</main>
+
+  <!-- नीचे के 4 मुख्य टैब -->
+  <nav class="bottom-nav">
+<button type="button" class="nav-tab active" data-tab="home">
+<span class="nav-icon">🏠</span>
+<span data-i18n="navHome">होम</span>
+</button>
+<button type="button" class="nav-tab" data-tab="daily">
+<span class="nav-icon">🛠️</span>
+<span data-i18n="navDaily">डेली काम</span>
+</button>
+<button type="button" class="nav-tab" data-tab="far">
+<span class="nav-icon">🚆</span>
+<span data-i18n="navFar">दूर का काम</span>
+</button>
+<button type="button" class="nav-tab" data-tab="profile">
+<span class="nav-icon">👤</span>
+<span data-i18n="navProfile">प्रोफ़ाइल व रिडीम</span>
+</button>
+</nav>
+
+  <!-- 3-लाइन (☰) साइड मेन्यू -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="side-drawer" id="side-drawer">
+    <div class="drawer-header">
+      <div>
+        <div style="font-weight:700; font-size:15px;" data-i18n="brandTitle">राजमिस्त्री बाजार / Mistri Online</div>
+        <div style="font-size:11px; color:#fdba74;" data-i18n="drawerSub">काम, शहर और सेवाएं चुनें</div>
+      </div>
+      <button type="button" class="icon-btn" id="close-menu-btn" style="width:32px; height:32px; font-size:15px;">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section-title" data-i18n="drawerCitiesSec">दूर-दूर के शहर चुनें</div>
+      <div class="drawer-grid" id="drawer-cities-grid">
+        <button type="button" class="drawer-chip-btn active" data-city="सभी शहर" data-icon="🌐" data-i18n="cityAll">🌐 सभी शहर</button>
+        <button type="button" class="drawer-chip-btn" data-city="मुंबई" data-icon="📍" data-i18n="cityMumbai">📍 मुंबई</button>
+        <button type="button" class="drawer-chip-btn" data-city="दिल्ली" data-icon="📍" data-i18n="cityDelhi">📍 दिल्ली</button>
+        <button type="button" class="drawer-chip-btn" data-city="हैदराबाद" data-icon="📍" data-i18n="cityHyderabad">📍 हैदराबाद</button>
+        <button type="button" class="drawer-chip-btn" data-city="चेन्नई" data-icon="📍" data-i18n="cityChennai">📍 चेन्नई</button>
+        <button type="button" class="drawer-chip-btn" data-city="कोलकाता" data-icon="📍" data-i18n="cityKolkata">📍 कोलकाता</button>
+        <button type="button" class="drawer-chip-btn" data-city="चोपड़ा" data-icon="📍" data-i18n="cityChopra">📍 चोपड़ा</button>
+        <button type="button" class="drawer-chip-btn" data-city="बेंगलुरु" data-icon="📍" data-i18n="cityBengaluru">📍 बेंगलुरु</button>
+      </div>
+
+      <div class="drawer-section-title" data-i18n="drawerWorksSec">काम के विकल्प</div>
+      <div class="drawer-grid" id="drawer-works-grid">
+        <button type="button" class="drawer-chip-btn active" data-work="सभी" data-icon="✨" data-i18n="skillAll">✨ सभी काम</button>
+        <button type="button" class="drawer-chip-btn" data-work="राजमिस्त्री" data-icon="🧱" data-i18n="skillMason">🧱 राजमिस्त्री</button>
+        <button type="button" class="drawer-chip-btn" data-work="फिटर" data-icon="🔧" data-i18n="skillFitter">🔧 फिटर</button>
+        <button type="button" class="drawer-chip-btn" data-work="टाइल मिस्त्री" data-icon="🟦" data-i18n="skillTile">🟦 टाइल मिस्त्री</button>
+        <button type="button" class="drawer-chip-btn" data-work="प्लंबर" data-icon="🚰" data-i18n="skillPlumber">🚰 प्लंबर</button>
+        <button type="button" class="drawer-chip-btn" data-work="इलेक्ट्रीशियन" data-icon="⚡" data-i18n="skillElec">⚡ इलेक्ट्रीशियन</button>
+        <button type="button" class="drawer-chip-btn" data-work="लेबर" data-icon="👷" data-i18n="skillLabor">👷 लेबर / हेल्पर</button>
+        <button type="button" class="drawer-chip-btn" data-work="पेंटर" data-icon="🎨" data-i18n="skillPainter">🎨 पेंटर</button>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- वर्कर डिटेल पॉपअप -->
+  <div class="modal-overlay" id="worker-modal">
+    <div class="modal-box" id="worker-modal-content"></div>
+  </div>
+
+  <!-- भाषा चुनने का मेन्यू -->
+  <div class="modal-overlay center" id="lang-modal" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title">
+    <div class="modal-box">
+      <div class="lang-modal-title"><span>🌐</span><span id="lang-modal-title" data-i18n="langMenuTitle">भाषा चुनें</span></div>
+      <div class="lang-list" id="lang-list"></div>
+      <button type="button" class="btn btn-secondary btn-block" id="lang-close-btn" data-i18n="btnBackHome">← बैक</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<div class="onboard" id="onboard">
+<div class="ob-card">
+<div class="ob-brand" data-i18n="brandTitle">राजमिस्त्री बाजार / Mistri Online</div>
+
+<!-- स्टेप 1: मोबाइल नंबर + पासवर्ड -->
+<section class="ob-step" id="ob-auth">
+<div class="ob-title" id="ob-auth-title"></div>
+<div class="ob-sub" data-i18n="obSub">मोबाइल नंबर और पासवर्ड डालें</div>
+<label class="pf-label" for="ob-phone" data-i18n="obPhone">मोबाइल नंबर</label>
+<input class="pf-input" id="ob-phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel">
+<label class="pf-label" for="ob-pass" data-i18n="obPass">पासवर्ड</label>
+<input class="pf-input" id="ob-pass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+<div id="ob-pass2-wrap">
+<label class="pf-label" for="ob-pass2" data-i18n="obPass2">पासवर्ड दोबारा डालें</label>
+<input class="pf-input" id="ob-pass2" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+</div>
+<div class="ob-err" id="ob-viewer-warn" hidden style="margin-bottom:8px;" data-i18n="obViewerWarn">⚠️ यह छोटा व्यूअर इंटरनेट रोकता है। फ़ाइल को WhatsApp से भेजकर Chrome में खोलिए, या ऐप का लिंक इस्तेमाल कीजिए।</div>
+<label class="ob-show"><input type="checkbox" id="ob-show"> <span data-i18n="obShowPw">पासवर्ड दिखाएँ</span></label>
+<div class="ob-err" id="ob-err"></div>
+<button type="button" class="btn btn-primary btn-block" id="ob-auth-btn" style="margin-top:10px;"></button>
+<button type="button" class="btn btn-secondary btn-block" id="ob-mode-btn" style="margin-top:8px;"></button>
+</section>
+
+<!-- स्टेप 2: काम करना है या करवाना है -->
+<section class="ob-step" id="ob-role" hidden>
+<div class="ob-title" data-i18n="obRoleTitle">आप क्या चाहते हैं?</div>
+<div class="ob-sub" data-i18n="obRoleSub">एक विकल्प चुनें</div>
+<button type="button" class="ob-role-btn" data-role="worker" data-i18n="obRoleWorker">💼 मैं काम करना चाहता/चाहती हूँ</button>
+<button type="button" class="ob-role-btn" data-role="customer" data-i18n="obRoleCustomer">🏠 मैं काम करवाना चाहता/चाहती हूँ</button>
+</section>
+
+<section class="ob-step" id="ob-loading" hidden>
+<div class="ob-title" data-i18n="obLoading" style="text-align:center;">लोड हो रहा है…</div>
+</section>
+
+<!-- स्टेप 3 (काम करने वाले के लिए) -->
+<section class="ob-step" id="ob-worker" hidden>
+<div class="ob-title" data-i18n="obWorkerTitle">आप कैसा काम करना चाहते हैं?</div>
+<div class="ob-sub" data-i18n="obRoleSub">एक विकल्प चुनें</div>
+<button type="button" class="ob-role-btn" data-wtype="daily" data-i18n="obWorkDaily">🛠️ डेली काम</button>
+<button type="button" class="ob-role-btn" data-wtype="far" data-i18n="obWorkFar">🚆 दूर का काम (दूसरे शहर में)</button>
+</section>
+
+<!-- स्टेप 3 (काम करवाने वाले के लिए) -->
+<section class="ob-step" id="ob-customer" hidden>
+<div class="ob-title" data-i18n="obCustTitle">आप क्या काम करवाना चाहते हैं?</div>
+<div class="ob-sub" data-i18n="obCustSub">अपना काम यहाँ लिखें</div>
+<textarea class="pf-input" id="ob-need-text" rows="4" maxlength="200" style="resize:none;"></textarea>
+<div class="ob-err" id="ob-need-err"></div>
+<button type="button" class="btn btn-primary btn-block" id="ob-need-btn" data-i18n="obNext" style="margin-top:10px;">आगे बढ़ें →</button>
+</section>
+
+<!-- स्टेप 4 (काम करने वाले की जानकारी) -->
+<section class="ob-step" id="ob-wprofile" hidden>
+<div class="ob-title" data-i18n="obWProfTitle">अपनी जानकारी लिखें</div>
+<div class="ob-sub" data-i18n="obWProfSub">ग्राहक यही जानकारी देखेंगे</div>
+<label class="pf-label" for="wf-name" data-i18n="wfName">आपका नाम</label>
+<input class="pf-input" id="wf-name" type="text" maxlength="40">
+<label class="pf-label" for="wf-skill" data-i18n="wfSkill">आपको कौन सा काम आता है? (जैसे: मैं फिटर हूँ)</label>
+<input class="pf-input" id="wf-skill" type="text" maxlength="60" list="work-list" autocomplete="off">
+<datalist id="work-list"><option value="राजमिस्त्री"><option value="लेबर"><option value="टाइल मिस्त्री"><option value="फिटर"><option value="प्लंबर"><option value="इलेक्ट्रीशियन"><option value="पेंटर"><option value="कारपेंटर / बढ़ई"><option value="वेल्डर"><option value="POP / फॉल्स सीलिंग"><option value="वॉटरप्रूफिंग"><option value="सरिया / बार बेंडिंग"><option value="सेंटरिंग / शटरिंग"><option value="ढलाई / कंक्रीट मज़दूर"><option value="खुदाई मज़दूर"><option value="पत्थर / मार्बल / ग्रेनाइट"><option value="ग्लास / एल्युमिनियम"><option value="लोहार / ग्रिल-गेट"><option value="AC / फ्रिज मैकेनिक"><option value="पंप / मोटर मैकेनिक"><option value="फ़र्नीचर / पॉलिश"><option value="छत / टीन शेड"><option value="CCTV / कैमरा"><option value="सफ़ाई / झाड़ू-पोछा"><option value="लोडिंग / अनलोडिंग"><option value="शिफ्टिंग / पैकर्स"><option value="ड्राइवर"><option value="JCB / ट्रैक्टर / क्रेन"><option value="माली / बागवानी"><option value="सिक्योरिटी गार्ड"><option value="रसोइया / कैटरिंग"><option value="अन्य काम"></datalist>
+<label class="pf-label" for="wf-exp" data-i18n="wfExp">काम का अनुभव (कितने साल)</label>
+<input class="pf-input" id="wf-exp" type="tel" inputmode="numeric" maxlength="2">
+<label class="pf-label" for="wf-rate" data-i18n="wfRate">रोज़ की दिहाड़ी / सैलरी (₹)</label>
+<input class="pf-input" id="wf-rate" type="tel" inputmode="numeric" maxlength="6">
+<div class="ob-err" id="wf-err"></div>
+<button type="button" class="btn btn-primary btn-block" id="wf-save" data-i18n="wfSave" style="margin-top:10px;">सेव करें और आगे बढ़ें</button>
+</section>
+
+</div>
+</div>
+
+<div class="crop-overlay" id="crop-overlay" hidden>
+<div class="crop-card">
+<div class="ob-title" data-i18n="cropTitle">फ़ोटो सेट करें</div>
+<div class="ob-sub" data-i18n="cropHint">उँगली से सरकाएँ और नीचे स्लाइडर से बड़ा-छोटा करें</div>
+<div class="crop-stage" id="crop-stage">
+<canvas id="crop-canvas" width="560" height="560"></canvas>
+<div class="crop-mask"></div>
+</div>
+<div class="crop-zoom"><span>➖</span><input type="range" id="crop-zoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><span>➕</span></div>
+<div class="crop-actions">
+<button type="button" class="btn btn-secondary" id="crop-cancel" data-i18n="cropCancel">रद्द करें</button>
+<button type="button" class="btn btn-primary" id="crop-save" data-i18n="cropSave">फ़ोटो लगाएँ</button>
+</div>
+</div>
+</div>
+
+<div class="crop-overlay" id="job-overlay" hidden>
+<div class="crop-card job-form">
+<div class="ob-title" id="jf-title"></div>
+<label class="pf-label" for="jf-cat" data-i18n="jfCat">कौन सा काम / कैसा मज़दूर चाहिए</label>
+<select class="pf-input" id="jf-cat"></select>
+<label class="pf-label" for="jf-count" data-i18n="jfCount">कितने आदमी चाहिए</label>
+<input class="pf-input" id="jf-count" type="tel" inputmode="numeric" maxlength="3" value="1">
+<label class="pf-label" for="jf-days" data-i18n="jfDays">कितने दिन का काम है</label>
+<input class="pf-input" id="jf-days" type="tel" inputmode="numeric" maxlength="3">
+<label class="pf-label" for="jf-wage" data-i18n="jfWage">रोज़ की दिहाड़ी (₹)</label>
+<input class="pf-input" id="jf-wage" type="tel" inputmode="numeric" maxlength="6">
+<label class="pf-label" for="jf-city" data-i18n="jfCity">शहर</label>
+<select class="pf-input" id="jf-city"></select>
+<label class="pf-label" for="jf-place" data-i18n="jfPlace">जगह / इलाका (जैसे: सेक्टर 5)</label>
+<input class="pf-input" id="jf-place" type="text" maxlength="80">
+<label class="pf-label" for="jf-desc" data-i18n="jfDesc">काम के बारे में लिखें</label>
+<textarea class="pf-input" id="jf-desc" rows="3" maxlength="300" style="resize:none;"></textarea>
+<div class="ob-err" id="jf-err"></div>
+<div class="crop-actions" style="margin-top:10px;">
+<button type="button" class="btn btn-secondary" id="jf-cancel" data-i18n="cropCancel">रद्द करें</button>
+<button type="button" class="btn btn-primary" id="jf-post" data-i18n="jfPost">काम डालें</button>
+</div>
+</div>
+</div>
+
+<script>
+  (function () {
+    "use strict";
+
+    /**
+     * वास्तविक डेटाबेस / Firebase कनेक्शन सेटअप:
+     * अपना असली Firebase Realtime Database URL नीचे डालें (जैसे: "https://your-project-id.firebaseio.com")
+     * खाली रहने पर ऐप बिना किसी नकली डेटा के स्थानीय स्टोरेज (localStorage) से असली डेटा दिखाएगा।
+     */
+    // Firebase प्रोजेक्ट (MistriBazaar): ये पते सार्वजनिक होते हैं, सुरक्षा Rules से बनती है
+    const FB = {
+      apiKey: "AIzaSyBfiJyNgpFaEEjy_oR62cMB6uKclmcwHGg",
+      db: "https://mistribazaar-a4fbe-default-rtdb.asia-southeast1.firebasedatabase.app",
+    };
+
+    // सुरक्षित स्टोरेज हेल्पर (मोबाइल में कॉपी), ज़रूरी चीज़ें बदलते ही क्लाउड में भी जाती हैं
+    const Storage = {
+      get(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      },
+      set(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          // स्टोरेज उपलब्ध न होने पर शांत रहें
+        }
+        try {
+          if (/^mb_(role|wtype|need|wprofile|profile|photo)_/.test(key)) cloud.schedule();
+        } catch (err) { /* क्लाउड तैयार नहीं */ }
+      }
+    };
+
+    // Firebase: लॉगिन (Authentication) और डेटाबेस, सीधे REST से
+    const cloud = {
+      s: Storage.get("mb_fb", null), // { uid, idToken, refreshToken, exp, phone }
+      timer: null, pulling: false, sentU: "", sentW: "",
+      async auth(kind, phone, pw) {
+        const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:" + kind + "?key=" + FB.apiKey, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: phone + "@mistribazaar.app", password: pw, returnSecureToken: true }),
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error((d.error && d.error.message) || "ERR");
+        this.s = { uid: d.localId, idToken: d.idToken, refreshToken: d.refreshToken, exp: Date.now() + (Number(d.expiresIn) - 60) * 1000, phone };
+        localStorage.setItem("mb_fb", JSON.stringify(this.s));
+      },
+      async token() {
+        if (!this.s) throw new Error("SESSION");
+        if (Date.now() < this.s.exp) return this.s.idToken;
+        const r = await fetch("https://securetoken.googleapis.com/v1/token?key=" + FB.apiKey, {
+          method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(this.s.refreshToken),
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error("SESSION");
+        Object.assign(this.s, { idToken: d.id_token, refreshToken: d.refresh_token, exp: Date.now() + (Number(d.expires_in) - 60) * 1000 });
+        localStorage.setItem("mb_fb", JSON.stringify(this.s));
+        return this.s.idToken;
+      },
+      async db(method, path, body, query) {
+        const tk = await this.token();
+        const r = await fetch(FB.db + "/" + path + ".json?" + (query ? query + "&" : "") + "auth=" + encodeURIComponent(tk), {
+          method, headers: body !== undefined ? { "Content-Type": "application/json" } : undefined,
+          body: body !== undefined ? JSON.stringify(body) : undefined,
+        });
+        if (!r.ok) throw new Error("DB " + r.status);
+        return r.json();
+      },
+      // क्लाउड से अपनी जानकारी मोबाइल में लाना (नए फ़ोन पर लॉगिन के लिए)
+      async pull() {
+        const u = await this.db("GET", "users/" + this.s.uid);
+        if (!u) return;
+        const ph = this.s.phone;
+        if (u.role) Storage.set("mb_role_" + ph, u.role);
+        if (u.wtype) Storage.set("mb_wtype_" + ph, u.wtype);
+        if (u.need) Storage.set("mb_need_" + ph, u.need);
+        if (u.wprofile) Storage.set("mb_wprofile_" + ph, u.wprofile);
+        if (u.profile) Storage.set("mb_profile_" + ph, u.profile);
+        const photo = await this.db("GET", "users/" + this.s.uid + "/photo");
+        if (photo) Storage.set("mb_photo_" + ph, photo);
+        this.sentU = this.sentW = photo || "";
+      },
+      schedule() {
+        if (!this.s || this.pulling) return;
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => this.push().catch(() => {}), 700);
+      },
+      // मोबाइल की जानकारी क्लाउड में भेजना (users = निजी, workers = ग्राहकों को दिखने वाली)
+      async push() {
+        if (!this.s || this.pulling) return;
+        const ph = this.s.phone, uid = this.s.uid;
+        const role = Storage.get("mb_role_" + ph, "");
+        const wp = Storage.get("mb_wprofile_" + ph, null);
+        const pr = Storage.get("mb_profile_" + ph, {});
+        const wtype = Storage.get("mb_wtype_" + ph, "");
+        const photo = Storage.get("mb_photo_" + ph, "");
+        await this.db("PATCH", "users/" + uid, { phone: ph, role, wtype, need: Storage.get("mb_need_" + ph, ""), wprofile: wp, profile: pr });
+        if (photo && photo !== this.sentU) { await this.db("PUT", "users/" + uid + "/photo", photo); this.sentU = photo; }
+        if (role === "worker" && wp) {
+          await this.db("PATCH", "workers/" + uid, { name: wp.name, skill: mapSkill(wp.skill), city: pr.city || "", rate: wp.rate || "", exp: wp.exp || "", phone: ph, about: pr.about || "", wtype, online: true });
+          if (photo && photo !== this.sentW) { await this.db("PUT", "workers/" + uid + "/photo", photo); this.sentW = photo; }
+        } else if (role) {
+          await this.db("DELETE", "workers/" + uid);
+        }
+        loadWorkersFromDB();
+      },
+      logout() {
+        this.s = null; this.sentU = this.sentW = "";
+        localStorage.removeItem("mb_fb");
+      },
+    };
+
+    // डेटाबेस सर्विस: लॉगिन हो तो क्लाउड के कारीगर, वरना मोबाइल की कॉपी
+    const DatabaseService = {
+      async fetchOnlineWorkers() {
+        if (cloud.s) {
+          try {
+            const d = await cloud.db("GET", "workers", undefined, 'orderBy="online"&equalTo=true');
+            return Object.keys(d || {}).map((k) => ({ id: k, ...d[k] })).filter((w) => w.online === true);
+          } catch (err) { /* नीचे मोबाइल की कॉपी */ }
+        }
+        return Storage.get("mb_real_workers", []).filter((w) => w.online === true);
+      }
+    };
+
+        // भारतीय भाषाओं का पूरा शब्दकोश (11 भाषाएं)
+    const LANGS = [
+      { code: "hi", name: "हिंदी" },
+      { code: "en", name: "English" },
+      { code: "bn", name: "বাংলা" },
+      { code: "te", name: "తెలుగు" },
+      { code: "ta", name: "தமிழ்" },
+      { code: "mr", name: "मराठी" },
+      { code: "gu", name: "ગુજરાતી" },
+      { code: "kn", name: "ಕನ್ನಡ" },
+      { code: "ml", name: "മലയാളം" },
+      { code: "pa", name: "ਪੰਜਾਬੀ" },
+      { code: "or", name: "ଓଡ଼ିଆ" },
+    ];
+
+    const i18n = {
+      hi: {
+        selectedCityLabel: "चुना गया शहर:",
+        changeCityBtn: "📍 शहर बदलें",
+        skillAll: "सभी काम",
+        skillMason: "राजमिस्त्री",
+        skillFitter: "फिटर",
+        skillTile: "टाइल मिस्त्री",
+        skillPlumber: "प्लंबर",
+        skillElec: "इलेक्ट्रीशियन",
+        skillLabor: "लेबर / हेल्पर",
+        onlineWorkersHeading: "ऑनलाइन मिस्त्री व लेबर",
+        refreshBtn: "🔄 रिफ्रेश",
+        noOnlineWorkersMsg: "अभी कोई ऑनलाइन मिस्त्री उपलब्ध नहीं है",
+        noOnlineWorkersDesc: "डेटाबेस में अभी कोई सक्रिय मिस्त्री ऑनलाइन नहीं है। आप सीधे बुकिंग फॉर्म भर सकते हैं या मिस्त्री प्रोफ़ाइल से ऑनलाइन जुड़ सकते हैं।",
+        mapTitle: "🗺️ लाइव मैप",
+        getLocationBtn: "📍 मेरी लोकेशन",
+        currentLocationTitle: "आपकी लोकेशन",
+        youAreHere: "आप",
+        lblPhone: "मोबाइल नंबर",
+        lblCity: "शहर",
+        btnBackHome: "← बैक",
+        navHome: "होम",
+        navMap: "लाइव मैप",
+        navBook: "घर बुलाएं",
+        navDaily: "डेली काम", navFar: "दूर का काम",
+        dailyTitle: "🛠️ डेली काम", dailyHint: "रोज़ का काम और दिहाड़ी यहाँ दिखेगी", dailyEmpty: "अभी कोई डेली काम उपलब्ध नहीं है",
+        farTitle: "🚆 दूर का काम", farHint: "दूसरे शहर में काम ढूंढें", farEmpty: "इस शहर में अभी कोई काम नहीं है",
+        jobCall: "📞 कॉल करें", profileGuest: "आपका नाम", profilePhoneHint: "मोबाइल नंबर जोड़ें", profileDetails: "मेरी जानकारी",
+        profileName: "नाम", profilePhone: "मोबाइल नंबर (10 अंक)", profileCity: "शहर", profileCityPick: "शहर चुनें",
+        profileSave: "सेव करें", profileSaved: "प्रोफ़ाइल सेव हो गई", profilePoints: "रिडीम पॉइंट", profilePointsSub: "रिडीम जल्द शुरू होगा",
+        obSub: "मोबाइल नंबर और पासवर्ड डालें", obPhone: "मोबाइल नंबर", obPass: "पासवर्ड", obPass2: "पासवर्ड दोबारा डालें",
+        obSignupTitle: "नया खाता बनाएँ", obLoginTitle: "लॉगिन करें", obSignupBtn: "खाता बनाएँ", obLoginBtn: "लॉगिन",
+        obToLogin: "पहले से खाता है? लॉगिन करें", obToSignup: "नया खाता बनाएँ",
+        obErrPhone: "10 अंक का सही मोबाइल नंबर डालें", obErrPassLen: "पासवर्ड कम से कम 6 अक्षर का रखें",
+        obErrMatch: "दोनों पासवर्ड एक जैसे नहीं हैं", obErrExists: "यह नंबर पहले से है, लॉगिन करें", obErrWrong: "नंबर या पासवर्ड गलत है। अगर इस नंबर से पहले खाता नहीं बनाया है, तो नीचे से नया खाता बनाइए।", obShowPw: "पासवर्ड दिखाएँ", obViewerWarn: "⚠️ यह छोटा व्यूअर इंटरनेट रोकता है। फ़ाइल को WhatsApp से भेजकर Chrome में खोलिए, या ऐप का लिंक इस्तेमाल कीजिए।", obLoading: "लोड हो रहा है…", obErrNet: "इंटरनेट या सर्वर की दिक्कत है। इंटरनेट चालू हो, तो इस फ़ाइल को Chrome ब्राउज़र में खोलिए (फ़ोन के अंदर वाले छोटे व्यूअर में नेटवर्क बंद हो सकता है)।", obErrMany: "बहुत बार कोशिश हुई, थोड़ी देर बाद फिर करें", obErrOp: "Firebase में Email/Password चालू नहीं है",
+        obRoleTitle: "आप क्या चाहते हैं?", obRoleSub: "एक विकल्प चुनें",
+        obRoleWorker: "💼 मैं काम करना चाहता/चाहती हूँ", obRoleCustomer: "🏠 मैं काम करवाना चाहता/चाहती हूँ",
+        roleWorkerLbl: "आप: काम करने वाले", roleCustomerLbl: "आप: काम करवाने वाले",
+        btnChangeRole: "काम का विकल्प बदलें", btnLogout: "लॉग आउट", obWelcome: "स्वागत है!",
+        obWorkerTitle: "आप कैसा काम करना चाहते हैं?", obWorkDaily: "🛠️ डेली काम", obWorkFar: "🚆 दूर का काम (दूसरे शहर में)",
+        obCustTitle: "आप क्या काम करवाना चाहते हैं?", obCustSub: "अपना काम यहाँ लिखें, जैसे: घर में टाइल लगाने के लिए मिस्त्री चाहिए",
+        obNext: "आगे बढ़ें →", obErrNeed: "पहले अपना काम लिखें", needLabel: "आपका काम",
+        obWProfTitle: "अपनी जानकारी लिखें", obWProfSub: "ग्राहक यही जानकारी देखेंगे", wfName: "आपका नाम",
+        wfSkill: "आपको कौन सा काम आता है? (जैसे: मैं फिटर हूँ)", wfExp: "काम का अनुभव (कितने साल)", wfRate: "रोज़ की दिहाड़ी / सैलरी (₹)",
+        wfSave: "सेव करें और आगे बढ़ें", obErrWName: "अपना नाम लिखें", obErrWSkill: "अपना काम लिखें",
+        wprofCardTitle: "मेरी काम की जानकारी", wprofEdit: "जानकारी बदलें", lblExp: "अनुभव", yrsWord: "साल",
+        lblWorkKind: "काम का तरीका", aboutHere: "✍️ यहाँ लिखें",
+        postJob: "➕ काम डालें", jfTitleDaily: "डेली काम डालें", jfTitleFar: "दूर का काम डालें",
+        jfCat: "कौन सा काम / कैसा मज़दूर चाहिए", jfCount: "कितने आदमी चाहिए", jfDays: "कितने दिन का काम है", jfWage: "रोज़ की दिहाड़ी (₹)",
+        jfCity: "शहर", jfCityPick: "शहर चुनें", jfPlace: "जगह / इलाका (जैसे: सेक्टर 5)", jfDesc: "काम के बारे में लिखें", jfPost: "काम डालें",
+        jfErrWage: "रोज़ की दिहाड़ी लिखें", jfErrCity: "शहर चुनें", jobPosted: "काम डाल दिया गया",
+        jobPeople: "आदमी चाहिए", jobDaysL: "दिन", jobWageL: "दिहाड़ी", jobIWill: "✋ मैं करूँगा", jobAccepted: "✅ आप तैयार हैं (वापस लें)",
+        jobCall: "📞 कॉल करें", jobDelete: "🗑️ काम हटाएँ", jobSure: "पक्का हटाएँ?", jobReady: "तैयार लोग",
+        jobToday: "आज", jobYesterday: "कल", jobDaysAgo: "दिन पहले", jobBy: "डालने वाले", jobCustomer: "ग्राहक", needEdit: "काम बदलें",
+        photoHint: "फ़ोटो लगाने / बदलने के लिए दबाएँ", photoSaved: "फ़ोटो सेव हो गई", photoErr: "फ़ोटो नहीं खुल सकी", cropTitle: "फ़ोटो सेट करें", cropHint: "उँगली से सरकाएँ और नीचे स्लाइडर से बड़ा-छोटा करें", cropCancel: "रद्द करें", cropSave: "फ़ोटो लगाएँ", profileAbout: "अपने बारे में कुछ भी लिखें",
+        navProfile: "प्रोफ़ाइल व रिडीम",
+        drawerSub: "काम, शहर और सेवाएं चुनें",
+        drawerCitiesSec: "दूर-दूर के शहर चुनें",
+        drawerWorksSec: "काम के विकल्प",
+        btnCallNow: "📞 कॉल करें",
+        btnWhatsApp: "💬 WhatsApp",
+        brandTitle: "राजमिस्त्री बाजार / Mistri Online",
+        langMenuTitle: "भाषा चुनें",
+        langChanged: "भाषा",
+        skillPainter: "पेंटर",
+        cityAll: "सभी शहर",
+        cityMumbai: "मुंबई",
+        cityDelhi: "दिल्ली",
+        cityHyderabad: "हैदराबाद",
+        cityChennai: "चेन्नई",
+        cityKolkata: "कोलकाता",
+        cityChopra: "चोपड़ा",
+        cityBengaluru: "बेंगलुरु",
+        badgeOnline: "ऑनलाइन",
+        perDay: "/दिन",
+        lblDistance: "दूरी",
+        lblDailyRateShort: "दैनिक रेट",
+        orderNowLiveMap: "अभी मंगवाएं / लाइव मैप",
+        waMessage: "नमस्ते {name}, मुझे राजमिस्त्री बाजार / Mistri Online से {skill} के काम के लिए संपर्क करना है।",
+        availableWord: "उपलब्ध",
+        gpsUnsupported: "ब्राउज़र में GPS समर्थित नहीं है",
+        gpsUpdated: "असली GPS लोकेशन मिल गई!",
+        gpsDenied: "लोकेशन अनुमति नहीं मिली",
+        listRefreshed: "सूची अपडेट की गई",
+        comingSoonTitle: "🚧 जल्द उपलब्ध होगा",
+        menuAria: "मेन्यू",
+      },
+      en: {
+        selectedCityLabel: "Selected City:",
+        changeCityBtn: "📍 Change City",
+        skillAll: "All Work",
+        skillMason: "Mason",
+        skillFitter: "Fitter",
+        skillTile: "Tile Mason",
+        skillPlumber: "Plumber",
+        skillElec: "Electrician",
+        skillLabor: "Labor / Helper",
+        onlineWorkersHeading: "Online Mistri & Labor",
+        refreshBtn: "🔄 Refresh",
+        noOnlineWorkersMsg: "No online mistri available right now",
+        noOnlineWorkersDesc: "There are currently no active online workers in the database. You can submit a home booking request or register as a worker from your profile.",
+        mapTitle: "🗺️ Live Map",
+        getLocationBtn: "📍 My Location",
+        currentLocationTitle: "Your Location",
+        youAreHere: "You",
+        lblPhone: "Mobile Number",
+        lblCity: "City",
+        btnBackHome: "← Back",
+        navHome: "Home",
+        navMap: "Live Map",
+        navBook: "Book Home",
+        navDaily: "Daily Work", navFar: "Work Far Away",
+        dailyTitle: "🛠️ Daily Work", dailyHint: "Everyday work and daily-wage jobs will show here", dailyEmpty: "No daily work available right now",
+        farTitle: "🚆 Work Far Away", farHint: "Find work in another city", farEmpty: "No work in this city right now",
+        jobCall: "📞 Call", profileGuest: "Your name", profilePhoneHint: "Add mobile number", profileDetails: "My details",
+        profileName: "Name", profilePhone: "Mobile number (10 digits)", profileCity: "City", profileCityPick: "Select city",
+        profileSave: "Save", profileSaved: "Profile saved", profilePoints: "Redeem points", profilePointsSub: "Redeem coming soon",
+        obSub: "Enter your mobile number and password", obPhone: "Mobile number", obPass: "Password", obPass2: "Re-enter password",
+        obSignupTitle: "Create account", obLoginTitle: "Log in", obSignupBtn: "Create account", obLoginBtn: "Log in",
+        obToLogin: "Already have an account? Log in", obToSignup: "Create a new account",
+        obErrPhone: "Enter a valid 10-digit mobile number", obErrPassLen: "Password must be at least 6 characters",
+        obErrMatch: "The two passwords do not match", obErrExists: "This number already exists, please log in", obErrWrong: "Wrong number or password. If you have not created an account with this number, create a new account below.", obShowPw: "Show password", obViewerWarn: "⚠️ This small viewer blocks the internet. Send the file via WhatsApp and open it in Chrome, or use the app link.", obLoading: "Loading…", obErrNet: "Internet or server problem. If your internet is on, open this file in the Chrome browser (small in-app viewers can block the network).", obErrMany: "Too many attempts, try again later", obErrOp: "Email/Password is not enabled in Firebase",
+        obRoleTitle: "What do you want to do?", obRoleSub: "Choose one",
+        obRoleWorker: "💼 I want to do work", obRoleCustomer: "🏠 I want to get work done",
+        roleWorkerLbl: "You: looking for work", roleCustomerLbl: "You: getting work done",
+        btnChangeRole: "Change my choice", btnLogout: "Log out", obWelcome: "Welcome!",
+        obWorkerTitle: "What kind of work do you want?", obWorkDaily: "🛠️ Daily work", obWorkFar: "🚆 Work far away (another city)",
+        obCustTitle: "What work do you want done?", obCustSub: "Write your work here, e.g. I need a mason to lay tiles at home",
+        obNext: "Continue →", obErrNeed: "Please write your work first", needLabel: "Your work",
+        obWProfTitle: "Write your details", obWProfSub: "Customers will see this", wfName: "Your name",
+        wfSkill: "What work do you know? (e.g. I am a fitter)", wfExp: "Work experience (years)", wfRate: "Daily wage / salary (₹)",
+        wfSave: "Save and continue", obErrWName: "Enter your name", obErrWSkill: "Write your work",
+        wprofCardTitle: "My work details", wprofEdit: "Edit details", lblExp: "Experience", yrsWord: "years",
+        lblWorkKind: "Work type", aboutHere: "✍️ Write here",
+        postJob: "➕ Post work", jfTitleDaily: "Post daily work", jfTitleFar: "Post work far away",
+        jfCat: "What work / which worker do you need", jfCount: "How many people", jfDays: "For how many days", jfWage: "Daily wage (₹)",
+        jfCity: "City", jfCityPick: "Select city", jfPlace: "Place / area (e.g. Sector 5)", jfDesc: "Describe the work", jfPost: "Post work",
+        jfErrWage: "Enter the daily wage", jfErrCity: "Select a city", jobPosted: "Work posted",
+        jobPeople: "people needed", jobDaysL: "days", jobWageL: "Daily wage", jobIWill: "✋ I will do it", jobAccepted: "✅ You are ready (withdraw)",
+        jobCall: "📞 Call", jobDelete: "🗑️ Delete work", jobSure: "Really delete?", jobReady: "People ready",
+        jobToday: "Today", jobYesterday: "Yesterday", jobDaysAgo: "days ago", jobBy: "Posted by", jobCustomer: "Customer", needEdit: "Change work",
+        photoHint: "Tap to add / change photo", photoSaved: "Photo saved", photoErr: "Could not open the photo", cropTitle: "Adjust photo", cropHint: "Drag to move, use the slider to zoom", cropCancel: "Cancel", cropSave: "Use photo", profileAbout: "Write anything about yourself",
+        navProfile: "Profile & Redeem",
+        drawerSub: "Choose work, city & services",
+        drawerCitiesSec: "Select Cities",
+        drawerWorksSec: "Work Categories",
+        btnCallNow: "📞 Call Now",
+        btnWhatsApp: "💬 WhatsApp",
+        brandTitle: "Rajmistri Bazaar / Mistri Online",
+        langMenuTitle: "Choose Language",
+        langChanged: "Language",
+        skillPainter: "Painter",
+        cityAll: "All Cities",
+        cityMumbai: "Mumbai",
+        cityDelhi: "Delhi",
+        cityHyderabad: "Hyderabad",
+        cityChennai: "Chennai",
+        cityKolkata: "Kolkata",
+        cityChopra: "Chopra",
+        cityBengaluru: "Bengaluru",
+        badgeOnline: "Online",
+        perDay: "/day",
+        lblDistance: "Distance",
+        lblDailyRateShort: "Daily Rate",
+        orderNowLiveMap: "Order Now / Live Map",
+        waMessage: "Hello {name}, I would like to connect for {skill} work via Mistri Online.",
+        availableWord: "Online",
+        gpsUnsupported: "Geolocation not supported",
+        gpsUpdated: "GPS location updated!",
+        gpsDenied: "Location permission denied",
+        listRefreshed: "List refreshed",
+        comingSoonTitle: "🚧 Coming Soon",
+        menuAria: "Menu",
+      },
+      bn: {
+        selectedCityLabel: "নির্বাচিত শহর:",
+        changeCityBtn: "📍 শহর বদলান",
+        skillAll: "সব কাজ",
+        skillMason: "রাজমিস্ত্রি",
+        skillFitter: "ফিটার",
+        skillTile: "টাইল মিস্ত্রি",
+        skillPlumber: "প্লাম্বার",
+        skillElec: "ইলেকট্রিশিয়ান",
+        skillLabor: "লেবার / হেল্পার",
+        onlineWorkersHeading: "অনলাইন মিস্ত্রি ও লেবার",
+        refreshBtn: "🔄 রিফ্রেশ",
+        noOnlineWorkersMsg: "এখন কোনো মিস্ত্রি অনলাইনে নেই",
+        noOnlineWorkersDesc: "ডেটাবেসে এখন কোনো সক্রিয় মিস্ত্রি অনলাইনে নেই। আপনি সরাসরি বুকিং ফর্ম পূরণ করতে পারেন বা মিস্ত্রি প্রোফাইল থেকে অনলাইনে যুক্ত হতে পারেন।",
+        mapTitle: "🗺️ লাইভ ম্যাপ",
+        getLocationBtn: "📍 আমার লোকেশন",
+        currentLocationTitle: "আপনার লোকেশন",
+        youAreHere: "আপনি",
+        lblPhone: "মোবাইল নম্বর",
+        lblCity: "শহর",
+        btnBackHome: "← ফিরে যান",
+        navHome: "হোম",
+        navMap: "লাইভ ম্যাপ",
+        navBook: "বাড়িতে ডাকুন",
+        navProfile: "প্রোফাইল ও রিডিম",
+        drawerSub: "কাজ, শহর ও পরিষেবা বেছে নিন",
+        drawerCitiesSec: "দূরের শহর বেছে নিন",
+        drawerWorksSec: "কাজের বিকল্প",
+        btnCallNow: "📞 কল করুন",
+        btnWhatsApp: "💬 WhatsApp",
+        brandTitle: "রাজমিস্ত্রি বাজার / Mistri Online",
+        langMenuTitle: "ভাষা বেছে নিন",
+        langChanged: "ভাষা",
+        skillPainter: "পেইন্টার",
+        cityAll: "সব শহর",
+        cityMumbai: "মুম্বই",
+        cityDelhi: "দিল্লি",
+        cityHyderabad: "হায়দরাবাদ",
+        cityChennai: "চেন্নাই",
+        cityKolkata: "কলকাতা",
+        cityChopra: "চোপড়া",
+        cityBengaluru: "বেঙ্গালুরু",
+        badgeOnline: "অনলাইন",
+        perDay: "/দিন",
+        lblDistance: "দূরত্ব",
+        lblDailyRateShort: "দৈনিক রেট",
+        orderNowLiveMap: "এখনই ডাকুন / লাইভ ম্যাপ",
+        waMessage: "নমস্কার {name}, আমি Mistri Online থেকে {skill} কাজের জন্য যোগাযোগ করতে চাই।",
+        availableWord: "উপলব্ধ",
+        gpsUnsupported: "ব্রাউজারে GPS সমর্থিত নয়",
+        gpsUpdated: "আসল GPS লোকেশন পাওয়া গেছে!",
+        gpsDenied: "লোকেশনের অনুমতি পাওয়া যায়নি",
+        listRefreshed: "তালিকা আপডেট করা হয়েছে",
+        comingSoonTitle: "🚧 শীঘ্রই আসছে",
+        menuAria: "মেনু",
+      },
+      te: {
+        selectedCityLabel: "ఎంచుకున్న నగరం:",
+        changeCityBtn: "📍 నగరం మార్చండి",
+        skillAll: "అన్ని పనులు",
+        skillMason: "తాపీ మేస్త్రి",
+        skillFitter: "ఫిట్టర్",
+        skillTile: "టైల్ మేస్త్రి",
+        skillPlumber: "ప్లంబర్",
+        skillElec: "ఎలక్ట్రీషియన్",
+        skillLabor: "లేబర్ / హెల్పర్",
+        onlineWorkersHeading: "ఆన్‌లైన్ మేస్త్రీలు & లేబర్",
+        refreshBtn: "🔄 రిఫ్రెష్",
+        noOnlineWorkersMsg: "ప్రస్తుతం ఆన్‌లైన్‌లో మేస్త్రి ఎవరూ లేరు",
+        noOnlineWorkersDesc: "డేటాబేస్‌లో ప్రస్తుతం ఆన్‌లైన్‌లో క్రియాశీల మేస్త్రి ఎవరూ లేరు. మీరు నేరుగా బుకింగ్ ఫారం నింపవచ్చు లేదా మేస్త్రి ప్రొఫైల్ ద్వారా ఆన్‌లైన్‌లో చేరవచ్చు.",
+        mapTitle: "🗺️ లైవ్ మ్యాప్",
+        getLocationBtn: "📍 నా లొకేషన్",
+        currentLocationTitle: "మీ లొకేషన్",
+        youAreHere: "మీరు",
+        lblPhone: "మొబైల్ నంబర్",
+        lblCity: "నగరం",
+        btnBackHome: "← వెనుకకు",
+        navHome: "హోమ్",
+        navMap: "లైవ్ మ్యాప్",
+        navBook: "ఇంటికి పిలవండి",
+        navProfile: "ప్రొఫైల్ & రిడీమ్",
+        drawerSub: "పని, నగరం, సేవలను ఎంచుకోండి",
+        drawerCitiesSec: "దూర నగరాలను ఎంచుకోండి",
+        drawerWorksSec: "పని ఎంపికలు",
+        btnCallNow: "📞 కాల్ చేయండి",
+        btnWhatsApp: "💬 WhatsApp",
+        brandTitle: "రాజమిస్త్రి బజార్ / Mistri Online",
+        langMenuTitle: "భాషను ఎంచుకోండి",
+        langChanged: "భాష",
+        skillPainter: "పెయింటర్",
+        cityAll: "అన్ని నగరాలు",
+        cityMumbai: "ముంబై",
+        cityDelhi: "ఢిల్లీ",
+        cityHyderabad: "హైదరాబాద్",
+        cityChennai: "చెన్నై",
+        cityKolkata: "కోల్‌కతా",
+        cityChopra: "చోప్రా",
+        cityBengaluru: "బెంగళూరు",
+        badgeOnline: "ఆన్‌లైన్",
+        perDay: "/రోజు",
+        lblDistance: "దూరం",
+        lblDailyRateShort: "రోజువారీ రేటు",
+        orderNowLiveMap: "ఇప్పుడే పిలవండి / లైవ్ మ్యాప్",
+        waMessage: "నమస్కారం {name}, Mistri Online ద్వారా {skill} పని కోసం మిమ్మల్ని సంప్రదించాలనుకుంటున్నాను.",
+        availableWord: "అందుబాటులో",
+        gpsUnsupported: "బ్రౌజర్‌లో GPS కి మద్దతు లేదు",
+        gpsUpdated: "నిజమైన GPS లొకేషన్ లభించింది!",
+        gpsDenied: "లొకేషన్ అనుమతి లభించలేదు",
+        listRefreshed: "జాబితా నవీకరించబడింది",
+        comingSoonTitle: "🚧 త్వరలో అందుబాటులోకి వస్తుంది",
+        menuAria: "మెనూ",
+      },
+      ta: {
+        selectedCityLabel: "தேர்ந்தெடுத்த நகரம்:",
+        changeCityBtn: "📍 நகரத்தை மாற்று",
+        skillAll: "அனைத்து வேலைகள்",
+        skillMason: "கொத்தனார்",
+        skillFitter: "ஃபிட்டர்",
+        skillTile: "டைல்ஸ் மேஸ்திரி",
+        skillPlumber: "பிளம்பர்",
+        skillElec: "எலக்ட்ரீஷியன்",
+        skillLabor: "லேபர் / உதவியாளர்",
+        onlineWorkersHeading: "ஆன்லைன் மேஸ்திரிகள் & லேபர்",
+        refreshBtn: "🔄 புதுப்பி",
+        noOnlineWorkersMsg: "தற்போது ஆன்லைனில் மேஸ்திரி யாரும் இல்லை",
+        noOnlineWorkersDesc: "தரவுத்தளத்தில் தற்போது செயலில் உள்ள மேஸ்திரி யாரும் ஆன்லைனில் இல்லை. நீங்கள் நேரடியாக முன்பதிவு படிவத்தை நிரப்பலாம் அல்லது மேஸ்திரி சுயவிவரம் மூலம் ஆன்லைனில் இணையலாம்.",
+        mapTitle: "🗺️ நேரலை வரைபடம்",
+        getLocationBtn: "📍 என் இருப்பிடம்",
+        currentLocationTitle: "உங்கள் இருப்பிடம்",
+        youAreHere: "நீங்கள்",
+        lblPhone: "மொபைல் எண்",
+        lblCity: "நகரம்",
+        btnBackHome: "← பின்செல்",
+        navHome: "முகப்பு",
+        navMap: "நேரலை வரைபடம்",
+        navBook: "வீட்டிற்கு அழை",
+        navProfile: "சுயவிவரம் & ரிடீம்",
+        drawerSub: "வேலை, நகரம் & சேவைகளைத் தேர்ந்தெடுக்கவும்",
+        drawerCitiesSec: "தொலைதூர நகரங்களைத் தேர்ந்தெடுக்கவும்",
+        drawerWorksSec: "வேலை விருப்பங்கள்",
+        btnCallNow: "📞 அழை",
+        btnWhatsApp: "💬 WhatsApp",
+        brandTitle: "ராஜமிஸ்திரி பஜார் / Mistri Online",
+        langMenuTitle: "மொழியைத் தேர்ந்தெடுக்கவும்",
+        langChanged: "மொழி",
+        skillPainter: "பெயிண்டர்",
+        cityAll: "அனைத்து நகரங்கள்",
+        cityMumbai: "மும்பை",
+        cityDelhi: "டெல்லி",
+        cityHyderabad: "ஹைதராபாத்",
+        cityChennai: "சென்னை",
+        cityKolkata: "கொல்கத்தா",
+        cityChopra: "சோப்ரா",
+        cityBengaluru: "பெங்களூரு",
+        badgeOnline: "ஆன்லைன்",
+        perDay: "/நாள்",
+        lblDistance: "தூரம்",
+        lblDailyRateShort: "தினசரி கூலி",
+        orderNowLiveMap: "இப்போதே அழை / நேரலை வரைபடம்",
+        waMessage: "வணக்கம் {name}, Mistri Online மூலம் {skill} வேலைக்காக உங்களைத் தொடர்பு கொள்ள விரும்புகிறேன்.",
+        availableWord: "கிடைக்கிறார்கள்",
+        gpsUnsupported: "உலாவியில் GPS ஆதரிக்கப்படவில்லை",
+        gpsUpdated: "உண்மையான GPS இருப்பிடம் கிடைத்தது!",
+        gpsDenied: "இருப்பிட அனுமதி கிடைக்கவில்லை",
+        listRefreshed: "பட்டியல் புதுப்பிக்கப்பட்டது",
+        comingSoonTitle: "🚧 விரைவில் வரும்",
+        menuAria: "மெனு",
+      },
+      mr: {
+        selectedCityLabel: "निवडलेले शहर:",
+        changeCityBtn: "📍 शहर बदला",
+        skillAll: "सर्व कामे",
+        skillMason: "राजमिस्त्री",
+        skillFitter: "फिटर",
+        skillTile: "टाइल मिस्त्री",
+        skillPlumber: "प्लंबर",
+        skillElec: "इलेक्ट्रिशियन",
+        skillLabor: "लेबर / हेल्पर",
+        onlineWorkersHeading: "ऑनलाइन मिस्त्री व लेबर",
+        refreshBtn: "🔄 रिफ्रेश",
+        noOnlineWorkersMsg: "सध्या कोणताही मिस्त्री ऑनलाइन उपलब्ध नाही",
+        noOnlineWorkersDesc: "डेटाबेसमध्ये सध्या कोणताही सक्रिय मिस्त्री ऑनलाइन नाही. तुम्ही थेट बुकिंग फॉर्म भरू शकता किंवा मिस्त्री प्रोफाइलद्वारे ऑनलाइन जोडले जाऊ शकता.",
+        mapTitle: "🗺️ लाइव्ह मॅप",
+        getLocationBtn: "📍 माझे लोकेशन",
+        currentLocationTitle: "तुमचे लोकेशन",
+        youAreHere: "तुम्ही",
+        lblPhone: "मोबाइल नंबर",
+        lblCity: "शहर",
+        btnBackHome: "← मागे",
+        navHome: "होम",
+        navMap: "लाइव्ह मॅप",
+        navBook: "घरी बोलवा",
+        navProfile: "प्रोफाइल व रिडीम",
+        drawerSub: "काम, शहर आणि सेवा निवडा",
+        drawerCitiesSec: "दूरची शहरे निवडा",
+        drawerWorksSec: "कामाचे पर्याय",
+        btnCallNow: "📞 कॉल करा",
+        btnWhatsApp: "💬 WhatsApp",
+        brandTitle: "राजमिस्त्री बाजार / Mistri Online",
+        langMenuTitle: "भाषा निवडा",
+        langChanged: "भाषा",
+        skillPainter: "पेंटर",
+        cityAll: "सर्व शहरे",
+        cityMumbai: "मुंबई",
+        cityDelhi: "दिल्ली",
+        cityHyderabad: "हैदराबाद",
+        cityChennai: "चेन्नई",
+        cityKolkata: "कोलकाता",
+        cityChopra: "चोपडा",
+        cityBengaluru: "बेंगळुरू",
+        badgeOnline: "ऑनलाइन",
+        perDay: "/दिवस",
+        lblDistance: "अंतर",
+        lblDailyRateShort: "दैनिक दर",
+        orderNowLiveMap: "आत्ताच बोलवा / लाइव्ह मॅप",
+        waMessage: "नमस्कार {name}, मला Mistri Online द्वारे {skill} कामासाठी संपर्क करायचा आहे.",
+        availableWord: "उपलब्ध",
+        gpsUnsupported: "ब्राउझरमध्ये GPS समर्थित नाही",
+        gpsUpdated: "खरे GPS लोकेशन मिळाले!",
+        gpsDenied: "लोकेशनची परवानगी मिळाली नाही",
+        listRefreshed: "यादी अपडेट केली",
+        comingSoonTitle: "🚧 लवकरच उपलब्ध होईल",
+        menuAria: "मेनू",
+      },
+      gu: {
+        selectedCityLabel: "પસંદ કરેલ શહેર:",
+        changeCityBtn: "📍 શહેર બદલો",
+        skillAll: "બધા કામ",
+        skillMason: "રાજમિસ્ત્રી",
+        skillFitter: "ફિટર",
+        skillTile: "ટાઇલ મિસ્ત્રી",
+        skillPlumber: "પ્લમ્બર",
+        skillElec: "ઇલેક્ટ્રિશિયન",
+        skillLabor: "લેબર / હેલ્પર",
+        onlineWorkersHeading: "ઓનલાઇન મિસ્ત્રી અને લેબર",
+        refreshBtn: "🔄 રિફ્રેશ",
+        noOnlineWorkersMsg: "હાલમાં કોઈ મિસ્ત્રી ઓનલાઇન ઉપલબ્ધ નથી",
+        noOnlineWorkersDesc: "ડેટાબેઝમાં હાલમાં કોઈ સક્રિય મિસ્ત્રી ઓનલાઇન નથી. તમે સીધું બુકિંગ ફોર્મ ભરી શકો છો અથવા મિસ્ત્રી પ્રોફાઇલ દ્વારા ઓનલાઇન જોડાઈ શકો છો.",
+        mapTitle: "🗺️ લાઇવ મેપ",
+        getLocationBtn: "📍 મારું લોકેશન",
+        currentLocationTitle: "તમારું લોકેશન",
+        youAreHere: "તમે",
+        lblPhone: "મોબાઇલ નંબર",
+        lblCity: "શહેર",
+        btnBackHome: "← પાછા",
+        navHome: "હોમ",
+        navMap: "લાઇવ મેપ",
+        navBook: "ઘરે બોલાવો",
+        navProfile: "પ્રોફાઇલ અને રિડીમ",
+        drawerSub: "કામ, શહેર અને સેવાઓ પસંદ કરો",
+        drawerCitiesSec: "દૂરના શહેરો પસંદ કરો",
+        drawerWorksSec: "કામના વિકલ્પો",
+        btnCallNow: "📞 કૉલ કરો",
+        btnWhatsApp: "💬 WhatsApp",
+        brandTitle: "રાજમિસ્ત્રી બજાર / Mistri Online",
+        langMenuTitle: "ભાષા પસંદ કરો",
+        langChanged: "ભાષા",
+        skillPainter: "પેઇન્ટર",
+        cityAll: "બધા શહેરો",
+        cityMumbai: "મુંબઈ",
+        cityDelhi: "દિલ્હી",
+        cityHyderabad: "હૈદરાબાદ",
+        cityChennai: "ચેન્નઈ",
+        cityKolkata: "કોલકાતા",
+        cityChopra: "ચોપડા",
+        cityBengaluru: "બેંગલુરુ",
+        badgeOnline: "ઓનલાઇન",
+        perDay: "/દિવસ",
+        lblDistance: "અંતર",
+        lblDailyRateShort: "દૈનિક દર",
+        orderNowLiveMap: "હમણાં જ બોલાવો / લાઇવ મેપ",
+        waMessage: "નમસ્તે {name}, મારે Mistri Online દ્વારા {skill} કામ માટે સંપર્ક કરવો છે.",
+        availableWord: "ઉપલબ્ધ",
+        gpsUnsupported: "બ્રાઉઝરમાં GPS સપોર્ટેડ નથી",
+        gpsUpdated: "સાચું GPS લોકેશન મળી ગયું!",
+        gpsDenied: "લોકેશનની પરવાનગી મળી નથી",
+        listRefreshed: "યાદી અપડેટ કરી",
+        comingSoonTitle: "🚧 જલ્દી ઉપલબ્ધ થશે",
+        menuAria: "મેનુ",
+      },
+      kn: {
+        selectedCityLabel: "ಆಯ್ಕೆ ಮಾಡಿದ ನಗರ:",
+        changeCityBtn: "📍 ನಗರ ಬದಲಿಸಿ",
+        skillAll: "ಎಲ್ಲಾ ಕೆಲಸಗಳು",
+        skillMason: "ಗಾರೆ ಮೇಸ್ತ್ರಿ",
+        skillFitter: "ಫಿಟ್ಟರ್",
+        skillTile: "ಟೈಲ್ಸ್ ಮೇಸ್ತ್ರಿ",
+        skillPlumber: "ಪ್ಲಂಬರ್",
+        skillElec: "ಎಲೆಕ್ಟ್ರೀಷಿಯನ್",
+        skillLabor: "ಲೇಬರ್ / ಸಹಾಯಕ",
+        onlineWorkersHeading: "ಆನ್‌ಲೈನ್ ಮೇಸ್ತ್ರಿ ಮತ್ತು ಲೇಬರ್",
+        refreshBtn: "🔄 ರಿಫ್ರೆಶ್",
+        noOnlineWorkersMsg: "ಈಗ ಯಾವ ಮೇಸ್ತ್ರಿಯೂ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ",
+        noOnlineWorkersDesc: "ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಈಗ ಯಾವ ಸಕ್ರಿಯ ಮೇಸ್ತ್ರಿಯೂ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಇಲ್ಲ. ನೀವು ನೇರವಾಗಿ ಬುಕಿಂಗ್ ಫಾರ್ಮ್ ತುಂಬಬಹುದು ಅಥವಾ ಮೇಸ್ತ್ರಿ ಪ್ರೊಫೈಲ್ ಮೂಲಕ ಆನ್‌ಲೈನ್‌ಗೆ ಸೇರಬಹುದು.",
+        mapTitle: "🗺️ ಲೈವ್ ಮ್ಯಾಪ್",
+        getLocationBtn: "📍 ನನ್ನ ಸ್ಥಳ",
+        currentLocationTitle: "ನಿಮ್ಮ ಸ್ಥಳ",
+        youAreHere: "ನೀವು",
+        lblPhone: "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+        lblCity: "ನಗರ",
+        btnBackHome: "← ಹಿಂದೆ",
+        navHome: "ಮುಖಪುಟ",
+        navMap: "ಲೈವ್ ಮ್ಯಾಪ್",
+        navBook: "ಮನೆಗೆ ಕರೆಯಿರಿ",
+        navProfile: "ಪ್ರೊಫೈಲ್ ಮತ್ತು ರಿಡೀಮ್",
+        drawerSub: "ಕೆಲಸ, ನಗರ ಮತ್ತು ಸೇವೆಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ",
+        drawerCitiesSec: "ದೂರದ ನಗರಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ",
+        drawerWorksSec: "ಕೆಲಸದ ಆಯ್ಕೆಗಳು",
+        btnCallNow: "📞 ಕರೆ ಮಾಡಿ",
+        btnWhatsApp: "💬 WhatsApp",
+        brandTitle: "ರಾಜಮಿಸ್ತ್ರಿ ಬಜಾರ್ / Mistri Online",
+        langMenuTitle: "ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ",
+        langChanged: "ಭಾಷೆ",
+        skillPainter: "ಪೇಂಟರ್",
+        cityAll: "ಎಲ್ಲಾ ನಗರಗಳು",
+        cityMumbai: "ಮುಂಬೈ",
+        cityDelhi: "ದೆಹಲಿ",
+        cityHyderabad: "ಹೈದರಾಬಾದ್",
+        cityChennai: "ಚೆನ್ನೈ",
+        cityKolkata: "ಕೋಲ್ಕತ್ತಾ",
+        cityChopra: "ಚೋಪ್ರಾ",
+        cityBengaluru: "ಬೆಂಗಳೂರು",
+        badgeOnline: "ಆನ್‌ಲೈನ್",
+        perDay: "/ದಿನ",
+        lblDistance: "ದೂರ",
+        lblDailyRateShort: "ದೈನಂದಿನ ದರ",
+        orderNowLiveMap: "ಈಗಲೇ ಕರೆಯಿರಿ / ಲೈವ್ ಮ್ಯಾಪ್",
+        waMessage: "ನಮಸ್ಕಾರ {name}, Mistri Online ಮೂಲಕ {skill} ಕೆಲಸಕ್ಕಾಗಿ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಲು ಬಯಸುತ್ತೇನೆ.",
+        availableWord: "ಲಭ್ಯ",
+        gpsUnsupported: "ಬ್ರೌಸರ್‌ನಲ್ಲಿ GPS ಬೆಂಬಲಿತವಾಗಿಲ್ಲ",
+        gpsUpdated: "ನಿಜವಾದ GPS ಸ್ಥಳ ಸಿಕ್ಕಿದೆ!",
+        gpsDenied: "ಸ್ಥಳದ ಅನುಮತಿ ಸಿಗಲಿಲ್ಲ",
+        listRefreshed: "ಪಟ್ಟಿ ನವೀಕರಿಸಲಾಗಿದೆ",
+        comingSoonTitle: "🚧 ಶೀಘ್ರದಲ್ಲೇ ಲಭ್ಯ",
+        menuAria: "ಮೆನು",
+      },
+      ml: {
+        selectedCityLabel: "തിരഞ്ഞെടുത്ത നഗരം:",
+        changeCityBtn: "📍 നഗരം മാറ്റുക",
+        skillAll: "എല്ലാ ജോലികളും",
+        skillMason: "മേസ്തിരി",
+        skillFitter: "ഫിറ്റർ",
+        skillTile: "ടൈൽ മേസ്തിരി",
+        skillPlumber: "പ്ലംബർ",
+        skillElec: "ഇലക്ട്രീഷ്യൻ",
+        skillLabor: "ലേബർ / ഹെൽപ്പർ",
+        onlineWorkersHeading: "ഓൺലൈൻ മേസ്തിരിമാരും ലേബറും",
+        refreshBtn: "🔄 റിഫ്രഷ്",
+        noOnlineWorkersMsg: "ഇപ്പോൾ ഓൺലൈനിൽ മേസ്തിരി ആരും ഇല്ല",
+        noOnlineWorkersDesc: "ഡാറ്റാബേസിൽ ഇപ്പോൾ സജീവമായ മേസ്തിരി ആരും ഓൺലൈനിൽ ഇല്ല. നിങ്ങൾക്ക് നേരിട്ട് ബുക്കിംഗ് ഫോം പൂരിപ്പിക്കാം അല്ലെങ്കിൽ മേസ്തിരി പ്രൊഫൈൽ വഴി ഓൺലൈനിൽ ചേരാം.",
+        mapTitle: "🗺️ ലൈവ് മാപ്പ്",
+        getLocationBtn: "📍 എന്റെ ലൊക്കേഷൻ",
+        currentLocationTitle: "നിങ്ങളുടെ ലൊക്കേഷൻ",
+        youAreHere: "നിങ്ങൾ",
+        lblPhone: "മൊബൈൽ നമ്പർ",
+        lblCity: "നഗരം",
+        btnBackHome: "← തിരികെ",
+        navHome: "ഹോം",
+        navMap: "ലൈവ് മാപ്പ്",
+        navBook: "വീട്ടിലേക്ക് വിളിക്കുക",
+        navProfile: "പ്രൊഫൈലും റിഡീമും",
+        drawerSub: "ജോലി, നഗരം, സേവനങ്ങൾ തിരഞ്ഞെടുക്കുക",
+        drawerCitiesSec: "ദൂരെയുള്ള നഗരങ്ങൾ തിരഞ്ഞെടുക്കുക",
+        drawerWorksSec: "ജോലിയുടെ ഓപ്ഷനുകൾ",
+        btnCallNow: "📞 വിളിക്കുക",
+        btnWhatsApp: "💬 WhatsApp",
+        brandTitle: "രാജമിസ്ത്രി ബസാർ / Mistri Online",
+        langMenuTitle: "ഭാഷ തിരഞ്ഞെടുക്കുക",
+        langChanged: "ഭാഷ",
+        skillPainter: "പെയിന്റർ",
+        cityAll: "എല്ലാ നഗരങ്ങളും",
+        cityMumbai: "മുംബൈ",
+        cityDelhi: "ഡൽഹി",
+        cityHyderabad: "ഹൈദരാബാദ്",
+        cityChennai: "ചെന്നൈ",
+        cityKolkata: "കൊൽക്കത്ത",
+        cityChopra: "ചോപ്ര",
+        cityBengaluru: "ബെംഗളൂരു",
+        badgeOnline: "ഓൺലൈൻ",
+        perDay: "/ദിവസം",
+        lblDistance: "ദൂരം",
+        lblDailyRateShort: "ദിവസ നിരക്ക്",
+        orderNowLiveMap: "ഇപ്പോൾ വിളിക്കുക / ലൈവ് മാപ്പ്",
+        waMessage: "നമസ്കാരം {name}, Mistri Online വഴി {skill} ജോലിക്കായി നിങ്ങളെ ബന്ധപ്പെടാൻ ആഗ്രഹിക്കുന്നു.",
+        availableWord: "ലഭ്യം",
+        gpsUnsupported: "ബ്രൗസറിൽ GPS പിന്തുണയില്ല",
+        gpsUpdated: "യഥാർത്ഥ GPS ലൊക്കേഷൻ ലഭിച്ചു!",
+        gpsDenied: "ലൊക്കേഷൻ അനുമതി ലഭിച്ചില്ല",
+        listRefreshed: "പട്ടിക പുതുക്കി",
+        comingSoonTitle: "🚧 ഉടൻ ലഭ്യമാകും",
+        menuAria: "മെനു",
+      },
+      pa: {
+        selectedCityLabel: "ਚੁਣਿਆ ਸ਼ਹਿਰ:",
+        changeCityBtn: "📍 ਸ਼ਹਿਰ ਬਦਲੋ",
+        skillAll: "ਸਾਰੇ ਕੰਮ",
+        skillMason: "ਰਾਜਮਿਸਤਰੀ",
+        skillFitter: "ਫਿਟਰ",
+        skillTile: "ਟਾਈਲ ਮਿਸਤਰੀ",
+        skillPlumber: "ਪਲੰਬਰ",
+        skillElec: "ਇਲੈਕਟ੍ਰੀਸ਼ੀਅਨ",
+        skillLabor: "ਲੇਬਰ / ਹੈਲਪਰ",
+        onlineWorkersHeading: "ਆਨਲਾਈਨ ਮਿਸਤਰੀ ਅਤੇ ਲੇਬਰ",
+        refreshBtn: "🔄 ਰਿਫ੍ਰੈਸ਼",
+        noOnlineWorkersMsg: "ਇਸ ਵੇਲੇ ਕੋਈ ਮਿਸਤਰੀ ਆਨਲਾਈਨ ਉਪਲਬਧ ਨਹੀਂ",
+        noOnlineWorkersDesc: "ਡਾਟਾਬੇਸ ਵਿੱਚ ਇਸ ਵੇਲੇ ਕੋਈ ਸਰਗਰਮ ਮਿਸਤਰੀ ਆਨਲਾਈਨ ਨਹੀਂ ਹੈ। ਤੁਸੀਂ ਸਿੱਧਾ ਬੁਕਿੰਗ ਫਾਰਮ ਭਰ ਸਕਦੇ ਹੋ ਜਾਂ ਮਿਸਤਰੀ ਪ੍ਰੋਫਾਈਲ ਰਾਹੀਂ ਆਨਲਾਈਨ ਜੁੜ ਸਕਦੇ ਹੋ।",
+        mapTitle: "🗺️ ਲਾਈਵ ਮੈਪ",
+        getLocationBtn: "📍 ਮੇਰੀ ਲੋਕੇਸ਼ਨ",
+        currentLocationTitle: "ਤੁਹਾਡੀ ਲੋਕੇਸ਼ਨ",
+        youAreHere: "ਤੁਸੀਂ",
+        lblPhone: "ਮੋਬਾਈਲ ਨੰਬਰ",
+        lblCity: "ਸ਼ਹਿਰ",
+        btnBackHome: "← ਪਿੱਛੇ",
+        navHome: "ਹੋਮ",
+        navMap: "ਲਾਈਵ ਮੈਪ",
+        navBook: "ਘਰ ਬੁਲਾਓ",
+        navProfile: "ਪ੍ਰੋਫਾਈਲ ਅਤੇ ਰੀਡੀਮ",
+        drawerSub: "ਕੰਮ, ਸ਼ਹਿਰ ਅਤੇ ਸੇਵਾਵਾਂ ਚੁਣੋ",
+        drawerCitiesSec: "ਦੂਰ-ਦੂਰ ਦੇ ਸ਼ਹਿਰ ਚੁਣੋ",
+        drawerWorksSec: "ਕੰਮ ਦੇ ਵਿਕਲਪ",
+        btnCallNow: "📞 ਕਾਲ ਕਰੋ",
+        btnWhatsApp: "💬 WhatsApp",
+        brandTitle: "ਰਾਜਮਿਸਤਰੀ ਬਜ਼ਾਰ / Mistri Online",
+        langMenuTitle: "ਭਾਸ਼ਾ ਚੁਣੋ",
+        langChanged: "ਭਾਸ਼ਾ",
+        skillPainter: "ਪੇਂਟਰ",
+        cityAll: "ਸਾਰੇ ਸ਼ਹਿਰ",
+        cityMumbai: "ਮੁੰਬਈ",
+        cityDelhi: "ਦਿੱਲੀ",
+        cityHyderabad: "ਹੈਦਰਾਬਾਦ",
+        cityChennai: "ਚੇਨਈ",
+        cityKolkata: "ਕੋਲਕਾਤਾ",
+        cityChopra: "ਚੋਪੜਾ",
+        cityBengaluru: "ਬੈਂਗਲੁਰੂ",
+        badgeOnline: "ਆਨਲਾਈਨ",
+        perDay: "/ਦਿਨ",
+        lblDistance: "ਦੂਰੀ",
+        lblDailyRateShort: "ਰੋਜ਼ਾਨਾ ਰੇਟ",
+        orderNowLiveMap: "ਹੁਣੇ ਬੁਲਾਓ / ਲਾਈਵ ਮੈਪ",
+        waMessage: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ {name}, ਮੈਂ Mistri Online ਰਾਹੀਂ {skill} ਦੇ ਕੰਮ ਲਈ ਸੰਪਰਕ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹਾਂ।",
+        availableWord: "ਉਪਲਬਧ",
+        gpsUnsupported: "ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ GPS ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ",
+        gpsUpdated: "ਅਸਲ GPS ਲੋਕੇਸ਼ਨ ਮਿਲ ਗਈ!",
+        gpsDenied: "ਲੋਕੇਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਮਿਲੀ",
+        listRefreshed: "ਸੂਚੀ ਅੱਪਡੇਟ ਕੀਤੀ ਗਈ",
+        comingSoonTitle: "🚧 ਜਲਦ ਉਪਲਬਧ ਹੋਵੇਗਾ",
+        menuAria: "ਮੀਨੂ",
+      },
+      "or": {
+        selectedCityLabel: "ବାଛିଥିବା ସହର:",
+        changeCityBtn: "📍 ସହର ବଦଳାନ୍ତୁ",
+        skillAll: "ସମସ୍ତ କାମ",
+        skillMason: "ରାଜମିସ୍ତ୍ରୀ",
+        skillFitter: "ଫିଟର",
+        skillTile: "ଟାଇଲ ମିସ୍ତ୍ରୀ",
+        skillPlumber: "ପ୍ଲମ୍ବର",
+        skillElec: "ଇଲେକ୍ଟ୍ରିସିଆନ",
+        skillLabor: "ଲେବର / ହେଲ୍ପର",
+        onlineWorkersHeading: "ଅନଲାଇନ ମିସ୍ତ୍ରୀ ଓ ଲେବର",
+        refreshBtn: "🔄 ରିଫ୍ରେଶ",
+        noOnlineWorkersMsg: "ବର୍ତ୍ତମାନ କୌଣସି ମିସ୍ତ୍ରୀ ଅନଲାଇନରେ ଉପଲବ୍ଧ ନାହାଁନ୍ତି",
+        noOnlineWorkersDesc: "ଡାଟାବେସରେ ବର୍ତ୍ତମାନ କୌଣସି ସକ୍ରିୟ ମିସ୍ତ୍ରୀ ଅନଲାଇନରେ ନାହାଁନ୍ତି। ଆପଣ ସିଧାସଳଖ ବୁକିଂ ଫର୍ମ ପୂରଣ କରିପାରିବେ କିମ୍ବା ମିସ୍ତ୍ରୀ ପ୍ରୋଫାଇଲ ମାଧ୍ୟମରେ ଅନଲାଇନରେ ଯୋଗ ଦେଇପାରିବେ।",
+        mapTitle: "🗺️ ଲାଇଭ ମ୍ୟାପ",
+        getLocationBtn: "📍 ମୋ ଲୋକେସନ",
+        currentLocationTitle: "ଆପଣଙ୍କ ଲୋକେସନ",
+        youAreHere: "ଆପଣ",
+        lblPhone: "ମୋବାଇଲ ନମ୍ବର",
+        lblCity: "ସହର",
+        btnBackHome: "← ପଛକୁ",
+        navHome: "ହୋମ",
+        navMap: "ଲାଇଭ ମ୍ୟାପ",
+        navBook: "ଘରକୁ ଡାକନ୍ତୁ",
+        navProfile: "ପ୍ରୋଫାଇଲ ଓ ରିଡିମ",
+        drawerSub: "କାମ, ସହର ଓ ସେବା ବାଛନ୍ତୁ",
+        drawerCitiesSec: "ଦୂରର ସହର ବାଛନ୍ତୁ",
+        drawerWorksSec: "କାମର ବିକଳ୍ପ",
+        btnCallNow: "📞 କଲ କରନ୍ତୁ",
+        btnWhatsApp: "💬 WhatsApp",
+        brandTitle: "ରାଜମିସ୍ତ୍ରୀ ବଜାର / Mistri Online",
+        langMenuTitle: "ଭାଷା ବାଛନ୍ତୁ",
+        langChanged: "ଭାଷା",
+        skillPainter: "ପେଣ୍ଟର",
+        cityAll: "ସମସ୍ତ ସହର",
+        cityMumbai: "ମୁମ୍ବାଇ",
+        cityDelhi: "ଦିଲ୍ଲୀ",
+        cityHyderabad: "ହାଇଦ୍ରାବାଦ",
+        cityChennai: "ଚେନ୍ନାଇ",
+        cityKolkata: "କୋଲକାତା",
+        cityChopra: "ଚୋପ୍ରା",
+        cityBengaluru: "ବେଙ୍ଗାଲୁରୁ",
+        badgeOnline: "ଅନଲାଇନ",
+        perDay: "/ଦିନ",
+        lblDistance: "ଦୂରତା",
+        lblDailyRateShort: "ଦୈନିକ ରେଟ",
+        orderNowLiveMap: "ଏବେ ଡାକନ୍ତୁ / ଲାଇଭ ମ୍ୟାପ",
+        waMessage: "ନମସ୍କାର {name}, ମୁଁ Mistri Online ମାଧ୍ୟମରେ {skill} କାମ ପାଇଁ ଯୋଗାଯୋଗ କରିବାକୁ ଚାହୁଁଛି।",
+        availableWord: "ଉପଲବ୍ଧ",
+        gpsUnsupported: "ବ୍ରାଉଜରରେ GPS ସମର୍ଥିତ ନୁହେଁ",
+        gpsUpdated: "ପ୍ରକୃତ GPS ଲୋକେସନ ମିଳିଲା!",
+        gpsDenied: "ଲୋକେସନ ଅନୁମତି ମିଳିଲା ନାହିଁ",
+        listRefreshed: "ତାଲିକା ଅପଡେଟ ହେଲା",
+        comingSoonTitle: "🚧 ଶୀଘ୍ର ଉପଲବ୍ଧ ହେବ",
+        menuAria: "ମେନୁ",
+      },
+    };
+
+// ऐप की वर्तमान स्टेट
+    const state = {
+      lang: (function () { const l = Storage.get("mb_lang", "hi"); return i18n[l] ? l : "hi"; })(),
+      activeTab: "home",
+      selectedCity: "सभी शहर",
+      selectedSkill: "सभी",
+      workers: [],
+      selectedWorkerId: null,
+      userGPS: null,
+      farCity: "सभी शहर",
+    };
+
+    const screens = {
+      home: document.getElementById("screen-home"),
+      daily: document.getElementById("screen-daily"),
+      far: document.getElementById("screen-far"),
+      profile: document.getElementById("screen-profile"),
+    };
+
+    const navTabs = document.querySelectorAll(".nav-tab");
+    const sideDrawer = document.getElementById("side-drawer");
+    const drawerBackdrop = document.getElementById("drawer-backdrop");
+    const workerModal = document.getElementById("worker-modal");
+    const toastEl = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function t(key) {
+      const cur = i18n[state.lang];
+      if (cur && cur[key] != null) return cur[key];
+      if (i18n.en[key] != null) return i18n.en[key];
+      if (i18n.hi[key] != null) return i18n.hi[key];
+      return key;
+    }
+
+    // {name} जैसे प्लेसहोल्डर भरना
+    function fmt(str, vars) {
+      return String(str).replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] != null ? vars[k] : m));
+    }
+
+    // डेटा में सेव होने वाले असली मान (हिंदी) → चुनी हुई भाषा का नाम
+    const VALUE_KEYS = {
+      "सभी": "skillAll",
+      "राजमिस्त्री": "skillMason",
+      "फिटर": "skillFitter",
+      "टाइल मिस्त्री": "skillTile",
+      "प्लंबर": "skillPlumber",
+      "इलेक्ट्रीशियन": "skillElec",
+      "पेंटर": "skillPainter",
+      "लेबर": "skillLabor",
+      "सभी शहर": "cityAll",
+      "मुंबई": "cityMumbai",
+      "दिल्ली": "cityDelhi",
+      "हैदराबाद": "cityHyderabad",
+      "चेन्नई": "cityChennai",
+      "कोलकाता": "cityKolkata",
+      "चोपड़ा": "cityChopra",
+      "बेंगलुरु": "cityBengaluru"
+    };
+
+    // काम / मज़दूर की पूरी सूची (v = हिंदी नाम जो डेटाबेस में रखा जाता है, kw = पहचानने वाले शब्द)
+    const WORKS = [{"v": "राजमिस्त्री", "en": "Mason", "ic": "🧱", "kw": ["मिस्त्री", "mason", "mistri"], "g": true}, {"v": "लेबर", "en": "Labour / Helper", "ic": "👷", "kw": ["लेबर", "मज़दूर", "मजदूर", "हेल्पर", "बेलदार", "labour", "labor", "helper"], "g": true}, {"v": "टाइल मिस्त्री", "en": "Tile Mason", "ic": "🟦", "kw": ["टाइल", "tile"], "g": false}, {"v": "फिटर", "en": "Fitter", "ic": "🔧", "kw": ["फिटर", "fitter", "fetar", "fiter"], "g": false}, {"v": "प्लंबर", "en": "Plumber", "ic": "🚰", "kw": ["प्लंबर", "plumber"], "g": false}, {"v": "इलेक्ट्रीशियन", "en": "Electrician", "ic": "⚡", "kw": ["इलेक्ट्रीशियन", "electrician", "बिजली", "वायरिंग", "wiring"], "g": false}, {"v": "पेंटर", "en": "Painter", "ic": "🎨", "kw": ["पेंटर", "पेंट", "रंग", "painter", "paint"], "g": false}, {"v": "कारपेंटर / बढ़ई", "en": "Carpenter", "ic": "🪚", "kw": ["कारपेंटर", "बढ़ई", "बढई", "carpenter"], "g": false}, {"v": "वेल्डर", "en": "Welder", "ic": "🔥", "kw": ["वेल्डर", "वेल्डिंग", "welder", "welding"], "g": false}, {"v": "POP / फॉल्स सीलिंग", "en": "POP / False Ceiling", "ic": "🏠", "kw": ["pop", "पीओपी", "सीलिंग", "ceiling"], "g": false}, {"v": "वॉटरप्रूफिंग", "en": "Waterproofing", "ic": "💧", "kw": ["वॉटरप्रूफ", "waterproof"], "g": false}, {"v": "सरिया / बार बेंडिंग", "en": "Bar Bender", "ic": "⛓️", "kw": ["सरिया", "बार बेंड", "bar bend", "बेंडर"], "g": false}, {"v": "सेंटरिंग / शटरिंग", "en": "Centering / Shuttering", "ic": "🏗️", "kw": ["सेंटरिंग", "शटरिंग", "centering", "shuttering"], "g": false}, {"v": "ढलाई / कंक्रीट मज़दूर", "en": "Slab / Concrete Labour", "ic": "🪣", "kw": ["ढलाई", "कंक्रीट", "concrete", "slab", "mixer"], "g": false}, {"v": "खुदाई मज़दूर", "en": "Digging Labour", "ic": "⛏️", "kw": ["खुदाई", "digging", "गड्ढा"], "g": false}, {"v": "पत्थर / मार्बल / ग्रेनाइट", "en": "Stone / Marble / Granite", "ic": "🪨", "kw": ["पत्थर", "मार्बल", "ग्रेनाइट", "marble", "granite", "stone"], "g": false}, {"v": "ग्लास / एल्युमिनियम", "en": "Glass / Aluminium", "ic": "🪟", "kw": ["ग्लास", "शीशा", "एल्युमिनियम", "aluminium", "aluminum", "glass"], "g": false}, {"v": "लोहार / ग्रिल-गेट", "en": "Grill / Gate Maker", "ic": "🚪", "kw": ["लोहार", "ग्रिल", "grill"], "g": false}, {"v": "AC / फ्रिज मैकेनिक", "en": "AC / Fridge Mechanic", "ic": "❄️", "kw": ["एसी", "फ्रिज", "fridge", "ac mech"], "g": false}, {"v": "पंप / मोटर मैकेनिक", "en": "Pump / Motor Mechanic", "ic": "⚙️", "kw": ["पंप", "मोटर", "pump", "motor", "बोरिंग"], "g": false}, {"v": "फ़र्नीचर / पॉलिश", "en": "Furniture / Polish", "ic": "🪑", "kw": ["फर्नीचर", "फ़र्नीचर", "पॉलिश", "furniture", "polish"], "g": false}, {"v": "छत / टीन शेड", "en": "Roof / Tin Shed", "ic": "🏚️", "kw": ["टीन", "शेड", "shed", "roof"], "g": false}, {"v": "CCTV / कैमरा", "en": "CCTV Installer", "ic": "📹", "kw": ["cctv", "सीसीटीवी", "कैमरा", "camera"], "g": false}, {"v": "सफ़ाई / झाड़ू-पोछा", "en": "Cleaning", "ic": "🧹", "kw": ["सफाई", "सफ़ाई", "झाड़ू", "पोछा", "cleaning"], "g": false}, {"v": "लोडिंग / अनलोडिंग", "en": "Loading / Unloading", "ic": "📦", "kw": ["लोडिंग", "अनलोडिंग", "loader", "loading", "पल्लेदार", "हम्माल"], "g": false}, {"v": "शिफ्टिंग / पैकर्स", "en": "Shifting / Packers", "ic": "🚚", "kw": ["शिफ्टिंग", "पैकर", "shifting", "packer"], "g": false}, {"v": "ड्राइवर", "en": "Driver", "ic": "🚗", "kw": ["ड्राइवर", "driver", "चालक"], "g": false}, {"v": "JCB / ट्रैक्टर / क्रेन", "en": "JCB / Tractor / Crane", "ic": "🚜", "kw": ["jcb", "जेसीबी", "ट्रैक्टर", "tractor", "क्रेन", "crane"], "g": false}, {"v": "माली / बागवानी", "en": "Gardener", "ic": "🌳", "kw": ["माली", "बागवानी", "gardener", "garden"], "g": false}, {"v": "सिक्योरिटी गार्ड", "en": "Security Guard", "ic": "💂", "kw": ["गार्ड", "चौकीदार", "security", "guard"], "g": false}, {"v": "रसोइया / कैटरिंग", "en": "Cook / Catering", "ic": "🍳", "kw": ["रसोइया", "कुक", "cook", "कैटरिंग"], "g": false}, {"v": "अन्य काम", "en": "Other Work", "ic": "🛠️", "kw": ["अन्य"], "g": true}];
+    const workIcon = (v) => { const w = WORKS.find((x) => x.v === v); return w ? w.ic : "🛠️"; };
+
+    function valueLabel(v) {
+      const key = VALUE_KEYS[v];
+      if (key) return t(key);
+      const w = WORKS.find((x) => x.v === v);
+      if (w && state.lang === "en") return w.en;
+      return String(v == null ? "" : v);
+    }
+
+    // होम फ़िल्टर और साइड-मेन्यू के काम वाले बटन, पूरी सूची से
+    function buildWorkChips() {
+      const sel = state.selectedSkill;
+      document.getElementById("home-skill-filters").innerHTML =
+        [["सभी", t("skillAll")]].concat(WORKS.map((w) => [w.v, valueLabel(w.v)]))
+          .map(([v, l]) => `<button type="button" class="chip${v === sel ? " active" : ""}" data-skill="${escapeHtml(v)}">${escapeHtml(l)}</button>`).join("");
+      document.getElementById("drawer-works-grid").innerHTML =
+        [["सभी", "✨", t("skillAll")]].concat(WORKS.map((w) => [w.v, w.ic, valueLabel(w.v)]))
+          .map(([v, ic, l]) => `<button type="button" class="drawer-chip-btn${v === sel ? " active" : ""}" data-work="${escapeHtml(v)}" data-icon="${ic}">${ic} ${escapeHtml(l)}</button>`).join("");
+    }
+
+    function langName(code) {
+      const found = LANGS.find((l) => l.code === code);
+      return found ? found.name : code;
+    }
+
+    function updateActiveCityText() {
+      document.getElementById("active-city-text").textContent = valueLabel(state.selectedCity);
+    }
+
+    function renderLangMenu() {
+      const list = document.getElementById("lang-list");
+      list.innerHTML = LANGS.map((l) => {
+        const active = l.code === state.lang;
+        return `
+          <button type="button" class="lang-option${active ? " active" : ""}" data-lang="${l.code}" lang="${l.code}">
+            <span>${escapeHtml(l.name)}</span>
+            ${active ? '<span class="lang-tick">✓</span>' : `<span class="lang-code">${l.code}</span>`}
+          </button>
+        `;
+      }).join("");
+    }
+
+    // पूरे ऐप की भाषा बदलना
+    function applyLanguage() {
+      document.documentElement.lang = state.lang;
+      document.title = t("brandTitle");
+      document.getElementById("lang-label").textContent = langName(state.lang);
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const icon = el.dataset.icon ? el.dataset.icon + " " : "";
+        el.textContent = icon + t(el.dataset.i18n);
+      });
+
+      document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+        el.placeholder = t(el.dataset.i18nPh);
+      });
+
+      document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+        el.setAttribute("aria-label", t(el.dataset.i18nAria));
+      });
+
+      updateActiveCityText();
+      renderLangMenu();
+      renderHomeWorkers();
+      renderJobs("daily");
+      renderJobs("far");
+      buildWorkChips();
+      renderProfile();
+      setAuthMode(ob.mode);
+      renderNeed();
+
+      if (workerModal.classList.contains("open") && state.selectedWorkerId != null) {
+        openWorkerModal(state.selectedWorkerId);
+      }
+    }
+
+    // भाषा चुनने का मेन्यू
+    const langModal = document.getElementById("lang-modal");
+
+    function openLangMenu() {
+      renderLangMenu();
+      langModal.classList.add("open");
+    }
+
+    function closeLangMenu() {
+      langModal.classList.remove("open");
+    }
+
+    document.getElementById("lang-toggle-btn").addEventListener("click", openLangMenu);
+    document.getElementById("lang-close-btn").addEventListener("click", closeLangMenu);
+
+    langModal.addEventListener("click", (e) => {
+      if (e.target === langModal) {
+        closeLangMenu();
+        return;
+      }
+      const btn = e.target.closest("[data-lang]");
+      if (!btn) return;
+      const code = btn.dataset.lang;
+      if (!i18n[code]) return;
+      state.lang = code;
+      Storage.set("mb_lang", code);
+      applyLanguage();
+      closeLangMenu();
+      showToast("🌐 " + t("langChanged") + ": " + langName(code));
+    });
+
+    // स्क्रीन स्विच करना
+    function switchScreen(screenKey) {
+      Object.keys(screens).forEach((key) => {
+        screens[key].classList.toggle("active", key === screenKey);
+      });
+      navTabs.forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.tab === screenKey);
+      });
+      state.activeTab = screenKey;
+      document.getElementById("main-scroll").scrollTop = 0;
+
+      if (screenKey === "daily") renderJobs("daily");
+      if (screenKey === "far") renderJobs("far");
+      if (screenKey === "daily" || screenKey === "far") loadJobs();
+      if (screenKey === "profile") renderProfile();
+      if (screenKey === "home") renderHomeWorkers();
+    }
+
+    // साइड मेन्यू
+    function openDrawer() {
+      sideDrawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+    }
+
+    function closeDrawer() {
+      sideDrawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("open-menu-btn").addEventListener("click", openDrawer);
+    document.getElementById("close-menu-btn").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+    document.getElementById("city-strip-change").addEventListener("click", openDrawer);
+
+    // असली डेटाबेस से वर्कर लोड करना
+    async function loadWorkersFromDB() {
+      state.workers = await DatabaseService.fetchOnlineWorkers();
+      renderHomeWorkers();
+    }
+
+    function getFilteredWorkers() {
+      return state.workers.filter((w) => {
+        const cityOk = state.selectedCity === "सभी शहर" || w.city === state.selectedCity;
+        const skillOk = state.selectedSkill === "सभी" || w.skill === state.selectedSkill;
+        return w.online && cityOk && skillOk;
+      });
+    }
+
+    // होम स्क्रीन वर्कर लिस्ट रेंडर
+    function renderHomeWorkers() {
+      const listEl = document.getElementById("online-workers-list");
+      const countEl = document.getElementById("online-count");
+      const filtered = getFilteredWorkers();
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">👷</div>
+            <div class="empty-title">${t("noOnlineWorkersMsg")}</div>
+            <div class="empty-desc">${t("noOnlineWorkersDesc")}</div>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((w) => {
+        const wName = String(w.name || "");
+        const wSkill = String(w.skill || "");
+        const wCity = String(w.city || "");
+        const tiles = [];
+        if (w.wtype) tiles.push([t("lblWorkKind"), (w.wtype === "far" ? "🚆 " : "🛠️ ") + t(w.wtype === "far" ? "navFar" : "navDaily")]);
+        if (w.exp) tiles.push([t("lblExp"), "⭐ " + w.exp + " " + t("yrsWord")]);
+        if (w.rate) tiles.push([t("lblDailyRateShort"), "₹" + w.rate + t("perDay")]);
+        return `
+          <div class="worker-card wk-big" data-worker-id="${escapeHtml(String(w.id))}">
+            <div class="wk-head">
+              <div class="wk-photo">${w.photo ? `<img src="${escapeHtml(String(w.photo))}" alt="">` : escapeHtml((wName.charAt(0) || "?").toUpperCase())}<span class="wk-dot"></span></div>
+              <div class="wk-who">
+                <div class="wk-name">${escapeHtml(wName)}</div>
+                <div class="wk-online">${escapeHtml(t("badgeOnline"))}</div>
+                ${wCity ? `<div class="wk-city">📍 ${escapeHtml(valueLabel(wCity))}</div>` : ""}
+              </div>
+              ${(String(w.id) === "u" + Storage.get("mb_session", "") || (cloud.s && w.id === cloud.s.uid))
+                ? `<div class="wk-aboutbox"><textarea class="wk-aboutedit" maxlength="300" placeholder="${escapeHtml(t("aboutHere"))}">${escapeHtml(String(Storage.get(profileKey(), {}).about || ""))}</textarea></div>`
+                : (w.about ? `<div class="wk-aboutbox"><div class="wk-aboutbox-t">${escapeHtml(String(w.about))}</div></div>` : "")}
+            </div>
+            <div class="wk-skill">🛠️ ${escapeHtml(valueLabel(wSkill))}</div>
+            ${tiles.length ? `<div class="wk-tiles">${tiles.map(([l, v]) => `<div class="wk-tile"><div class="wk-tile-l">${escapeHtml(l)}</div><div class="wk-tile-v">${escapeHtml(v)}</div></div>`).join("")}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // XSS से बचाव के लिए HTML एस्केप
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // वास्तविक GPS दूरी गणना (Haversine - केवल तभी जब दोनों के पास GPS हो)
+    function calculateDistanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = ((lat2 - lat1) * Math.PI) / 180;
+      const dLon = ((lon2 - lon1) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos((lat1 * Math.PI) / 180) *
+          Math.cos((lat2 * Math.PI) / 180) *
+          Math.sin(dLon / 2) *
+          Math.sin(dLon / 2);
+      return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1);
+    }
+
+    // वर्कर डिटेल मोडल ("कॉल करें", "WhatsApp", "बैक" और "अभी मंगवाएं / लाइव मैप")
+    function openWorkerModal(workerId) {
+      const worker = state.workers.find((w) => String(w.id) === String(workerId));
+      if (!worker) return;
+      state.selectedWorkerId = worker.id;
+
+      const wName = String(worker.name || "");
+      const wSkill = String(worker.skill || "");
+      const wCity = String(worker.city || "");
+      const skillText = valueLabel(wSkill);
+      const cityText = valueLabel(wCity);
+      const rawPhone = String(worker.phone || "");
+
+      // नंबर साफ़ करना: केवल अंक; शुरुआती 0 या 91 हटाकर 10 अंक निकालना
+      let digits = rawPhone.replace(/\D/g, "");
+      if (digits.length === 12 && digits.indexOf("91") === 0) digits = digits.slice(2);
+      if (digits.length === 11 && digits.charAt(0) === "0") digits = digits.slice(1);
+      const hasValidPhone = digits.length === 10;
+
+      let distRow = "";
+      if (state.userGPS && worker.lat && worker.lng) {
+        const km = calculateDistanceKm(state.userGPS.lat, state.userGPS.lng, worker.lat, worker.lng);
+        distRow = `<div class="info-row"><span>${escapeHtml(t("lblDistance"))}</span><strong>${km} km</strong></div>`;
+      }
+
+      let contactActionsHtml = "";
+      if (hasValidPhone) {
+        const telHref = "tel:+91" + digits;
+        const waMessage = fmt(t("waMessage"), { name: wName, skill: skillText });
+        const waHref = "https://wa.me/91" + digits + "?text=" + encodeURIComponent(waMessage);
+
+        contactActionsHtml = `
+          <div class="modal-contact-actions">
+            <a href="${escapeHtml(telHref)}" class="btn btn-call" id="modal-call-btn">${escapeHtml(t("btnCallNow"))}</a>
+            <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="modal-wa-btn">${escapeHtml(t("btnWhatsApp"))}</a>
+          </div>
+        `;
+      }
+
+      document.getElementById("worker-modal-content").innerHTML = `
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+          <div class="avatar" style="width:54px; height:54px; font-size:22px;">
+            ${worker.photo ? `<img src="${escapeHtml(String(worker.photo))}" alt="">` : escapeHtml((wName.charAt(0) || "?").toUpperCase())}
+            <span class="avatar-status"></span>
+          </div>
+          <div>
+            <div style="font-size:17px; font-weight:800;">${escapeHtml(wName)}</div>
+            <div style="font-size:13px; color:var(--primary-dark); font-weight:700;">${escapeHtml(skillText)}</div>
+          </div>
+        </div>
+        <div style="background:#f8fafc; border-radius:12px; padding:10px 12px; border:1px solid var(--border);">
+          <div class="info-row"><span>${escapeHtml(t("lblCity"))}</span><strong>${escapeHtml(cityText)}</strong></div>
+          ${worker.exp ? `<div class="info-row"><span>${escapeHtml(t("lblExp"))}</span><strong>${escapeHtml(String(worker.exp))} ${escapeHtml(t("yrsWord"))}</strong></div>` : ""}
+          ${worker.rate ? `<div class="info-row"><span>${escapeHtml(t("lblDailyRateShort"))}</span><strong>₹${escapeHtml(String(worker.rate))}</strong></div>` : ""}
+          ${hasValidPhone ? `<div class="info-row"><span>${escapeHtml(t("lblPhone"))}</span><strong>${escapeHtml(digits)}</strong></div>` : ""}
+          ${distRow}
+          ${worker.about ? `<div style="margin-top:8px; font-size:13px; line-height:1.5; white-space:pre-wrap;">${escapeHtml(String(worker.about))}</div>` : ""}
+        </div>
+        ${contactActionsHtml}
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="modal-back-btn">${escapeHtml(t("btnBackHome"))}</button>
+        </div>
+      `;
+      workerModal.classList.add("open");
+    }
+
+    workerModal.addEventListener("click", (e) => {
+      if (e.target === workerModal || e.target.closest("#modal-back-btn")) {
+        workerModal.classList.remove("open");
+      }
+    });
+
+    // डेली काम / दूर का काम: ग्राहक काम डालते हैं, कारीगर "मैं करूँगा" दबाते हैं (Firebase: openBookings)
+    let jobsCache = [];
+
+    async function loadJobs() {
+      if (!cloud.s) return;
+      try {
+        const d = await cloud.db("GET", "openBookings");
+        jobsCache = Object.keys(d || {}).map((k) => ({ id: k, ...d[k] }));
+      } catch (err) { /* पुरानी लिस्ट दिखती रहे */ }
+      renderJobs("daily");
+      renderJobs("far");
+    }
+
+    function jobAgo(ts) {
+      const d = Math.floor((Date.now() - (ts || Date.now())) / 864e5);
+      return d <= 0 ? t("jobToday") : d === 1 ? t("jobYesterday") : d + " " + t("jobDaysAgo");
+    }
+
+    function renderJobs(kind) {
+      const listEl = document.getElementById(kind + "-jobs-list");
+      const uid = cloud.s ? cloud.s.uid : "";
+      let jobs = jobsCache.filter((j) => j.kind === kind);
+      if (kind === "far" && state.farCity !== "सभी शहर") jobs = jobs.filter((j) => j.city === state.farCity);
+      jobs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (!jobs.length) {
+        listEl.innerHTML = `<div class="empty-state"><div class="empty-icon">${kind === "far" ? "🚆" : "🛠️"}</div><div class="empty-title">${escapeHtml(t(kind + "Empty"))}</div></div>`;
+        return;
+      }
+      listEl.innerHTML = jobs.map((j) => {
+        const own = j.ownerId === uid;
+        const acc = Object.values(j.acceptors || {});
+        const mine = !!(j.acceptors && j.acceptors[uid]);
+        const digits = String(j.phone || "").replace(/\D/g, "").slice(-10);
+        const tiles = [[t("jobPeople"), "👥 " + (j.count || 1)]];
+        if (j.days) tiles.push([t("jobDaysL"), "📅 " + j.days]);
+        if (j.wage) tiles.push([t("jobWageL"), "₹" + j.wage]);
+        return `<div class="job-card">
+          <div class="job-top"><span>${escapeHtml(t("jobBy"))}: ${escapeHtml(j.name || t("jobCustomer"))}</span><span>${escapeHtml(jobAgo(j.createdAt))}</span></div>
+          <div class="wk-skill">${workIcon(j.cat)} ${escapeHtml(valueLabel(j.cat))}</div>
+          <div class="wk-tiles">${tiles.map(([l, v]) => `<div class="wk-tile"><div class="wk-tile-l">${escapeHtml(l)}</div><div class="wk-tile-v">${escapeHtml(String(v))}</div></div>`).join("")}</div>
+          ${(j.city || j.place) ? `<div class="job-place">📍 ${escapeHtml([j.place, j.city ? valueLabel(j.city) : ""].filter(Boolean).join(", "))}</div>` : ""}
+          ${j.desc ? `<div class="job-desc">${escapeHtml(j.desc)}</div>` : ""}
+          <div class="job-actions">
+            ${own ? "" : `<button type="button" class="job-btn${mine ? " on" : ""}" data-act="${mine ? "withdraw" : "accept"}" data-id="${escapeHtml(j.id)}">${escapeHtml(t(mine ? "jobAccepted" : "jobIWill"))}</button>`}
+            ${(!own && digits.length === 10) ? `<a class="job-btn" href="tel:+91${digits}">${escapeHtml(t("jobCall"))}</a>` : ""}
+            ${own ? `<button type="button" class="job-btn" data-act="del" data-id="${escapeHtml(j.id)}">${escapeHtml(t("jobDelete"))}</button>` : ""}
+          </div>
+          ${own && acc.length ? `<div class="job-acc">${escapeHtml(t("jobReady"))} (${acc.length}):${acc.map((a) => `<div>${escapeHtml(a.name || "")} — <a href="tel:+91${escapeHtml(String(a.phone || "").slice(-10))}">${escapeHtml(String(a.phone || ""))}</a></div>`).join("")}</div>` : ""}
+        </div>`;
+      }).join("");
+    }
+
+    async function jobAct(act, id, btn) {
+      const uid = cloud.s.uid;
+      try {
+        if (act === "accept") {
+          const wp = Storage.get("mb_wprofile_" + cloud.s.phone, null);
+          const nm = (wp && wp.name) || Storage.get(profileKey(), {}).name || "";
+          await cloud.db("PUT", "openBookings/" + id + "/acceptors/" + uid, { name: nm, phone: cloud.s.phone, ts: Date.now() });
+        } else if (act === "withdraw") {
+          await cloud.db("DELETE", "openBookings/" + id + "/acceptors/" + uid);
+        } else if (act === "del") {
+          if (btn.dataset.sure !== "1") {
+            btn.dataset.sure = "1"; btn.textContent = t("jobSure");
+            setTimeout(() => { btn.dataset.sure = ""; btn.textContent = t("jobDelete"); }, 3000);
+            return;
+          }
+          await cloud.db("DELETE", "openBookings/" + id);
+        }
+      } catch (err) { showToast(t("obErrNet")); return; }
+      await loadJobs();
+    }
+
+    ["daily", "far"].forEach((k) => document.getElementById(k + "-jobs-list").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-act]");
+      if (b) jobAct(b.dataset.act, b.dataset.id, b);
+    }));
+
+    // काम डालने का फ़ॉर्म
+    const jobOverlay = document.getElementById("job-overlay");
+    const jobForm = { kind: "daily" };
+    document.querySelectorAll(".post-job-btn").forEach((b) => b.addEventListener("click", () => openJobForm(b.dataset.kind)));
+
+    function openJobForm(kind) {
+      jobForm.kind = kind;
+      document.getElementById("jf-title").textContent = t(kind === "far" ? "jfTitleFar" : "jfTitleDaily");
+      document.getElementById("jf-cat").innerHTML = WORKS.map((w) => `<option value="${escapeHtml(w.v)}">${w.ic} ${escapeHtml(valueLabel(w.v))}</option>`).join("");
+      document.getElementById("jf-city").innerHTML = `<option value="">${escapeHtml(t("jfCityPick"))}</option>` + PROFILE_CITIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(valueLabel(c))}</option>`).join("");
+      ["jf-days", "jf-wage", "jf-place", "jf-desc"].forEach((id) => { document.getElementById(id).value = ""; });
+      document.getElementById("jf-count").value = "1";
+      document.getElementById("jf-err").textContent = "";
+      jobOverlay.hidden = false;
+    }
+
+    document.getElementById("jf-cancel").addEventListener("click", () => { jobOverlay.hidden = true; });
+    document.getElementById("jf-post").addEventListener("click", async () => {
+      const errEl = document.getElementById("jf-err");
+      const num = (id) => document.getElementById(id).value.replace(/\D/g, "");
+      const wage = num("jf-wage"), city = document.getElementById("jf-city").value;
+      if (!wage) { errEl.textContent = t("jfErrWage"); return; }
+      if (jobForm.kind === "far" && !city) { errEl.textContent = t("jfErrCity"); return; }
+      const wp = Storage.get("mb_wprofile_" + cloud.s.phone, null);
+      const job = {
+        ownerId: cloud.s.uid, kind: jobForm.kind, cat: document.getElementById("jf-cat").value,
+        count: Number(num("jf-count")) || 1, days: num("jf-days"), wage, city,
+        place: document.getElementById("jf-place").value.trim(), desc: document.getElementById("jf-desc").value.trim(),
+        name: (wp && wp.name) || Storage.get(profileKey(), {}).name || "", phone: cloud.s.phone, createdAt: Date.now(),
+      };
+      const id = "j" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      document.getElementById("jf-post").disabled = true;
+      try {
+        await cloud.db("PUT", "openBookings/" + id, job);
+        jobOverlay.hidden = true;
+        showToast(t("jobPosted"));
+        await loadJobs();
+      } catch (err) { errEl.textContent = t("obErrNet"); }
+      document.getElementById("jf-post").disabled = false;
+    });
+
+    document.getElementById("far-city-filters").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll("#far-city-filters .chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      state.farCity = chip.dataset.city;
+      renderJobs("far");
+    });
+
+    // ग्राहक प्रोफ़ाइल
+    const PROFILE_CITIES = ["मुंबई", "दिल्ली", "हैदराबाद", "चेन्नई", "कोलकाता", "चोपड़ा", "बेंगलुरु"];
+
+    function renderProfile() {
+      const el = document.getElementById("screen-profile");
+      const p = Storage.get(profileKey(), { name: "", phone: "", city: "" });
+      if (!p.phone) p.phone = Storage.get("mb_session", "");
+      const wpSignup = Storage.get("mb_wprofile_" + Storage.get("mb_session", ""), null);
+      if (!p.name && wpSignup && wpSignup.name) p.name = wpSignup.name;
+      const role = Storage.get("mb_role_" + Storage.get("mb_session", ""), "");
+      const photo = Storage.get("mb_photo_" + Storage.get("mb_session", ""), "");
+      // लॉगिन के समय भरी जानकारी फ़ोटो के बगल वाले बॉक्स में
+      const sess = Storage.get("mb_session", "");
+      const wtypeKey = Storage.get("mb_wtype_" + sess, "");
+      const needTxt = Storage.get("mb_need_" + sess, "");
+      let heroDetails = "";
+      if (role === "worker" && wpSignup) {
+        const kindTxt = wtypeKey ? (wtypeKey === "far" ? "🚆 " : "🛠️ ") + t(wtypeKey === "far" ? "navFar" : "navDaily") : "";
+        const tiles = [];
+        if (kindTxt) tiles.push([t("lblWorkKind"), kindTxt]);
+        if (wpSignup.exp) tiles.push([t("lblExp"), "⭐ " + wpSignup.exp + " " + t("yrsWord")]);
+        if (wpSignup.rate) tiles.push([t("lblDailyRateShort"), "₹" + wpSignup.rate + t("perDay")]);
+        heroDetails = `<div class="pf-big">
+          <div class="pf-big-skill">🛠️ ${escapeHtml(wpSignup.skill)}</div>
+          ${tiles.length ? `<div class="pf-tiles">${tiles.map(([l, v]) => `<div class="pf-tile"><div class="pf-tile-l">${escapeHtml(l)}</div><div class="pf-tile-v">${escapeHtml(v)}</div></div>`).join("")}</div>` : ""}
+        </div>`;
+      } else if (role === "customer" && needTxt) {
+        heroDetails = `<div class="pf-big"><div class="pf-tile-l">${escapeHtml(t("needLabel"))}</div><div class="pf-big-skill">${escapeHtml(needTxt)}</div></div>`;
+      }
+      const initial = (p.name || "").trim().charAt(0) || "👤";
+      const opts = PROFILE_CITIES.map((c) => `<option value="${escapeHtml(c)}"${p.city === c ? " selected" : ""}>${escapeHtml(valueLabel(c))}</option>`).join("");
+      el.innerHTML = `
+        <div class="profile-hero">
+          <div class="pf-photo-wrap">
+            <button type="button" class="profile-avatar" id="pf-photo-btn" aria-label="Photo">${photo ? `<img src="${escapeHtml(photo)}" alt="">` : escapeHtml(initial)}</button>
+            <span class="pf-cam">📷</span>
+            <input type="file" id="pf-photo-input" class="pf-photo-input" accept="image/*" aria-label="Photo">
+          </div>
+          <div class="pf-hero-body">
+            <div class="profile-name">${escapeHtml(p.name || t("profileGuest"))}</div>
+            <div class="profile-sub">${escapeHtml(p.phone ? "+91 " + p.phone : t("profilePhoneHint"))}</div>
+          </div>
+          ${heroDetails}
+          <textarea class="pf-input pf-hero-about" id="pf-about" rows="2" maxlength="300" placeholder="${escapeHtml(t("profileAbout"))}">${escapeHtml(p.about || "")}</textarea>
+        </div>
+        <div class="card">
+          <div style="font-weight:700; margin-bottom:8px;">${escapeHtml(t("profileDetails"))}</div>
+          <label class="pf-label" for="pf-name">${escapeHtml(t("profileName"))}</label>
+          <input class="pf-input" id="pf-name" type="text" maxlength="40" value="${escapeHtml(p.name || "")}">
+          <label class="pf-label" for="pf-phone">${escapeHtml(t("profilePhone"))}</label>
+          <input class="pf-input" id="pf-phone" type="tel" inputmode="numeric" maxlength="10" value="${escapeHtml(p.phone || "")}">
+          <label class="pf-label" for="pf-city">${escapeHtml(t("profileCity"))}</label>
+          <select class="pf-input" id="pf-city"><option value="">${escapeHtml(t("profileCityPick"))}</option>${opts}</select>
+          <button type="button" class="btn btn-primary btn-block" id="pf-save" style="margin-top:12px;">${escapeHtml(t("profileSave"))}</button>
+        </div>
+        <div class="card points-card">
+          <div style="font-size:26px;">🎁</div>
+          <div>
+            <div style="font-weight:700;">${escapeHtml(t("profilePoints"))}: 0</div>
+            <div class="profile-sub">${escapeHtml(t("profilePointsSub"))}</div>
+          </div>
+        </div>
+        ${role === "worker" ? (() => {
+          const wp = Storage.get("mb_wprofile_" + Storage.get("mb_session", ""), null);
+          if (!wp) return "";
+          return `<div class="card">
+            <div style="font-weight:700; margin-bottom:6px;">${escapeHtml(t("wprofCardTitle"))}</div>
+            <div class="info-row"><span>${escapeHtml(t("wfName"))}</span><strong>${escapeHtml(wp.name)}</strong></div>
+            ${(() => { const k = Storage.get("mb_wtype_" + Storage.get("mb_session", ""), ""); return k ? `<div class="info-row"><span>${escapeHtml(t("lblWorkKind"))}</span><strong>${escapeHtml(t(k === "far" ? "navFar" : "navDaily"))}</strong></div>` : ""; })()}
+            <div class="info-row"><span>🛠️</span><strong>${escapeHtml(wp.skill)}</strong></div>
+            ${wp.exp ? `<div class="info-row"><span>${escapeHtml(t("lblExp"))}</span><strong>${escapeHtml(wp.exp)} ${escapeHtml(t("yrsWord"))}</strong></div>` : ""}
+            ${wp.rate ? `<div class="info-row"><span>${escapeHtml(t("lblDailyRateShort"))}</span><strong>₹${escapeHtml(wp.rate)}</strong></div>` : ""}
+            <button type="button" class="btn btn-secondary btn-block" id="pf-wedit" style="margin-top:8px;">${escapeHtml(t("wprofEdit"))}</button>
+          </div>`;
+        })() : ""}
+        ${role === "customer" && Storage.get("mb_need_" + Storage.get("mb_session", ""), "") ? `<div class="card">
+          <div class="profile-sub">${escapeHtml(t("needLabel"))}</div>
+          <div style="font-weight:700; margin:4px 0 8px; white-space:pre-wrap;">${escapeHtml(Storage.get("mb_need_" + Storage.get("mb_session", ""), ""))}</div>
+          <button type="button" class="btn btn-secondary btn-block" id="pf-neededit">${escapeHtml(t("needEdit"))}</button>
+        </div>` : ""}
+        <div class="card">
+          ${role ? `<div style="font-weight:700; margin-bottom:8px;">${escapeHtml(t(role === "worker" ? "roleWorkerLbl" : "roleCustomerLbl"))}</div>` : ""}
+          <button type="button" class="btn btn-secondary btn-block" id="pf-role">${escapeHtml(t("btnChangeRole"))}</button>
+          <button type="button" class="btn btn-secondary btn-block" id="pf-logout" style="margin-top:8px;">${escapeHtml(t("btnLogout"))}</button>
+        </div>`;
+    }
+
+    document.getElementById("screen-profile").addEventListener("click", (e) => {
+      if (e.target.closest("#pf-logout")) {
+        cloud.logout();
+        Storage.set("mb_session", "");
+        switchScreen("home");
+        showOnboard("auth");
+        return;
+      }
+      if (e.target.closest("#pf-role")) { showOnboard("role"); return; }
+      if (e.target.closest("#pf-wedit")) { showOnboard("wprofile"); return; }
+      if (e.target.closest("#pf-neededit")) { showOnboard("customer"); return; }
+      if (!e.target.closest("#pf-save")) return;
+      Storage.set(profileKey(), {
+        name: document.getElementById("pf-name").value.trim(),
+        phone: document.getElementById("pf-phone").value.replace(/\D/g, "").slice(-10),
+        city: document.getElementById("pf-city").value,
+        about: document.getElementById("pf-about").value.trim(),
+      });
+      // नाम बदला हो तो काम करने वाले की जानकारी में भी वही नाम रहे
+      const sp = Storage.get("mb_session", "");
+      const wpx = Storage.get("mb_wprofile_" + sp, null);
+      const newName = document.getElementById("pf-name").value.trim();
+      if (wpx && newName) { wpx.name = newName; Storage.set("mb_wprofile_" + sp, wpx); }
+      syncWorkerRecord();
+      renderProfile();
+      showToast(t("profileSaved"));
+    });
+
+    // होम इवेंट्स
+    document.getElementById("home-skill-filters").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll("#home-skill-filters .chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      state.selectedSkill = chip.dataset.skill;
+      renderHomeWorkers();
+    });
+
+    // अपने कार्ड के बॉक्स में खुद लिखना, बाहर दबते ही सेव
+    document.getElementById("online-workers-list").addEventListener("change", (e) => {
+      if (!e.target.classList.contains("wk-aboutedit")) return;
+      const cur = Storage.get(profileKey(), { name: "", phone: "", city: "" });
+      cur.about = e.target.value.trim();
+      Storage.set(profileKey(), cur);
+      syncWorkerRecord();
+      showToast(t("profileSaved"));
+    });
+
+    document.getElementById("online-workers-list").addEventListener("click", (e) => {
+      if (e.target.closest(".wk-aboutedit")) return;
+      const card = e.target.closest(".worker-card");
+      if (card) {
+        openWorkerModal(card.dataset.workerId);
+        return;
+      }
+    });
+
+    document.getElementById("refresh-db-btn").addEventListener("click", async () => {
+      await loadWorkersFromDB();
+      showToast(t("listRefreshed"));
+    });
+
+
+    // 3-लाइन मेन्यू चयन
+    document.getElementById("drawer-cities-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-city]");
+      if (!btn) return;
+      state.selectedCity = btn.dataset.city;
+      document.querySelectorAll("#drawer-cities-grid .drawer-chip-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.city === state.selectedCity);
+      });
+      updateActiveCityText();
+      closeDrawer();
+      renderHomeWorkers();
+    });
+
+    document.getElementById("drawer-works-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-work]");
+      if (!btn) return;
+      state.selectedSkill = btn.dataset.work;
+      document.querySelectorAll("#drawer-works-grid .drawer-chip-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.work === state.selectedSkill);
+      });
+      document.querySelectorAll("#home-skill-filters .chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.skill === state.selectedSkill);
+      });
+      closeDrawer();
+      switchScreen("home");
+    });
+
+
+    // नीचे के 4 मुख्य टैब
+    navTabs.forEach((tab) => {
+      tab.addEventListener("click", () => switchScreen(tab.dataset.tab));
+    });
+
+
+    // ---- लॉगिन / साइन-अप और स्टेप-बाय-स्टेप स्क्रीन ----
+    const profileKey = () => "mb_profile_" + Storage.get("mb_session", "");
+    const ob = { mode: "signup" };
+    const onboardEl = document.getElementById("onboard");
+
+    async function hashPw(phone, pw) {
+      const data = phone + "|" + pw + "|mb";
+      try {
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(data));
+          return Array.from(new Uint8Array(buf)).map((x) => x.toString(16).padStart(2, "0")).join("");
+        }
+      } catch (err) { /* नीचे सादा हैश */ }
+      let h = 0;
+      for (let i = 0; i < data.length; i++) h = (h * 31 + data.charCodeAt(i)) | 0;
+      return "f" + h;
+    }
+
+    function showOnboard(step) {
+      onboardEl.hidden = !step;
+      document.getElementById("ob-auth").hidden = step !== "auth";
+      document.getElementById("ob-role").hidden = step !== "role";
+      document.getElementById("ob-worker").hidden = step !== "worker";
+      document.getElementById("ob-loading").hidden = step !== "loading";
+      document.getElementById("ob-customer").hidden = step !== "customer";
+      document.getElementById("ob-wprofile").hidden = step !== "wprofile";
+      if (step === "wprofile") {
+        const wp = Storage.get("mb_wprofile_" + Storage.get("mb_session", ""), {});
+        document.getElementById("wf-name").value = wp.name || "";
+        document.getElementById("wf-skill").value = wp.skill || "";
+        document.getElementById("wf-exp").value = wp.exp || "";
+        document.getElementById("wf-rate").value = wp.rate || "";
+        document.getElementById("wf-err").textContent = "";
+      }
+      if (step === "auth") {
+        ["ob-phone", "ob-pass", "ob-pass2"].forEach((id) => { document.getElementById(id).value = ""; });
+        document.getElementById("ob-err").textContent = "";
+        document.getElementById("ob-show").checked = false;
+        ["ob-pass", "ob-pass2"].forEach((id) => { document.getElementById(id).type = "password"; });
+        const lp = Storage.get("mb_lastphone", "");
+        if (lp) { document.getElementById("ob-phone").value = lp; setAuthMode("login"); }
+      }
+      if (step === "customer") {
+        document.getElementById("ob-need-text").value = Storage.get("mb_need_" + Storage.get("mb_session", ""), "");
+        document.getElementById("ob-need-err").textContent = "";
+      }
+      if (!step) { renderProfile(); renderNeed(); }
+    }
+
+    function setAuthMode(mode) {
+      ob.mode = mode;
+      const signup = mode === "signup";
+      document.getElementById("ob-pass2-wrap").style.display = signup ? "" : "none";
+      document.getElementById("ob-auth-title").textContent = t(signup ? "obSignupTitle" : "obLoginTitle");
+      document.getElementById("ob-auth-btn").textContent = t(signup ? "obSignupBtn" : "obLoginBtn");
+      document.getElementById("ob-mode-btn").textContent = t(signup ? "obToLogin" : "obToSignup");
+      document.getElementById("ob-err").textContent = "";
+    }
+
+    function afterAuth() {
+      const phone = Storage.get("mb_session", "");
+      const role = Storage.get("mb_role_" + phone, "");
+      if (!role) return showOnboard("role");
+      if (role === "worker" && !Storage.get("mb_wtype_" + phone, "")) return showOnboard("worker");
+      if (role === "worker" && !Storage.get("mb_wprofile_" + phone, null)) return showOnboard("wprofile");
+      if (role === "customer" && !Storage.get("mb_need_" + phone, "")) return showOnboard("customer");
+      showOnboard(null);
+    }
+
+    document.getElementById("ob-show").addEventListener("change", (e) => {
+      ["ob-pass", "ob-pass2"].forEach((id) => { document.getElementById(id).type = e.target.checked ? "text" : "password"; });
+    });
+
+    document.getElementById("ob-mode-btn").addEventListener("click", () => {
+      setAuthMode(ob.mode === "signup" ? "login" : "signup");
+    });
+
+    function authErr(e) {
+      const m = String((e && e.message) || e);
+      if (/EMAIL_EXISTS/.test(m)) return "obErrExists";
+      if (/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_CREDENTIAL/.test(m)) return "obErrWrong";
+      if (/WEAK_PASSWORD/.test(m)) return "obErrPassLen";
+      if (/TOO_MANY/.test(m)) return "obErrMany";
+      if (/OPERATION_NOT_ALLOWED|CONFIGURATION_NOT_FOUND/.test(m)) return "obErrOp";
+      return "obErrNet";
+    }
+
+    document.getElementById("ob-auth-btn").addEventListener("click", async () => {
+      const errEl = document.getElementById("ob-err");
+      const btn = document.getElementById("ob-auth-btn");
+      const fail = (key, e) => { errEl.textContent = t(key) + (e ? " [" + String(e.message || e).slice(0, 50) + "]" : ""); };
+      const phone = document.getElementById("ob-phone").value.replace(/\D/g, "");
+      const pw = document.getElementById("ob-pass").value.trim();
+      const pw2 = document.getElementById("ob-pass2").value.trim();
+      if (phone.length !== 10) return fail("obErrPhone");
+      if (pw.length < 6) return fail("obErrPassLen");
+      if (ob.mode === "signup" && pw !== pw2) return fail("obErrMatch");
+      errEl.textContent = "";
+      btn.disabled = true;
+      try {
+        await cloud.auth(ob.mode === "signup" ? "signUp" : "signInWithPassword", phone, pw);
+      } catch (e) {
+        btn.disabled = false;
+        return fail(authErr(e), e);
+      }
+      btn.disabled = false;
+      Storage.set("mb_session", phone);
+      Storage.set("mb_lastphone", phone);
+      showOnboard("loading");
+      cloud.pulling = true;
+      try { await cloud.pull(); } catch (e) { /* पुरानी कॉपी से आगे बढ़ें */ }
+      cloud.pulling = false;
+      afterAuth();
+      cloud.schedule();
+      loadWorkersFromDB();
+    });
+
+    document.getElementById("ob-role").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-role]");
+      if (!btn) return;
+      const phone = Storage.get("mb_session", "");
+      Storage.set("mb_role_" + phone, btn.dataset.role);
+      Storage.set("mb_wtype_" + phone, "");
+      Storage.set("mb_need_" + phone, "");
+      afterAuth();
+    });
+
+    // काम करने वाला: डेली काम या दूर का काम
+    document.getElementById("ob-worker").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-wtype]");
+      if (!btn) return;
+      Storage.set("mb_wtype_" + Storage.get("mb_session", ""), btn.dataset.wtype);
+      afterAuth();
+      if (onboardEl.hidden) switchScreen(btn.dataset.wtype);
+    });
+
+    // काम करने वाले की जानकारी (नाम, कौन सा काम, अनुभव, दिहाड़ी)
+    function mapSkill(txt) {
+      const x = String(txt).toLowerCase();
+      const order = WORKS.filter((w) => !w.g).concat(WORKS.filter((w) => w.g));
+      const hit = order.find((w) => w.kw.some((k) => x.includes(k.toLowerCase())));
+      return hit ? hit.v : txt;
+    }
+
+    // काम करने वाले को ग्राहकों की लिस्ट में अपडेट रखना (जानकारी + फ़ोटो + अपने बारे में)
+    async function syncWorkerRecord() {
+      const phone = Storage.get("mb_session", "");
+      if (Storage.get("mb_role_" + phone, "") !== "worker") return;
+      const wp = Storage.get("mb_wprofile_" + phone, null);
+      if (!wp) return;
+      const pr = Storage.get(profileKey(), {});
+      const list = Storage.get("mb_real_workers", []).filter((w) => String(w.id) !== "u" + phone);
+      list.push({ id: "u" + phone, name: wp.name, skill: mapSkill(wp.skill), city: pr.city || "", rate: wp.rate, exp: wp.exp, phone, about: pr.about || "", wtype: Storage.get("mb_wtype_" + phone, ""), photo: Storage.get("mb_photo_" + phone, ""), online: true });
+      Storage.set("mb_real_workers", list);
+      if (cloud.s) { cloud.schedule(); return; }
+      await loadWorkersFromDB();
+    }
+
+    // "अपने बारे में" लिखकर बाहर दबते ही अपने आप सेव
+    document.getElementById("screen-profile").addEventListener("change", (e) => {
+      if (e.target.id !== "pf-about") return;
+      const cur = Storage.get(profileKey(), { name: "", phone: "", city: "" });
+      cur.about = e.target.value.trim();
+      Storage.set(profileKey(), cur);
+      syncWorkerRecord();
+      showToast(t("profileSaved"));
+    });
+
+    // फ़ोटो चुनना → काटने/ज़ूम करने की स्क्रीन → "फ़ोटो लगाएँ" दबाने पर ही सेव
+    const crop = { img: null, zoom: 1, tx: 0, ty: 0 };
+    const cropOverlay = document.getElementById("crop-overlay");
+    const cropCanvas = document.getElementById("crop-canvas");
+    const cropZoomEl = document.getElementById("crop-zoom");
+    const cropPtrs = new Map();
+
+    function cropDims() {
+      const base = Math.max(280 / crop.img.width, 280 / crop.img.height);
+      return { dw: crop.img.width * base * crop.zoom, dh: crop.img.height * base * crop.zoom };
+    }
+    function cropDraw(ctx, size) {
+      const { dw, dh } = cropDims();
+      const k = size / 280;
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, size, size);
+      ctx.drawImage(crop.img, size / 2 + crop.tx * k - (dw * k) / 2, size / 2 + crop.ty * k - (dh * k) / 2, dw * k, dh * k);
+    }
+    function cropRender() {
+      const { dw, dh } = cropDims();
+      const mx = (dw - 280) / 2, my = (dh - 280) / 2;
+      crop.tx = Math.max(-mx, Math.min(mx, crop.tx));
+      crop.ty = Math.max(-my, Math.min(my, crop.ty));
+      cropDraw(cropCanvas.getContext("2d"), 560);
+    }
+    function setCropZoom(z) {
+      crop.zoom = Math.max(1, Math.min(4, z));
+      cropZoomEl.value = crop.zoom;
+      cropRender();
+    }
+
+    document.getElementById("screen-profile").addEventListener("change", (e) => {
+      if (e.target.id !== "pf-photo-input") return;
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const url = URL.createObjectURL(f);
+      e.target.value = ""; // वही फ़ोटो दोबारा चुनने पर भी काम करे
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        cropPtrs.clear();
+        crop.img = img; crop.zoom = 1; crop.tx = 0; crop.ty = 0;
+        cropZoomEl.value = 1;
+        cropOverlay.hidden = false;
+        cropRender();
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); showToast(t("photoErr")); };
+      img.src = url;
+    });
+
+    cropZoomEl.addEventListener("input", () => setCropZoom(parseFloat(cropZoomEl.value)));
+
+    // उँगली से सरकाना और दो उँगलियों से ज़ूम
+    const cropStage = document.getElementById("crop-stage");
+    cropStage.addEventListener("pointerdown", (e) => { if (cropPtrs.size >= 2) cropPtrs.clear(); try { cropStage.setPointerCapture(e.pointerId); } catch (err) { /* ज़रूरी नहीं */ } cropPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
+    cropStage.addEventListener("pointermove", (e) => {
+      const prev = cropPtrs.get(e.pointerId);
+      if (!prev || !crop.img) return;
+      const cur = { x: e.clientX, y: e.clientY };
+      if (cropPtrs.size === 1) {
+        crop.tx += cur.x - prev.x; crop.ty += cur.y - prev.y;
+        cropPtrs.set(e.pointerId, cur);
+        cropRender();
+      } else if (cropPtrs.size === 2) {
+        const other = Array.from(cropPtrs.entries()).find(([id]) => id !== e.pointerId)[1];
+        const d0 = Math.hypot(prev.x - other.x, prev.y - other.y);
+        const d1 = Math.hypot(cur.x - other.x, cur.y - other.y);
+        cropPtrs.set(e.pointerId, cur);
+        if (d0 > 0) setCropZoom(crop.zoom * (d1 / d0));
+      }
+    });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach((ev) => cropStage.addEventListener(ev, (e) => cropPtrs.delete(e.pointerId)));
+    cropStage.addEventListener("wheel", (e) => { e.preventDefault(); setCropZoom(crop.zoom - e.deltaY * 0.002); }, { passive: false });
+
+    document.getElementById("crop-cancel").addEventListener("click", () => { cropOverlay.hidden = true; crop.img = null; cropPtrs.clear(); });
+    document.getElementById("crop-save").addEventListener("click", () => {
+      if (!crop.img) return;
+      const c = document.createElement("canvas");
+      c.width = c.height = 256;
+      cropDraw(c.getContext("2d"), 256);
+      Storage.set("mb_photo_" + Storage.get("mb_session", ""), c.toDataURL("image/jpeg", 0.85));
+      cropOverlay.hidden = true; crop.img = null; cropPtrs.clear();
+      syncWorkerRecord();
+      renderProfile();
+      showToast(t("photoSaved"));
+    });
+
+    document.getElementById("wf-save").addEventListener("click", async () => {
+      const errEl = document.getElementById("wf-err");
+      const name = document.getElementById("wf-name").value.trim();
+      const skill = document.getElementById("wf-skill").value.trim();
+      const exp = document.getElementById("wf-exp").value.replace(/\D/g, "");
+      const rate = document.getElementById("wf-rate").value.replace(/\D/g, "");
+      if (!name) { errEl.textContent = t("obErrWName"); return; }
+      if (!skill) { errEl.textContent = t("obErrWSkill"); return; }
+      const phone = Storage.get("mb_session", "");
+      Storage.set("mb_wprofile_" + phone, { name, skill, exp, rate });
+      await syncWorkerRecord();
+      showOnboard(null);
+      switchScreen(Storage.get("mb_wtype_" + phone, "") || "home");
+      showToast(t("obWelcome"));
+    });
+
+    // काम करवाने वाला: अपना काम लिखकर आगे बढ़ना
+    function renderNeed() {
+      const el = document.getElementById("my-need-card");
+      const phone = Storage.get("mb_session", "");
+      const need = Storage.get("mb_need_" + phone, "");
+      if (Storage.get("mb_role_" + phone, "") !== "customer" || !need) { el.innerHTML = ""; return; }
+      el.innerHTML = `<div class="card"><div class="profile-sub">${escapeHtml(t("needLabel"))}</div><div style="font-weight:700;">${escapeHtml(need)}</div></div>`;
+    }
+
+    document.getElementById("ob-need-btn").addEventListener("click", () => {
+      const text = document.getElementById("ob-need-text").value.trim();
+      if (!text) { document.getElementById("ob-need-err").textContent = t("obErrNeed"); return; }
+      Storage.set("mb_need_" + Storage.get("mb_session", ""), text);
+      showOnboard(null);
+      switchScreen("home");
+      showToast(t("obWelcome"));
+    });
+
+    // प्रारंभिक सेटअप
+    applyLanguage();
+    loadWorkersFromDB();
+    if (!/\[native code\]/.test(Function.prototype.toString.call(window.fetch))) document.getElementById("ob-viewer-warn").hidden = false;
+    if (cloud.s) {
+      Storage.set("mb_session", cloud.s.phone);
+      showOnboard("loading");
+      (async () => {
+        cloud.pulling = true;
+        try { await cloud.pull(); } catch (e) {
+          if (String(e.message) === "SESSION") { cloud.pulling = false; cloud.logout(); Storage.set("mb_session", ""); showOnboard("auth"); return; }
+        }
+        cloud.pulling = false;
+        afterAuth();
+        loadWorkersFromDB();
+      })();
+    } else {
+      showOnboard("auth");
+    }
+  })();
+</script>
+</body>
+</html>
