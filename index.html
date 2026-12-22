@@ -956,6 +956,14 @@ textarea.pf-input.pf-about { min-height:110px; }
 .ob-lang { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:14px; }
 .ob-lang-btn { padding:9px 4px; font:inherit; font-size:14px; font-weight:700; background:#fff; color:#000; border:2px solid #000; border-radius:12px; cursor:pointer; }
 .ob-lang-btn.active { background:#fdba74; box-shadow:0 2px 0 #000; }
+.pick-wrap { margin-top:8px; max-height:230px; overflow:auto; padding:2px; }
+.pick-chip { margin:4px 6px 0 0; padding:9px 12px; font:inherit; font-size:14px; font-weight:700; color:#000; background:#fff; border:2px solid #000; border-radius:12px; cursor:pointer; }
+.pick-chip.cat { background:#fed7aa; }
+.pick-chip.back { background:#e2e8f0; }
+.pick-chip.custom { background:#fef9c3; }
+.pick-chip.on { background:#bbf7d0; box-shadow:0 2px 0 #000; }
+.pick-chosen { margin-bottom:6px; padding:8px 10px; font-size:14px; font-weight:800; color:#000; background:#dcfce7; border:2px solid #000; border-radius:12px; }
+.pick-none { font-size:13px; font-weight:700; color:#000; margin:4px 0; }
 </style>
 </head>
 <body>
@@ -1186,9 +1194,10 @@ textarea.pf-input.pf-about { min-height:110px; }
 <div class="ob-sub" data-i18n="obWProfSub">ग्राहक यही जानकारी देखेंगे</div>
 <label class="pf-label" for="wf-name" data-i18n="wfName">आपका नाम</label>
 <input class="pf-input" id="wf-name" type="text" maxlength="40">
-<label class="pf-label" for="wf-skill" data-i18n="wfSkill">आपको कौन सा काम आता है? (जैसे: मैं फिटर हूँ)</label>
-<input class="pf-input" id="wf-skill" type="text" maxlength="60" list="work-list" autocomplete="off">
-<datalist id="work-list"><option value="राजमिस्त्री"><option value="लेबर"><option value="टाइल मिस्त्री"><option value="फिटर"><option value="प्लंबर"><option value="इलेक्ट्रीशियन"><option value="पेंटर"><option value="कारपेंटर / बढ़ई"><option value="वेल्डर"><option value="POP / फॉल्स सीलिंग"><option value="वॉटरप्रूफिंग"><option value="सरिया / बार बेंडिंग"><option value="सेंटरिंग / शटरिंग"><option value="ढलाई / कंक्रीट मज़दूर"><option value="खुदाई मज़दूर"><option value="पत्थर / मार्बल / ग्रेनाइट"><option value="ग्लास / एल्युमिनियम"><option value="लोहार / ग्रिल-गेट"><option value="AC / फ्रिज मैकेनिक"><option value="पंप / मोटर मैकेनिक"><option value="फ़र्नीचर / पॉलिश"><option value="छत / टीन शेड"><option value="CCTV / कैमरा"><option value="सफ़ाई / झाड़ू-पोछा"><option value="लोडिंग / अनलोडिंग"><option value="शिफ्टिंग / पैकर्स"><option value="ड्राइवर"><option value="JCB / ट्रैक्टर / क्रेन"><option value="माली / बागवानी"><option value="सिक्योरिटी गार्ड"><option value="रसोइया / कैटरिंग"><option value="प्लास्टर / पुट्टी मिस्त्री"><option value="फ़्लोर घिसाई / पॉलिश"><option value="स्कैफ़ोल्डिंग / भारा वाला"><option value="सड़क / डामर मज़दूर"><option value="ईंट भट्ठा मज़दूर"><option value="बोरवेल / कुआँ खुदाई"><option value="सीवर / नाली / सेप्टिक सफ़ाई"><option value="वॉलपेपर / वॉल पैनल"><option value="शटर / गेट रिपेयर"><option value="इंटीरियर / मॉड्यूलर किचन"><option value="ठेकेदार / सुपरवाइज़र"><option value="सोलर पैनल / इन्वर्टर"><option value="RO / वॉटर प्यूरीफ़ायर"><option value="गीज़र / वॉशिंग मशीन / TV मरम्मत"><option value="लाइनमैन (बिजली लाइन)"><option value="बाइक / कार मैकेनिक"><option value="पंचर वाला"><option value="हैंडपंप / ट्यूबवेल मिस्त्री"><option value="घरेलू मददगार (कामवाली / आया)"><option value="पानी की टंकी सफ़ाई"><option value="पेस्ट कंट्रोल"><option value="सोफ़ा / कारपेट सफ़ाई"><option value="गाड़ी धुलाई"><option value="खेत मज़दूर (बुवाई-कटाई)"><option value="फ़ैक्ट्री हेल्पर / पैकिंग"><option value="गोदाम (वेयरहाउस) मज़दूर"><option value="होटल / ढाबा हेल्पर"><option value="डिलीवरी बॉय"><option value="टेंट / मंडप वाला"><option value="डेकोरेशन / लाइटिंग"><option value="वेटर / कैटरिंग हेल्पर"><option value="DJ / साउंड हेल्पर"><option value="ट्रक ड्राइवर"><option value="ऑटो / ई-रिक्शा ड्राइवर"><option value="ट्रैक्टर ड्राइवर"><option value="अन्य काम"></datalist>
+<label class="pf-label" for="wf-skill" data-i18n="wfSkill">🔍 आपको कौन सा काम आता है? लिखकर खोजिए या नीचे से चुनिए</label>
+<input class="pf-input" id="wf-skill" type="text" maxlength="60" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<div class="pick-wrap" id="wf-pick"></div>
+
 <label class="pf-label" for="wf-exp" data-i18n="wfExp">काम का अनुभव (कितने साल)</label>
 <input class="pf-input" id="wf-exp" type="tel" inputmode="numeric" maxlength="2">
 <label class="pf-label" for="wf-rate" data-i18n="wfRate">रोज़ की दिहाड़ी / सैलरी (₹)</label>
@@ -1437,7 +1446,7 @@ textarea.pf-input.pf-about { min-height:110px; }
         obCustTitle: "आप क्या काम करवाना चाहते हैं?", obCustSub: "अपना काम यहाँ लिखें, जैसे: घर में टाइल लगाने के लिए मिस्त्री चाहिए",
         obNext: "आगे बढ़ें →", obErrNeed: "पहले अपना काम लिखें", needLabel: "आपका काम",
         obWProfTitle: "अपनी जानकारी लिखें", obWProfSub: "ग्राहक यही जानकारी देखेंगे", wfName: "आपका नाम",
-        wfSkill: "आपको कौन सा काम आता है? (जैसे: मैं फिटर हूँ)", wfExp: "काम का अनुभव (कितने साल)", wfRate: "रोज़ की दिहाड़ी / सैलरी (₹)",
+        wfSkill: "🔍 आपको कौन सा काम आता है? लिखकर खोजिए या नीचे से चुनिए", pickBack: "← सभी श्रेणियाँ", pickCustom: "✍️ यही लिखा रखें", pickChosen: "✅ चुना हुआ:", pickNone: "कोई काम नहीं मिला, नीचे वाला बटन दबाकर अपना लिखा रखिए", wfExp: "काम का अनुभव (कितने साल)", wfRate: "रोज़ की दिहाड़ी / सैलरी (₹)",
         wfSave: "सेव करें और आगे बढ़ें", obErrWName: "अपना नाम लिखें", obErrWSkill: "अपना काम लिखें",
         wprofCardTitle: "मेरी काम की जानकारी", wprofEdit: "जानकारी बदलें", lblExp: "अनुभव", yrsWord: "साल",
         lblWorkKind: "काम का तरीका", aboutHere: "✍️ यहाँ लिखें",
@@ -1524,7 +1533,7 @@ textarea.pf-input.pf-about { min-height:110px; }
         obCustTitle: "What work do you want done?", obCustSub: "Write your work here, e.g. I need a mason to lay tiles at home",
         obNext: "Continue →", obErrNeed: "Please write your work first", needLabel: "Your work",
         obWProfTitle: "Write your details", obWProfSub: "Customers will see this", wfName: "Your name",
-        wfSkill: "What work do you know? (e.g. I am a fitter)", wfExp: "Work experience (years)", wfRate: "Daily wage / salary (₹)",
+        wfSkill: "🔍 What work do you know? Type to search or pick below", pickBack: "← All categories", pickCustom: "✍️ Keep what I typed", pickChosen: "✅ Chosen:", pickNone: "No work found, tap the button below to keep what you typed", wfExp: "Work experience (years)", wfRate: "Daily wage / salary (₹)",
         wfSave: "Save and continue", obErrWName: "Enter your name", obErrWSkill: "Write your work",
         wprofCardTitle: "My work details", wprofEdit: "Edit details", lblExp: "Experience", yrsWord: "years",
         lblWorkKind: "Work type", aboutHere: "✍️ Write here",
@@ -2237,6 +2246,7 @@ textarea.pf-input.pf-about { min-height:110px; }
       renderJobs("daily");
       renderJobs("far");
       buildWorkChips();
+      renderWfPicker();
       renderProfile();
       setAuthMode(ob.mode);
       renderNeed();
@@ -2840,7 +2850,11 @@ textarea.pf-input.pf-about { min-height:110px; }
       if (step === "wprofile") {
         const wp = Storage.get("mb_wprofile_" + Storage.get("mb_session", ""), {});
         document.getElementById("wf-name").value = wp.name || "";
-        document.getElementById("wf-skill").value = wp.skill || "";
+        const skInp = document.getElementById("wf-skill");
+        skInp.value = wp.skill || "";
+        if (WORKS.some((w) => w.v === wp.skill)) { skInp.dataset.pick = wp.skill; skInp.value = valueLabel(wp.skill); } else { delete skInp.dataset.pick; }
+        wfPick.cat = "";
+        renderWfPicker();
         document.getElementById("wf-exp").value = wp.exp || "";
         document.getElementById("wf-rate").value = wp.rate || "";
         document.getElementById("wf-city").innerHTML = `<option value="">${escapeHtml(t("jfCityPick"))}</option>` + PROFILE_CITIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(valueLabel(c))}</option>`).join("");
@@ -3073,10 +3087,51 @@ textarea.pf-input.pf-about { min-height:110px; }
       showToast(t("photoSaved"));
     });
 
+    // काम खोजकर या श्रेणी से चुनना (कारीगर के फ़ॉर्म में)
+    const wfPick = { cat: "" };
+    function wfSearchHits(q) {
+      const x = q.toLowerCase();
+      return WORKS.filter((w) => [w.v, w.en].concat(w.kw).some((k) => { const kk = k.toLowerCase(); return kk.includes(x) || x.includes(kk); }));
+    }
+    function renderWfPicker() {
+      const box = document.getElementById("wf-pick");
+      const inp = document.getElementById("wf-skill");
+      const q = inp.value.trim();
+      const picked = inp.dataset.pick || "";
+      const workBtn = (w) => `<button type="button" class="pick-chip${w.v === picked ? " on" : ""}" data-work="${escapeHtml(w.v)}">${w.ic} ${escapeHtml(valueLabel(w.v))}</button>`;
+      let h = "";
+      if (picked) h += `<div class="pick-chosen">${escapeHtml(t("pickChosen"))} ${workIcon(picked)} ${escapeHtml(valueLabel(picked))}</div>`;
+      if (q && !picked) {
+        const hits = wfSearchHits(q).slice(0, 24);
+        h += hits.length ? hits.map(workBtn).join("") : `<div class="pick-none">${escapeHtml(t("pickNone"))}</div>`;
+        h += `<button type="button" class="pick-chip custom" data-custom="1">${escapeHtml(t("pickCustom"))}: “${escapeHtml(q)}”</button>`;
+      } else if (wfPick.cat) {
+        h += `<button type="button" class="pick-chip back" data-wcat="">${escapeHtml(t("pickBack"))}</button>` + WORKS.filter((w) => w.c === wfPick.cat).map(workBtn).join("");
+      } else {
+        h += CATS.map((c) => `<button type="button" class="pick-chip cat" data-wcat="${c.id}">${escapeHtml(catLabel(c.id))}</button>`).join("");
+      }
+      box.innerHTML = h;
+    }
+    document.getElementById("wf-skill").addEventListener("input", (e) => {
+      const el = e.target;
+      if (el.dataset.pick && valueLabel(el.dataset.pick) !== el.value.trim()) delete el.dataset.pick;
+      renderWfPicker();
+    });
+    document.getElementById("wf-pick").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const inp = document.getElementById("wf-skill");
+      if (b.dataset.work) { inp.dataset.pick = b.dataset.work; inp.value = valueLabel(b.dataset.work); }
+      else if (b.dataset.custom) { delete inp.dataset.pick; }
+      else if (b.dataset.wcat !== undefined) { wfPick.cat = b.dataset.wcat; }
+      renderWfPicker();
+    });
+
     document.getElementById("wf-save").addEventListener("click", async () => {
       const errEl = document.getElementById("wf-err");
       const name = document.getElementById("wf-name").value.trim();
-      const skill = document.getElementById("wf-skill").value.trim();
+      const skInput = document.getElementById("wf-skill");
+      const skill = (skInput.dataset.pick && valueLabel(skInput.dataset.pick) === skInput.value.trim()) ? skInput.dataset.pick : skInput.value.trim();
       const exp = document.getElementById("wf-exp").value.replace(/\D/g, "");
       const rate = document.getElementById("wf-rate").value.replace(/\D/g, "");
       if (!name) { errEl.textContent = t("obErrWName"); return; }
