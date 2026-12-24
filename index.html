@@ -964,6 +964,8 @@ textarea.pf-input.pf-about { min-height:110px; }
 .pick-chip.on { background:#bbf7d0; box-shadow:0 2px 0 #000; }
 .pick-chosen { margin-bottom:6px; padding:8px 10px; font-size:14px; font-weight:800; color:#000; background:#dcfce7; border:2px solid #000; border-radius:12px; }
 .pick-none { font-size:13px; font-weight:700; color:#000; margin:4px 0; }
+.pick-big { max-height:48vh; }
+.pick-big .pick-chip { font-size:16px; padding:12px 14px; }
 </style>
 </head>
 <body>
@@ -1167,6 +1169,15 @@ textarea.pf-input.pf-about { min-height:110px; }
 
 <section class="ob-step" id="ob-loading" hidden>
 <div class="ob-title" data-i18n="obLoading" style="text-align:center;">लोड हो रहा है…</div>
+</section>
+
+<section class="ob-step" id="ob-skill" hidden>
+<div class="ob-title" data-i18n="obSkillTitle">आपको कौन सा काम आता है?</div>
+<div class="ob-sub" data-i18n="obSkillSub">लिखकर खोजिए या श्रेणी से चुनिए</div>
+<input class="pf-input" id="sk-search" type="text" maxlength="60" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<div class="pick-wrap pick-big" id="sk-pick"></div>
+<div class="ob-err" id="sk-err"></div>
+<button type="button" class="btn btn-primary btn-block" id="sk-next" data-i18n="obNext" style="margin-top:10px;">आगे बढ़ें →</button>
 </section>
 
 <!-- स्टेप 3 (काम करने वाले के लिए) -->
@@ -1446,7 +1457,7 @@ textarea.pf-input.pf-about { min-height:110px; }
         obCustTitle: "आप क्या काम करवाना चाहते हैं?", obCustSub: "अपना काम यहाँ लिखें, जैसे: घर में टाइल लगाने के लिए मिस्त्री चाहिए",
         obNext: "आगे बढ़ें →", obErrNeed: "पहले अपना काम लिखें", needLabel: "आपका काम",
         obWProfTitle: "अपनी जानकारी लिखें", obWProfSub: "ग्राहक यही जानकारी देखेंगे", wfName: "आपका नाम",
-        wfSkill: "🔍 आपको कौन सा काम आता है? लिखकर खोजिए या नीचे से चुनिए", pickBack: "← सभी श्रेणियाँ", pickCustom: "✍️ यही लिखा रखें", pickChosen: "✅ चुना हुआ:", pickNone: "कोई काम नहीं मिला, नीचे वाला बटन दबाकर अपना लिखा रखिए", wfExp: "काम का अनुभव (कितने साल)", wfRate: "रोज़ की दिहाड़ी / सैलरी (₹)",
+        wfSkill: "🔍 आपको कौन सा काम आता है? लिखकर खोजिए या नीचे से चुनिए", obSkillTitle: "आपको कौन सा काम आता है?", obSkillSub: "लिखकर खोजिए या श्रेणी से चुनिए", obSkillPh: "🔍 जैसे: टाइल, वेल्डर, ड्राइवर", obSkillErr: "कोई काम चुनिए या लिखिए", pickBack: "← सभी श्रेणियाँ", pickCustom: "✍️ यही लिखा रखें", pickChosen: "✅ चुना हुआ:", pickNone: "कोई काम नहीं मिला, नीचे वाला बटन दबाकर अपना लिखा रखिए", wfExp: "काम का अनुभव (कितने साल)", wfRate: "रोज़ की दिहाड़ी / सैलरी (₹)",
         wfSave: "सेव करें और आगे बढ़ें", obErrWName: "अपना नाम लिखें", obErrWSkill: "अपना काम लिखें",
         wprofCardTitle: "मेरी काम की जानकारी", wprofEdit: "जानकारी बदलें", lblExp: "अनुभव", yrsWord: "साल",
         lblWorkKind: "काम का तरीका", aboutHere: "✍️ यहाँ लिखें",
@@ -1533,7 +1544,7 @@ textarea.pf-input.pf-about { min-height:110px; }
         obCustTitle: "What work do you want done?", obCustSub: "Write your work here, e.g. I need a mason to lay tiles at home",
         obNext: "Continue →", obErrNeed: "Please write your work first", needLabel: "Your work",
         obWProfTitle: "Write your details", obWProfSub: "Customers will see this", wfName: "Your name",
-        wfSkill: "🔍 What work do you know? Type to search or pick below", pickBack: "← All categories", pickCustom: "✍️ Keep what I typed", pickChosen: "✅ Chosen:", pickNone: "No work found, tap the button below to keep what you typed", wfExp: "Work experience (years)", wfRate: "Daily wage / salary (₹)",
+        wfSkill: "🔍 What work do you know? Type to search or pick below", obSkillTitle: "What work do you know?", obSkillSub: "Type to search or pick a category", obSkillPh: "🔍 e.g. tile, welder, driver", obSkillErr: "Pick or type a work", pickBack: "← All categories", pickCustom: "✍️ Keep what I typed", pickChosen: "✅ Chosen:", pickNone: "No work found, tap the button below to keep what you typed", wfExp: "Work experience (years)", wfRate: "Daily wage / salary (₹)",
         wfSave: "Save and continue", obErrWName: "Enter your name", obErrWSkill: "Write your work",
         wprofCardTitle: "My work details", wprofEdit: "Edit details", lblExp: "Experience", yrsWord: "years",
         lblWorkKind: "Work type", aboutHere: "✍️ Write here",
@@ -2084,7 +2095,7 @@ textarea.pf-input.pf-about { min-height:110px; }
     };
 
 // लॉगिन और "क्या करना है" वाली स्क्रीन का अनुवाद (बाकी भाषाओं के लिए)
-    const EXTRA_I18N = {"bn": {"obSub": "আপনার মোবাইল নম্বর ও পাসওয়ার্ড দিন", "obPhone": "মোবাইল নম্বর", "obPass": "পাসওয়ার্ড", "obPass2": "পাসওয়ার্ড আবার দিন", "obShowPw": "পাসওয়ার্ড দেখান", "obSignupTitle": "নতুন অ্যাকাউন্ট খুলুন", "obLoginTitle": "লগইন করুন", "obSignupBtn": "অ্যাকাউন্ট খুলুন", "obLoginBtn": "লগইন", "obToLogin": "আগে থেকেই অ্যাকাউন্ট আছে? লগইন করুন", "obToSignup": "নতুন অ্যাকাউন্ট খুলুন", "obRoleTitle": "আপনি কী করতে চান?", "obRoleSub": "একটি বেছে নিন", "obRoleWorker": "💼 আমি কাজ করতে চাই", "obRoleCustomer": "🏠 আমি কাজ করাতে চাই", "obErrPhone": "১০ সংখ্যার সঠিক মোবাইল নম্বর দিন", "obErrPassLen": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে", "obErrMatch": "দুটি পাসওয়ার্ড মেলেনি", "obErrExists": "এই নম্বর আগে থেকেই আছে, লগইন করুন", "obErrWrong": "নম্বর বা পাসওয়ার্ড ভুল", "obLoading": "লোড হচ্ছে…"}, "te": {"obSub": "మీ మొబైల్ నంబర్ మరియు పాస్‌వర్డ్ ఇవ్వండి", "obPhone": "మొబైల్ నంబర్", "obPass": "పాస్‌వర్డ్", "obPass2": "పాస్‌వర్డ్ మళ్లీ ఇవ్వండి", "obShowPw": "పాస్‌వర్డ్ చూపించు", "obSignupTitle": "కొత్త ఖాతా తెరవండి", "obLoginTitle": "లాగిన్ చేయండి", "obSignupBtn": "ఖాతా తెరవండి", "obLoginBtn": "లాగిన్", "obToLogin": "ఇప్పటికే ఖాతా ఉందా? లాగిన్ చేయండి", "obToSignup": "కొత్త ఖాతా తెరవండి", "obRoleTitle": "మీరు ఏమి చేయాలనుకుంటున్నారు?", "obRoleSub": "ఒకటి ఎంచుకోండి", "obRoleWorker": "💼 నేను పని చేయాలనుకుంటున్నాను", "obRoleCustomer": "🏠 నేను పని చేయించుకోవాలనుకుంటున్నాను", "obErrPhone": "సరైన 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి", "obErrPassLen": "పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి", "obErrMatch": "రెండు పాస్‌వర్డ్‌లు సరిపోలలేదు", "obErrExists": "ఈ నంబర్ ఇప్పటికే ఉంది, లాగిన్ చేయండి", "obErrWrong": "నంబర్ లేదా పాస్‌వర్డ్ తప్పు", "obLoading": "లోడ్ అవుతోంది…"}, "ta": {"obSub": "உங்கள் மொபைல் எண் மற்றும் கடவுச்சொல்லை உள்ளிடுங்கள்", "obPhone": "மொபைல் எண்", "obPass": "கடவுச்சொல்", "obPass2": "கடவுச்சொல்லை மீண்டும் உள்ளிடுங்கள்", "obShowPw": "கடவுச்சொல்லைக் காட்டு", "obSignupTitle": "புதிய கணக்கு உருவாக்குங்கள்", "obLoginTitle": "உள்நுழையுங்கள்", "obSignupBtn": "கணக்கு உருவாக்கு", "obLoginBtn": "உள்நுழை", "obToLogin": "ஏற்கனவே கணக்கு உள்ளதா? உள்நுழையுங்கள்", "obToSignup": "புதிய கணக்கு உருவாக்குங்கள்", "obRoleTitle": "நீங்கள் என்ன செய்ய விரும்புகிறீர்கள்?", "obRoleSub": "ஒன்றைத் தேர்ந்தெடுங்கள்", "obRoleWorker": "💼 நான் வேலை செய்ய விரும்புகிறேன்", "obRoleCustomer": "🏠 நான் வேலை செய்து கொள்ள விரும்புகிறேன்", "obErrPhone": "சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடுங்கள்", "obErrPassLen": "கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்", "obErrMatch": "இரண்டு கடவுச்சொற்களும் பொருந்தவில்லை", "obErrExists": "இந்த எண் ஏற்கனவே உள்ளது, உள்நுழையுங்கள்", "obErrWrong": "எண் அல்லது கடவுச்சொல் தவறு", "obLoading": "ஏற்றுகிறது…"}, "mr": {"obSub": "तुमचा मोबाइल नंबर आणि पासवर्ड टाका", "obPhone": "मोबाइल नंबर", "obPass": "पासवर्ड", "obPass2": "पासवर्ड पुन्हा टाका", "obShowPw": "पासवर्ड दाखवा", "obSignupTitle": "नवीन खाते उघडा", "obLoginTitle": "लॉगिन करा", "obSignupBtn": "खाते उघडा", "obLoginBtn": "लॉगिन", "obToLogin": "आधीच खाते आहे? लॉगिन करा", "obToSignup": "नवीन खाते उघडा", "obRoleTitle": "तुम्हाला काय करायचे आहे?", "obRoleSub": "एक निवडा", "obRoleWorker": "💼 मला काम करायचे आहे", "obRoleCustomer": "🏠 मला काम करून घ्यायचे आहे", "obErrPhone": "१० अंकी बरोबर मोबाइल नंबर टाका", "obErrPassLen": "पासवर्ड किमान ६ अक्षरांचा असावा", "obErrMatch": "दोन्ही पासवर्ड जुळत नाहीत", "obErrExists": "हा नंबर आधीच आहे, लॉगिन करा", "obErrWrong": "नंबर किंवा पासवर्ड चुकीचा आहे", "obLoading": "लोड होत आहे…"}, "gu": {"obSub": "તમારો મોબાઇલ નંબર અને પાસવર્ડ નાખો", "obPhone": "મોબાઇલ નંબર", "obPass": "પાસવર્ડ", "obPass2": "પાસવર્ડ ફરી નાખો", "obShowPw": "પાસવર્ડ બતાવો", "obSignupTitle": "નવું ખાતું બનાવો", "obLoginTitle": "લોગિન કરો", "obSignupBtn": "ખાતું બનાવો", "obLoginBtn": "લોગિન", "obToLogin": "પહેલેથી ખાતું છે? લોગિન કરો", "obToSignup": "નવું ખાતું બનાવો", "obRoleTitle": "તમે શું કરવા માંગો છો?", "obRoleSub": "એક પસંદ કરો", "obRoleWorker": "💼 મારે કામ કરવું છે", "obRoleCustomer": "🏠 મારે કામ કરાવવું છે", "obErrPhone": "૧૦ અંકનો સાચો મોબાઇલ નંબર નાખો", "obErrPassLen": "પાસવર્ડ ઓછામાં ઓછા ૬ અક્ષરનો હોવો જોઈએ", "obErrMatch": "બંને પાસવર્ડ મેળ ખાતા નથી", "obErrExists": "આ નંબર પહેલેથી છે, લોગિન કરો", "obErrWrong": "નંબર અથવા પાસવર્ડ ખોટો છે", "obLoading": "લોડ થઈ રહ્યું છે…"}, "kn": {"obSub": "ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ", "obPhone": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ", "obPass": "ಪಾಸ್‌ವರ್ಡ್", "obPass2": "ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತೆ ನಮೂದಿಸಿ", "obShowPw": "ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ", "obSignupTitle": "ಹೊಸ ಖಾತೆ ತೆರೆಯಿರಿ", "obLoginTitle": "ಲಾಗಿನ್ ಮಾಡಿ", "obSignupBtn": "ಖಾತೆ ತೆರೆಯಿರಿ", "obLoginBtn": "ಲಾಗಿನ್", "obToLogin": "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? ಲಾಗಿನ್ ಮಾಡಿ", "obToSignup": "ಹೊಸ ಖಾತೆ ತೆರೆಯಿರಿ", "obRoleTitle": "ನೀವು ಏನು ಮಾಡಲು ಬಯಸುತ್ತೀರಿ?", "obRoleSub": "ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ", "obRoleWorker": "💼 ನಾನು ಕೆಲಸ ಮಾಡಲು ಬಯಸುತ್ತೇನೆ", "obRoleCustomer": "🏠 ನಾನು ಕೆಲಸ ಮಾಡಿಸಿಕೊಳ್ಳಲು ಬಯಸುತ್ತೇನೆ", "obErrPhone": "ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ", "obErrPassLen": "ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳಿರಬೇಕು", "obErrMatch": "ಎರಡೂ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ", "obErrExists": "ಈ ಸಂಖ್ಯೆ ಈಗಾಗಲೇ ಇದೆ, ಲಾಗಿನ್ ಮಾಡಿ", "obErrWrong": "ಸಂಖ್ಯೆ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ", "obLoading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ…"}, "ml": {"obSub": "നിങ്ങളുടെ മൊബൈൽ നമ്പറും പാസ്‌വേഡും നൽകുക", "obPhone": "മൊബൈൽ നമ്പർ", "obPass": "പാസ്‌വേഡ്", "obPass2": "പാസ്‌വേഡ് വീണ്ടും നൽകുക", "obShowPw": "പാസ്‌വേഡ് കാണിക്കുക", "obSignupTitle": "പുതിയ അക്കൗണ്ട് തുടങ്ങുക", "obLoginTitle": "ലോഗിൻ ചെയ്യുക", "obSignupBtn": "അക്കൗണ്ട് തുടങ്ങുക", "obLoginBtn": "ലോഗിൻ", "obToLogin": "ഇതിനകം അക്കൗണ്ട് ഉണ്ടോ? ലോഗിൻ ചെയ്യുക", "obToSignup": "പുതിയ അക്കൗണ്ട് തുടങ്ങുക", "obRoleTitle": "നിങ്ങൾ എന്താണ് ചെയ്യാൻ ആഗ്രഹിക്കുന്നത്?", "obRoleSub": "ഒന്ന് തിരഞ്ഞെടുക്കുക", "obRoleWorker": "💼 എനിക്ക് ജോലി ചെയ്യണം", "obRoleCustomer": "🏠 എനിക്ക് ജോലി ചെയ്യിക്കണം", "obErrPhone": "ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക", "obErrPassLen": "പാസ്‌വേഡിന് കുറഞ്ഞത് 6 അക്ഷരം വേണം", "obErrMatch": "രണ്ട് പാസ്‌വേഡുകളും ഒന്നല്ല", "obErrExists": "ഈ നമ്പർ ഇതിനകം ഉണ്ട്, ലോഗിൻ ചെയ്യുക", "obErrWrong": "നമ്പറോ പാസ്‌വേഡോ തെറ്റാണ്", "obLoading": "ലോഡ് ചെയ്യുന്നു…"}, "pa": {"obSub": "ਆਪਣਾ ਮੋਬਾਈਲ ਨੰਬਰ ਅਤੇ ਪਾਸਵਰਡ ਪਾਓ", "obPhone": "ਮੋਬਾਈਲ ਨੰਬਰ", "obPass": "ਪਾਸਵਰਡ", "obPass2": "ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਪਾਓ", "obShowPw": "ਪਾਸਵਰਡ ਦਿਖਾਓ", "obSignupTitle": "ਨਵਾਂ ਖਾਤਾ ਬਣਾਓ", "obLoginTitle": "ਲੌਗਇਨ ਕਰੋ", "obSignupBtn": "ਖਾਤਾ ਬਣਾਓ", "obLoginBtn": "ਲੌਗਇਨ", "obToLogin": "ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ? ਲੌਗਇਨ ਕਰੋ", "obToSignup": "ਨਵਾਂ ਖਾਤਾ ਬਣਾਓ", "obRoleTitle": "ਤੁਸੀਂ ਕੀ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?", "obRoleSub": "ਇੱਕ ਚੁਣੋ", "obRoleWorker": "💼 ਮੈਂ ਕੰਮ ਕਰਨਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ", "obRoleCustomer": "🏠 ਮੈਂ ਕੰਮ ਕਰਵਾਉਣਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ", "obErrPhone": "10 ਅੰਕਾਂ ਦਾ ਸਹੀ ਮੋਬਾਈਲ ਨੰਬਰ ਪਾਓ", "obErrPassLen": "ਪਾਸਵਰਡ ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰਾਂ ਦਾ ਹੋਵੇ", "obErrMatch": "ਦੋਵੇਂ ਪਾਸਵਰਡ ਇੱਕੋ ਜਿਹੇ ਨਹੀਂ ਹਨ", "obErrExists": "ਇਹ ਨੰਬਰ ਪਹਿਲਾਂ ਹੀ ਹੈ, ਲੌਗਇਨ ਕਰੋ", "obErrWrong": "ਨੰਬਰ ਜਾਂ ਪਾਸਵਰਡ ਗਲਤ ਹੈ", "obLoading": "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…"}, "or": {"obSub": "ଆପଣଙ୍କ ମୋବାଇଲ ନମ୍ବର ଏବଂ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ", "obPhone": "ମୋବାଇଲ ନମ୍ବର", "obPass": "ପାସୱାର୍ଡ", "obPass2": "ପାସୱାର୍ଡ ପୁଣି ଦିଅନ୍ତୁ", "obShowPw": "ପାସୱାର୍ଡ ଦେଖାନ୍ତୁ", "obSignupTitle": "ନୂଆ ଖାତା ଖୋଲନ୍ତୁ", "obLoginTitle": "ଲଗଇନ୍ କରନ୍ତୁ", "obSignupBtn": "ଖାତା ଖୋଲନ୍ତୁ", "obLoginBtn": "ଲଗଇନ୍", "obToLogin": "ଆଗରୁ ଖାତା ଅଛି? ଲଗଇନ୍ କରନ୍ତୁ", "obToSignup": "ନୂଆ ଖାତା ଖୋଲନ୍ତୁ", "obRoleTitle": "ଆପଣ କ'ଣ କରିବାକୁ ଚାହାଁନ୍ତି?", "obRoleSub": "ଗୋଟିଏ ବାଛନ୍ତୁ", "obRoleWorker": "💼 ମୁଁ କାମ କରିବାକୁ ଚାହେଁ", "obRoleCustomer": "🏠 ମୁଁ କାମ କରାଇବାକୁ ଚାହେଁ", "obErrPhone": "୧୦ ଅଙ୍କର ସଠିକ୍ ମୋବାଇଲ ନମ୍ବର ଦିଅନ୍ତୁ", "obErrPassLen": "ପାସୱାର୍ଡ ଅତି କମରେ ୬ ଅକ୍ଷରର ହେବା ଉଚିତ", "obErrMatch": "ଦୁଇଟି ପାସୱାର୍ଡ ମେଳ ଖାଉନାହିଁ", "obErrExists": "ଏହି ନମ୍ବର ଆଗରୁ ଅଛି, ଲଗଇନ୍ କରନ୍ତୁ", "obErrWrong": "ନମ୍ବର କିମ୍ବା ପାସୱାର୍ଡ ଭୁଲ୍", "obLoading": "ଲୋଡ୍ ହେଉଛି…"}};
+    const EXTRA_I18N = {"bn": {"obSub": "আপনার মোবাইল নম্বর ও পাসওয়ার্ড দিন", "obPhone": "মোবাইল নম্বর", "obPass": "পাসওয়ার্ড", "obPass2": "পাসওয়ার্ড আবার দিন", "obShowPw": "পাসওয়ার্ড দেখান", "obSignupTitle": "নতুন অ্যাকাউন্ট খুলুন", "obLoginTitle": "লগইন করুন", "obSignupBtn": "অ্যাকাউন্ট খুলুন", "obLoginBtn": "লগইন", "obToLogin": "আগে থেকেই অ্যাকাউন্ট আছে? লগইন করুন", "obToSignup": "নতুন অ্যাকাউন্ট খুলুন", "obRoleTitle": "আপনি কী করতে চান?", "obRoleSub": "একটি বেছে নিন", "obRoleWorker": "💼 আমি কাজ করতে চাই", "obRoleCustomer": "🏠 আমি কাজ করাতে চাই", "obErrPhone": "১০ সংখ্যার সঠিক মোবাইল নম্বর দিন", "obErrPassLen": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে", "obErrMatch": "দুটি পাসওয়ার্ড মেলেনি", "obErrExists": "এই নম্বর আগে থেকেই আছে, লগইন করুন", "obErrWrong": "নম্বর বা পাসওয়ার্ড ভুল", "obLoading": "লোড হচ্ছে…", "obSkillTitle": "আপনি কোন কাজ জানেন?", "obSkillSub": "লিখে খুঁজুন বা বিভাগ থেকে বেছে নিন", "obNext": "এগিয়ে যান →"}, "te": {"obSub": "మీ మొబైల్ నంబర్ మరియు పాస్‌వర్డ్ ఇవ్వండి", "obPhone": "మొబైల్ నంబర్", "obPass": "పాస్‌వర్డ్", "obPass2": "పాస్‌వర్డ్ మళ్లీ ఇవ్వండి", "obShowPw": "పాస్‌వర్డ్ చూపించు", "obSignupTitle": "కొత్త ఖాతా తెరవండి", "obLoginTitle": "లాగిన్ చేయండి", "obSignupBtn": "ఖాతా తెరవండి", "obLoginBtn": "లాగిన్", "obToLogin": "ఇప్పటికే ఖాతా ఉందా? లాగిన్ చేయండి", "obToSignup": "కొత్త ఖాతా తెరవండి", "obRoleTitle": "మీరు ఏమి చేయాలనుకుంటున్నారు?", "obRoleSub": "ఒకటి ఎంచుకోండి", "obRoleWorker": "💼 నేను పని చేయాలనుకుంటున్నాను", "obRoleCustomer": "🏠 నేను పని చేయించుకోవాలనుకుంటున్నాను", "obErrPhone": "సరైన 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి", "obErrPassLen": "పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి", "obErrMatch": "రెండు పాస్‌వర్డ్‌లు సరిపోలలేదు", "obErrExists": "ఈ నంబర్ ఇప్పటికే ఉంది, లాగిన్ చేయండి", "obErrWrong": "నంబర్ లేదా పాస్‌వర్డ్ తప్పు", "obLoading": "లోడ్ అవుతోంది…", "obSkillTitle": "మీకు ఏ పని వచ్చు?", "obSkillSub": "రాసి వెతకండి లేదా వర్గం నుండి ఎంచుకోండి", "obNext": "ముందుకు →"}, "ta": {"obSub": "உங்கள் மொபைல் எண் மற்றும் கடவுச்சொல்லை உள்ளிடுங்கள்", "obPhone": "மொபைல் எண்", "obPass": "கடவுச்சொல்", "obPass2": "கடவுச்சொல்லை மீண்டும் உள்ளிடுங்கள்", "obShowPw": "கடவுச்சொல்லைக் காட்டு", "obSignupTitle": "புதிய கணக்கு உருவாக்குங்கள்", "obLoginTitle": "உள்நுழையுங்கள்", "obSignupBtn": "கணக்கு உருவாக்கு", "obLoginBtn": "உள்நுழை", "obToLogin": "ஏற்கனவே கணக்கு உள்ளதா? உள்நுழையுங்கள்", "obToSignup": "புதிய கணக்கு உருவாக்குங்கள்", "obRoleTitle": "நீங்கள் என்ன செய்ய விரும்புகிறீர்கள்?", "obRoleSub": "ஒன்றைத் தேர்ந்தெடுங்கள்", "obRoleWorker": "💼 நான் வேலை செய்ய விரும்புகிறேன்", "obRoleCustomer": "🏠 நான் வேலை செய்து கொள்ள விரும்புகிறேன்", "obErrPhone": "சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடுங்கள்", "obErrPassLen": "கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்", "obErrMatch": "இரண்டு கடவுச்சொற்களும் பொருந்தவில்லை", "obErrExists": "இந்த எண் ஏற்கனவே உள்ளது, உள்நுழையுங்கள்", "obErrWrong": "எண் அல்லது கடவுச்சொல் தவறு", "obLoading": "ஏற்றுகிறது…", "obSkillTitle": "உங்களுக்கு என்ன வேலை தெரியும்?", "obSkillSub": "எழுதித் தேடுங்கள் அல்லது வகையிலிருந்து தேர்ந்தெடுங்கள்", "obNext": "தொடரவும் →"}, "mr": {"obSub": "तुमचा मोबाइल नंबर आणि पासवर्ड टाका", "obPhone": "मोबाइल नंबर", "obPass": "पासवर्ड", "obPass2": "पासवर्ड पुन्हा टाका", "obShowPw": "पासवर्ड दाखवा", "obSignupTitle": "नवीन खाते उघडा", "obLoginTitle": "लॉगिन करा", "obSignupBtn": "खाते उघडा", "obLoginBtn": "लॉगिन", "obToLogin": "आधीच खाते आहे? लॉगिन करा", "obToSignup": "नवीन खाते उघडा", "obRoleTitle": "तुम्हाला काय करायचे आहे?", "obRoleSub": "एक निवडा", "obRoleWorker": "💼 मला काम करायचे आहे", "obRoleCustomer": "🏠 मला काम करून घ्यायचे आहे", "obErrPhone": "१० अंकी बरोबर मोबाइल नंबर टाका", "obErrPassLen": "पासवर्ड किमान ६ अक्षरांचा असावा", "obErrMatch": "दोन्ही पासवर्ड जुळत नाहीत", "obErrExists": "हा नंबर आधीच आहे, लॉगिन करा", "obErrWrong": "नंबर किंवा पासवर्ड चुकीचा आहे", "obLoading": "लोड होत आहे…", "obSkillTitle": "तुम्हाला कोणते काम येते?", "obSkillSub": "लिहून शोधा किंवा श्रेणीतून निवडा", "obNext": "पुढे →"}, "gu": {"obSub": "તમારો મોબાઇલ નંબર અને પાસવર્ડ નાખો", "obPhone": "મોબાઇલ નંબર", "obPass": "પાસવર્ડ", "obPass2": "પાસવર્ડ ફરી નાખો", "obShowPw": "પાસવર્ડ બતાવો", "obSignupTitle": "નવું ખાતું બનાવો", "obLoginTitle": "લોગિન કરો", "obSignupBtn": "ખાતું બનાવો", "obLoginBtn": "લોગિન", "obToLogin": "પહેલેથી ખાતું છે? લોગિન કરો", "obToSignup": "નવું ખાતું બનાવો", "obRoleTitle": "તમે શું કરવા માંગો છો?", "obRoleSub": "એક પસંદ કરો", "obRoleWorker": "💼 મારે કામ કરવું છે", "obRoleCustomer": "🏠 મારે કામ કરાવવું છે", "obErrPhone": "૧૦ અંકનો સાચો મોબાઇલ નંબર નાખો", "obErrPassLen": "પાસવર્ડ ઓછામાં ઓછા ૬ અક્ષરનો હોવો જોઈએ", "obErrMatch": "બંને પાસવર્ડ મેળ ખાતા નથી", "obErrExists": "આ નંબર પહેલેથી છે, લોગિન કરો", "obErrWrong": "નંબર અથવા પાસવર્ડ ખોટો છે", "obLoading": "લોડ થઈ રહ્યું છે…", "obSkillTitle": "તમને કયું કામ આવડે છે?", "obSkillSub": "લખીને શોધો અથવા શ્રેણીમાંથી પસંદ કરો", "obNext": "આગળ વધો →"}, "kn": {"obSub": "ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ", "obPhone": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ", "obPass": "ಪಾಸ್‌ವರ್ಡ್", "obPass2": "ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತೆ ನಮೂದಿಸಿ", "obShowPw": "ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ", "obSignupTitle": "ಹೊಸ ಖಾತೆ ತೆರೆಯಿರಿ", "obLoginTitle": "ಲಾಗಿನ್ ಮಾಡಿ", "obSignupBtn": "ಖಾತೆ ತೆರೆಯಿರಿ", "obLoginBtn": "ಲಾಗಿನ್", "obToLogin": "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? ಲಾಗಿನ್ ಮಾಡಿ", "obToSignup": "ಹೊಸ ಖಾತೆ ತೆರೆಯಿರಿ", "obRoleTitle": "ನೀವು ಏನು ಮಾಡಲು ಬಯಸುತ್ತೀರಿ?", "obRoleSub": "ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ", "obRoleWorker": "💼 ನಾನು ಕೆಲಸ ಮಾಡಲು ಬಯಸುತ್ತೇನೆ", "obRoleCustomer": "🏠 ನಾನು ಕೆಲಸ ಮಾಡಿಸಿಕೊಳ್ಳಲು ಬಯಸುತ್ತೇನೆ", "obErrPhone": "ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ", "obErrPassLen": "ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳಿರಬೇಕು", "obErrMatch": "ಎರಡೂ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ", "obErrExists": "ಈ ಸಂಖ್ಯೆ ಈಗಾಗಲೇ ಇದೆ, ಲಾಗಿನ್ ಮಾಡಿ", "obErrWrong": "ಸಂಖ್ಯೆ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ", "obLoading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ…", "obSkillTitle": "ನಿಮಗೆ ಯಾವ ಕೆಲಸ ಬರುತ್ತದೆ?", "obSkillSub": "ಬರೆದು ಹುಡುಕಿ ಅಥವಾ ವರ್ಗದಿಂದ ಆಯ್ಕೆಮಾಡಿ", "obNext": "ಮುಂದುವರಿಸಿ →"}, "ml": {"obSub": "നിങ്ങളുടെ മൊബൈൽ നമ്പറും പാസ്‌വേഡും നൽകുക", "obPhone": "മൊബൈൽ നമ്പർ", "obPass": "പാസ്‌വേഡ്", "obPass2": "പാസ്‌വേഡ് വീണ്ടും നൽകുക", "obShowPw": "പാസ്‌വേഡ് കാണിക്കുക", "obSignupTitle": "പുതിയ അക്കൗണ്ട് തുടങ്ങുക", "obLoginTitle": "ലോഗിൻ ചെയ്യുക", "obSignupBtn": "അക്കൗണ്ട് തുടങ്ങുക", "obLoginBtn": "ലോഗിൻ", "obToLogin": "ഇതിനകം അക്കൗണ്ട് ഉണ്ടോ? ലോഗിൻ ചെയ്യുക", "obToSignup": "പുതിയ അക്കൗണ്ട് തുടങ്ങുക", "obRoleTitle": "നിങ്ങൾ എന്താണ് ചെയ്യാൻ ആഗ്രഹിക്കുന്നത്?", "obRoleSub": "ഒന്ന് തിരഞ്ഞെടുക്കുക", "obRoleWorker": "💼 എനിക്ക് ജോലി ചെയ്യണം", "obRoleCustomer": "🏠 എനിക്ക് ജോലി ചെയ്യിക്കണം", "obErrPhone": "ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക", "obErrPassLen": "പാസ്‌വേഡിന് കുറഞ്ഞത് 6 അക്ഷരം വേണം", "obErrMatch": "രണ്ട് പാസ്‌വേഡുകളും ഒന്നല്ല", "obErrExists": "ഈ നമ്പർ ഇതിനകം ഉണ്ട്, ലോഗിൻ ചെയ്യുക", "obErrWrong": "നമ്പറോ പാസ്‌വേഡോ തെറ്റാണ്", "obLoading": "ലോഡ് ചെയ്യുന്നു…", "obSkillTitle": "നിങ്ങൾക്ക് ഏത് ജോലി അറിയാം?", "obSkillSub": "എഴുതി തിരയുക അല്ലെങ്കിൽ വിഭാഗത്തിൽ നിന്ന് തിരഞ്ഞെടുക്കുക", "obNext": "തുടരുക →"}, "pa": {"obSub": "ਆਪਣਾ ਮੋਬਾਈਲ ਨੰਬਰ ਅਤੇ ਪਾਸਵਰਡ ਪਾਓ", "obPhone": "ਮੋਬਾਈਲ ਨੰਬਰ", "obPass": "ਪਾਸਵਰਡ", "obPass2": "ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਪਾਓ", "obShowPw": "ਪਾਸਵਰਡ ਦਿਖਾਓ", "obSignupTitle": "ਨਵਾਂ ਖਾਤਾ ਬਣਾਓ", "obLoginTitle": "ਲੌਗਇਨ ਕਰੋ", "obSignupBtn": "ਖਾਤਾ ਬਣਾਓ", "obLoginBtn": "ਲੌਗਇਨ", "obToLogin": "ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ? ਲੌਗਇਨ ਕਰੋ", "obToSignup": "ਨਵਾਂ ਖਾਤਾ ਬਣਾਓ", "obRoleTitle": "ਤੁਸੀਂ ਕੀ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?", "obRoleSub": "ਇੱਕ ਚੁਣੋ", "obRoleWorker": "💼 ਮੈਂ ਕੰਮ ਕਰਨਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ", "obRoleCustomer": "🏠 ਮੈਂ ਕੰਮ ਕਰਵਾਉਣਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ", "obErrPhone": "10 ਅੰਕਾਂ ਦਾ ਸਹੀ ਮੋਬਾਈਲ ਨੰਬਰ ਪਾਓ", "obErrPassLen": "ਪਾਸਵਰਡ ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰਾਂ ਦਾ ਹੋਵੇ", "obErrMatch": "ਦੋਵੇਂ ਪਾਸਵਰਡ ਇੱਕੋ ਜਿਹੇ ਨਹੀਂ ਹਨ", "obErrExists": "ਇਹ ਨੰਬਰ ਪਹਿਲਾਂ ਹੀ ਹੈ, ਲੌਗਇਨ ਕਰੋ", "obErrWrong": "ਨੰਬਰ ਜਾਂ ਪਾਸਵਰਡ ਗਲਤ ਹੈ", "obLoading": "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…", "obSkillTitle": "ਤੁਹਾਨੂੰ ਕਿਹੜਾ ਕੰਮ ਆਉਂਦਾ ਹੈ?", "obSkillSub": "ਲਿਖ ਕੇ ਲੱਭੋ ਜਾਂ ਸ਼੍ਰੇਣੀ ਵਿੱਚੋਂ ਚੁਣੋ", "obNext": "ਅੱਗੇ ਵਧੋ →"}, "or": {"obSub": "ଆପଣଙ୍କ ମୋବାଇଲ ନମ୍ବର ଏବଂ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ", "obPhone": "ମୋବାଇଲ ନମ୍ବର", "obPass": "ପାସୱାର୍ଡ", "obPass2": "ପାସୱାର୍ଡ ପୁଣି ଦିଅନ୍ତୁ", "obShowPw": "ପାସୱାର୍ଡ ଦେଖାନ୍ତୁ", "obSignupTitle": "ନୂଆ ଖାତା ଖୋଲନ୍ତୁ", "obLoginTitle": "ଲଗଇନ୍ କରନ୍ତୁ", "obSignupBtn": "ଖାତା ଖୋଲନ୍ତୁ", "obLoginBtn": "ଲଗଇନ୍", "obToLogin": "ଆଗରୁ ଖାତା ଅଛି? ଲଗଇନ୍ କରନ୍ତୁ", "obToSignup": "ନୂଆ ଖାତା ଖୋଲନ୍ତୁ", "obRoleTitle": "ଆପଣ କ'ଣ କରିବାକୁ ଚାହାଁନ୍ତି?", "obRoleSub": "ଗୋଟିଏ ବାଛନ୍ତୁ", "obRoleWorker": "💼 ମୁଁ କାମ କରିବାକୁ ଚାହେଁ", "obRoleCustomer": "🏠 ମୁଁ କାମ କରାଇବାକୁ ଚାହେଁ", "obErrPhone": "୧୦ ଅଙ୍କର ସଠିକ୍ ମୋବାଇଲ ନମ୍ବର ଦିଅନ୍ତୁ", "obErrPassLen": "ପାସୱାର୍ଡ ଅତି କମରେ ୬ ଅକ୍ଷରର ହେବା ଉଚିତ", "obErrMatch": "ଦୁଇଟି ପାସୱାର୍ଡ ମେଳ ଖାଉନାହିଁ", "obErrExists": "ଏହି ନମ୍ବର ଆଗରୁ ଅଛି, ଲଗଇନ୍ କରନ୍ତୁ", "obErrWrong": "ନମ୍ବର କିମ୍ବା ପାସୱାର୍ଡ ଭୁଲ୍", "obLoading": "ଲୋଡ୍ ହେଉଛି…", "obSkillTitle": "ଆପଣ କେଉଁ କାମ ଜାଣନ୍ତି?", "obSkillSub": "ଲେଖି ଖୋଜନ୍ତୁ କିମ୍ବା ଶ୍ରେଣୀରୁ ବାଛନ୍ତୁ", "obNext": "ଆଗକୁ ବଢ଼ନ୍ତୁ →"}};
     Object.keys(EXTRA_I18N).forEach((k) => { if (i18n[k]) Object.assign(i18n[k], EXTRA_I18N[k]); });
 
     // ऐप की वर्तमान स्टेट
@@ -2845,16 +2856,24 @@ textarea.pf-input.pf-about { min-height:110px; }
       document.getElementById("ob-role").hidden = step !== "role";
       document.getElementById("ob-worker").hidden = step !== "worker";
       document.getElementById("ob-loading").hidden = step !== "loading";
+      document.getElementById("ob-skill").hidden = step !== "skill";
+      if (step === "skill") {
+        const si = document.getElementById("sk-search");
+        si.value = ""; delete si.dataset.pick; si.placeholder = t("obSkillPh");
+        document.getElementById("sk-err").textContent = "";
+        skPicker.reset(); skPicker.render();
+      }
       document.getElementById("ob-customer").hidden = step !== "customer";
       document.getElementById("ob-wprofile").hidden = step !== "wprofile";
       if (step === "wprofile") {
         const wp = Storage.get("mb_wprofile_" + Storage.get("mb_session", ""), {});
         document.getElementById("wf-name").value = wp.name || "";
         const skInp = document.getElementById("wf-skill");
-        skInp.value = wp.skill || "";
-        if (WORKS.some((w) => w.v === wp.skill)) { skInp.dataset.pick = wp.skill; skInp.value = valueLabel(wp.skill); } else { delete skInp.dataset.pick; }
-        wfPick.cat = "";
-        renderWfPicker();
+        const preSkill = wp.skill || Storage.get("mb_skill_" + Storage.get("mb_session", ""), "");
+        skInp.value = preSkill;
+        if (WORKS.some((w) => w.v === preSkill)) { skInp.dataset.pick = preSkill; skInp.value = valueLabel(preSkill); } else { delete skInp.dataset.pick; }
+        wfPicker.reset();
+        wfPicker.render();
         document.getElementById("wf-exp").value = wp.exp || "";
         document.getElementById("wf-rate").value = wp.rate || "";
         document.getElementById("wf-city").innerHTML = `<option value="">${escapeHtml(t("jfCityPick"))}</option>` + PROFILE_CITIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(valueLabel(c))}</option>`).join("");
@@ -2890,6 +2909,7 @@ textarea.pf-input.pf-about { min-height:110px; }
       const phone = Storage.get("mb_session", "");
       const role = Storage.get("mb_role_" + phone, "");
       if (!role) return showOnboard("role");
+      if (role === "worker" && !Storage.get("mb_wprofile_" + phone, null) && !Storage.get("mb_skill_" + phone, "")) return showOnboard("skill");
       if (role === "worker" && !Storage.get("mb_wtype_" + phone, "")) return showOnboard("worker");
       if (role === "worker" && !Storage.get("mb_wprofile_" + phone, null)) return showOnboard("wprofile");
       if (role === "customer" && !Storage.get("mb_need_" + phone, "")) return showOnboard("customer");
@@ -3087,51 +3107,64 @@ textarea.pf-input.pf-about { min-height:110px; }
       showToast(t("photoSaved"));
     });
 
-    // काम खोजकर या श्रेणी से चुनना (कारीगर के फ़ॉर्म में)
-    const wfPick = { cat: "" };
+    // काम खोजकर या श्रेणी से चुनना (एक ही कोड दो जगह: अलग स्क्रीन और जानकारी वाला फ़ॉर्म)
     function wfSearchHits(q) {
       const x = q.toLowerCase();
       return WORKS.filter((w) => [w.v, w.en].concat(w.kw).some((k) => { const kk = k.toLowerCase(); return kk.includes(x) || x.includes(kk); }));
     }
-    function renderWfPicker() {
-      const box = document.getElementById("wf-pick");
-      const inp = document.getElementById("wf-skill");
-      const q = inp.value.trim();
-      const picked = inp.dataset.pick || "";
-      const workBtn = (w) => `<button type="button" class="pick-chip${w.v === picked ? " on" : ""}" data-work="${escapeHtml(w.v)}">${w.ic} ${escapeHtml(valueLabel(w.v))}</button>`;
-      let h = "";
-      if (picked) h += `<div class="pick-chosen">${escapeHtml(t("pickChosen"))} ${workIcon(picked)} ${escapeHtml(valueLabel(picked))}</div>`;
-      if (q && !picked) {
-        const hits = wfSearchHits(q).slice(0, 24);
-        h += hits.length ? hits.map(workBtn).join("") : `<div class="pick-none">${escapeHtml(t("pickNone"))}</div>`;
-        h += `<button type="button" class="pick-chip custom" data-custom="1">${escapeHtml(t("pickCustom"))}: “${escapeHtml(q)}”</button>`;
-      } else if (wfPick.cat) {
-        h += `<button type="button" class="pick-chip back" data-wcat="">${escapeHtml(t("pickBack"))}</button>` + WORKS.filter((w) => w.c === wfPick.cat).map(workBtn).join("");
-      } else {
-        h += CATS.map((c) => `<button type="button" class="pick-chip cat" data-wcat="${c.id}">${escapeHtml(catLabel(c.id))}</button>`).join("");
-      }
-      box.innerHTML = h;
+    function createPicker(inputId, boxId) {
+      const st = { cat: "" };
+      const inp = () => document.getElementById(inputId);
+      const box = () => document.getElementById(boxId);
+      const render = () => {
+        const q = inp().value.trim();
+        const picked = inp().dataset.pick || "";
+        const workBtn = (w) => `<button type="button" class="pick-chip${w.v === picked ? " on" : ""}" data-work="${escapeHtml(w.v)}">${w.ic} ${escapeHtml(valueLabel(w.v))}</button>`;
+        let h = "";
+        if (picked) h += `<div class="pick-chosen">${escapeHtml(t("pickChosen"))} ${workIcon(picked)} ${escapeHtml(valueLabel(picked))}</div>`;
+        if (q && !picked) {
+          const hits = wfSearchHits(q).slice(0, 24);
+          h += hits.length ? hits.map(workBtn).join("") : `<div class="pick-none">${escapeHtml(t("pickNone"))}</div>`;
+          h += `<button type="button" class="pick-chip custom" data-custom="1">${escapeHtml(t("pickCustom"))}: “${escapeHtml(q)}”</button>`;
+        } else if (st.cat) {
+          h += `<button type="button" class="pick-chip back" data-wcat="">${escapeHtml(t("pickBack"))}</button>` + WORKS.filter((w) => w.c === st.cat).map(workBtn).join("");
+        } else {
+          h += CATS.map((c) => `<button type="button" class="pick-chip cat" data-wcat="${c.id}">${escapeHtml(catLabel(c.id))}</button>`).join("");
+        }
+        box().innerHTML = h;
+      };
+      inp().addEventListener("input", (e) => {
+        const el = e.target;
+        if (el.dataset.pick && valueLabel(el.dataset.pick) !== el.value.trim()) delete el.dataset.pick;
+        render();
+      });
+      box().addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.work) { inp().dataset.pick = b.dataset.work; inp().value = valueLabel(b.dataset.work); }
+        else if (b.dataset.custom) { delete inp().dataset.pick; }
+        else if (b.dataset.wcat !== undefined) { st.cat = b.dataset.wcat; }
+        render();
+      });
+      return { render, reset() { st.cat = ""; }, value() { const i = inp(); return (i.dataset.pick && valueLabel(i.dataset.pick) === i.value.trim()) ? i.dataset.pick : i.value.trim(); } };
     }
-    document.getElementById("wf-skill").addEventListener("input", (e) => {
-      const el = e.target;
-      if (el.dataset.pick && valueLabel(el.dataset.pick) !== el.value.trim()) delete el.dataset.pick;
-      renderWfPicker();
-    });
-    document.getElementById("wf-pick").addEventListener("click", (e) => {
-      const b = e.target.closest("button");
-      if (!b) return;
-      const inp = document.getElementById("wf-skill");
-      if (b.dataset.work) { inp.dataset.pick = b.dataset.work; inp.value = valueLabel(b.dataset.work); }
-      else if (b.dataset.custom) { delete inp.dataset.pick; }
-      else if (b.dataset.wcat !== undefined) { wfPick.cat = b.dataset.wcat; }
-      renderWfPicker();
+    const wfPicker = createPicker("wf-skill", "wf-pick");
+    const skPicker = createPicker("sk-search", "sk-pick");
+    function renderWfPicker() { wfPicker.render(); skPicker.render(); }
+
+    // पहली अलग स्क्रीन: "आपको कौन सा काम आता है?"
+    ["sk-search", "sk-pick"].forEach((id) => document.getElementById(id).addEventListener(id === "sk-search" ? "input" : "click", () => { document.getElementById("sk-err").textContent = ""; }));
+    document.getElementById("sk-next").addEventListener("click", () => {
+      const v = skPicker.value();
+      if (!v) { document.getElementById("sk-err").textContent = t("obSkillErr"); return; }
+      Storage.set("mb_skill_" + Storage.get("mb_session", ""), v);
+      afterAuth();
     });
 
     document.getElementById("wf-save").addEventListener("click", async () => {
       const errEl = document.getElementById("wf-err");
       const name = document.getElementById("wf-name").value.trim();
-      const skInput = document.getElementById("wf-skill");
-      const skill = (skInput.dataset.pick && valueLabel(skInput.dataset.pick) === skInput.value.trim()) ? skInput.dataset.pick : skInput.value.trim();
+      const skill = wfPicker.value();
       const exp = document.getElementById("wf-exp").value.replace(/\D/g, "");
       const rate = document.getElementById("wf-rate").value.replace(/\D/g, "");
       if (!name) { errEl.textContent = t("obErrWName"); return; }
