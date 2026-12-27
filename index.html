@@ -1016,6 +1016,9 @@ textarea.pf-input.pf-about { min-height:110px; }
 .map-btn.save { background:#fdba74; }
 .map-how { margin-top:6px; font-size:12.5px; font-weight:600; line-height:1.4; color:#000; }
 .job-btn.map { background:#bfdbfe; }
+.map-block { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.dist-out { font-size:14px; font-weight:800; color:#000; }
+.dist-out:empty { display:none; }
 </style>
 </head>
 <body>
@@ -1337,7 +1340,7 @@ textarea.pf-input.pf-about { min-height:110px; }
 <input class="pf-input" id="jf-place" type="text" maxlength="80">
 <label class="pf-label" for="jf-map" data-i18n="jfMap">📍 जगह का Google Maps लिंक (ज़रूरी नहीं)</label>
 <input class="pf-input" id="jf-map" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
-<div class="map-row"><button type="button" class="map-btn" id="jf-paste" data-i18n="mapPaste">📋 चिपकाएँ</button><button type="button" class="map-btn" id="jf-openmaps" data-i18n="mapOpenMaps">🗺️ Google Maps खोलें</button></div>
+<div class="map-row"><button type="button" class="map-btn" id="jf-gps" data-i18n="mapGps">📍 मेरी करेंट लोकेशन लें</button><button type="button" class="map-btn" id="jf-paste" data-i18n="mapPaste">📋 चिपकाएँ</button><button type="button" class="map-btn" id="jf-openmaps" data-i18n="mapOpenMaps">🗺️ Google Maps खोलें</button></div>
 <div class="map-how" data-i18n="jfMapHow">Google Maps खोलकर अपनी जगह चुनिए → Share → Copy link, फिर यहाँ चिपकाइए।</div>
 <label class="pf-label" for="jf-desc" data-i18n="jfDesc">काम के बारे में लिखें</label>
 <textarea class="pf-input" id="jf-desc" rows="3" maxlength="300" style="resize:none;"></textarea>
@@ -1453,7 +1456,7 @@ textarea.pf-input.pf-about { min-height:110px; }
         await this.db("PATCH", "users/" + uid, { phone: ph, role, wtype, need: Storage.get("mb_need_" + ph, ""), wprofile: wp, profile: pr });
         if (photo && photo !== this.sentU) { await this.db("PUT", "users/" + uid + "/photo", photo); this.sentU = photo; }
         if (role === "worker" && wp) {
-          await this.db("PATCH", "workers/" + uid, { name: wp.name, skill: mapSkill(wp.skill), city: pr.city || "", rate: wp.rate || "", exp: wp.exp || "", phone: ph, about: pr.about || "", mapLink: cleanMapLink(pr.mapLink), wtype, online: Storage.get("mb_online_" + ph, true) !== false });
+          await this.db("PATCH", "workers/" + uid, { name: wp.name, skill: mapSkill(wp.skill), city: pr.city || "", rate: wp.rate || "", exp: wp.exp || "", phone: ph, about: pr.about || "", mapLink: cleanMapLink(pr.mapLink), locTs: pr.mapTs || null, wtype, online: Storage.get("mb_online_" + ph, true) !== false });
           if (photo && photo !== this.sentW) { await this.db("PUT", "workers/" + uid + "/photo", photo); this.sentW = photo; }
         } else if (role) {
           await this.db("DELETE", "workers/" + uid);
@@ -1543,7 +1546,11 @@ textarea.pf-input.pf-about { min-height:110px; }
         obCustTitle: "आप क्या काम करवाना चाहते हैं?", obCustSub: "अपना काम यहाँ लिखें, जैसे: घर में टाइल लगाने के लिए मिस्त्री चाहिए",
         obNext: "आगे बढ़ें →", obErrNeed: "पहले अपना काम लिखें", needLabel: "आपका काम",
         obWProfTitle: "अपनी जानकारी लिखें", obWProfSub: "ग्राहक यही जानकारी देखेंगे", wfName: "आपका नाम",
-        wfSkill: "🔍 आपको कौन सा काम आता है? लिखकर खोजिए या नीचे से चुनिए", mapCustTitle: "📍 मेरे घर / काम की जगह की लोकेशन", mapCustHint: "Google Maps → Share → Copy link, फिर यहाँ चिपकाइए। कारीगर को बुलाते समय आप उसे यह WhatsApp पर भेज सकते हैं।",
+        wfSkill: "🔍 आपको कौन सा काम आता है? लिखकर खोजिए या नीचे से चुनिए", mapGps: "📍 मेरी करेंट लोकेशन लें", mapGpsOk: "करेंट लोकेशन सेव हो गई", mapGpsFail: "लोकेशन नहीं मिली। फ़ोन में Location चालू करके, अनुमति देकर फिर कोशिश कीजिए",
+        mapLiveStart: "🔴 लाइव लोकेशन चालू करें", mapLiveStop: "⏹️ लाइव लोकेशन बंद करें", mapLiveNote: "लाइव लोकेशन तभी अपडेट होती है जब ऐप फ़ोन में खुला हो। बंद करने पर आखिरी जगह दिखती रहेगी।",
+        mapDistBtn: "📏 मेरी दूरी और समय देखें", mapDistRes: "लगभग {km} किमी • ⏱️ ~{min} मिनट (बाइक से, अंदाज़ा)", mapRoute: "🧭 रास्ता दिखाएँ (Google Maps)",
+        mapUpdated: "अपडेट:", mapMinAgo: "मिनट पहले", mapLiveBadge: "🔴 लाइव",
+        mapCustTitle: "📍 मेरे घर / काम की जगह की लोकेशन", mapCustHint: "Google Maps → Share → Copy link, फिर यहाँ चिपकाइए। कारीगर को बुलाते समय आप उसे यह WhatsApp पर भेज सकते हैं।",
         mapSendWa: "📍 मेरी लोकेशन WhatsApp पर भेजें", mapAddMine: "📍 अपनी लोकेशन जोड़ें", mapWaMsg: "नमस्ते, मेरी काम की जगह की लोकेशन:",
         jfMap: "📍 जगह का Google Maps लिंक (ज़रूरी नहीं)", jfMapHow: "Google Maps खोलकर अपनी जगह चुनिए → Share → Copy link, फिर यहाँ चिपकाइए।",
         mapPaste: "📋 चिपकाएँ", mapOpenMaps: "🗺️ Google Maps खोलें", mapOpenBtn: "📍 Google Maps में खोलें", mapWorkerBtn: "📍 कारीगर की लोकेशन (Google Maps)",
@@ -1642,7 +1649,11 @@ textarea.pf-input.pf-about { min-height:110px; }
         obCustTitle: "What work do you want done?", obCustSub: "Write your work here, e.g. I need a mason to lay tiles at home",
         obNext: "Continue →", obErrNeed: "Please write your work first", needLabel: "Your work",
         obWProfTitle: "Write your details", obWProfSub: "Customers will see this", wfName: "Your name",
-        wfSkill: "🔍 What work do you know? Type to search or pick below", mapCustTitle: "📍 Location of my home / work place", mapCustHint: "Google Maps → Share → Copy link, then paste here. When you call a worker you can send it to them on WhatsApp.",
+        wfSkill: "🔍 What work do you know? Type to search or pick below", mapGps: "📍 Get my current location", mapGpsOk: "Current location saved", mapGpsFail: "Location not found. Turn on Location on your phone, allow permission and try again",
+        mapLiveStart: "🔴 Start live location", mapLiveStop: "⏹️ Stop live location", mapLiveNote: "Live location updates only while the app is open on your phone. After stopping, the last place stays visible.",
+        mapDistBtn: "📏 See my distance and time", mapDistRes: "About {km} km • ⏱️ ~{min} min (by bike, estimate)", mapRoute: "🧭 Show route (Google Maps)",
+        mapUpdated: "Updated:", mapMinAgo: "min ago", mapLiveBadge: "🔴 Live",
+        mapCustTitle: "📍 Location of my home / work place", mapCustHint: "Google Maps → Share → Copy link, then paste here. When you call a worker you can send it to them on WhatsApp.",
         mapSendWa: "📍 Send my location on WhatsApp", mapAddMine: "📍 Add my location", mapWaMsg: "Hello, this is the location of my work place:",
         jfMap: "📍 Google Maps link of the place (optional)", jfMapHow: "Open Google Maps, pick your place → Share → Copy link, then paste it here.",
         mapPaste: "📋 Paste", mapOpenMaps: "🗺️ Open Google Maps", mapOpenBtn: "📍 Open in Google Maps", mapWorkerBtn: "📍 Worker's location (Google Maps)",
@@ -2587,7 +2598,7 @@ textarea.pf-input.pf-about { min-height:110px; }
           ${distRow}
           ${worker.about ? `<div style="margin-top:8px; font-size:13px; line-height:1.5; white-space:pre-wrap;">${escapeHtml(String(worker.about))}</div>` : ""}
         </div>
-        ${cleanMapLink(worker.mapLink) ? `<a class="job-btn map" style="margin-top:10px;" href="${escapeHtml(cleanMapLink(worker.mapLink))}" target="_blank" rel="noopener">${escapeHtml(t("mapWorkerBtn"))}</a>` : ""}
+        ${mapBlockHtml(worker.mapLink, worker.locTs, "worker")}
         ${(cloud.s && worker.id !== cloud.s.uid) ? (cleanMapLink(Storage.get(profileKey(), {}).mapLink)
           ? `<a class="job-btn map" style="margin-top:10px;" target="_blank" rel="noopener" href="https://wa.me/91${digits}?text=${encodeURIComponent(t("mapWaMsg") + " " + cleanMapLink(Storage.get(profileKey(), {}).mapLink))}">${escapeHtml(t("mapSendWa"))}</a>`
           : `<button type="button" class="job-btn map" style="margin-top:10px;" data-gotoprofile="1">${escapeHtml(t("mapAddMine"))}</button>`) : ""}
@@ -2605,6 +2616,86 @@ textarea.pf-input.pf-about { min-height:110px; }
         workerModal.classList.remove("open");
       }
     });
+
+    // करेंट / लाइव लोकेशन, दूरी और समय
+    function getGPS() {
+      return new Promise((res, rej) => {
+        if (!navigator.geolocation) return rej(new Error("NOGEO"));
+        navigator.geolocation.getCurrentPosition((p) => res({ lat: p.coords.latitude, lng: p.coords.longitude }), rej, { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
+      });
+    }
+    const gmapsUrl = (lat, lng) => "https://www.google.com/maps?q=" + lat.toFixed(6) + "," + lng.toFixed(6);
+    function parseLatLng(link) {
+      const l = String(link || "");
+      const m = l.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || l.match(/[?&](?:q|query|ll|destination)=(-?\d+\.\d+)(?:,|%2C)(-?\d+\.\d+)/i) || l.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+      return m ? { lat: Number(m[1]), lng: Number(m[2]) } : null;
+    }
+    function hav(a, b) {
+      const R = 6371, rad = (x) => (x * Math.PI) / 180;
+      const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    }
+    // सीधी दूरी × 1.3 ≈ सड़क की दूरी, 25 किमी/घंटा बाइक की रफ़्तार (अंदाज़ा)
+    function etaText(from, to) {
+      const km = hav(from, to) * 1.3, min = Math.max(1, Math.round((km / 25) * 60));
+      return t("mapDistRes").replace("{km}", km.toFixed(1)).replace("{min}", String(min));
+    }
+    const dirUrl = (c) => "https://www.google.com/maps/dir/?api=1&destination=" + c.lat + "," + c.lng + "&travelmode=two-wheeler";
+    function mapBlockHtml(link, ts, who) {
+      const l = cleanMapLink(link);
+      if (!l) return "";
+      const c = parseLatLng(l);
+      const age = ts ? Math.max(0, Math.round((Date.now() - ts) / 60000)) : null;
+      return `<div class="map-block">
+        <a class="job-btn map" href="${escapeHtml(l)}" target="_blank" rel="noopener">${escapeHtml(t(who === "worker" ? "mapWorkerBtn" : "mapOpenBtn"))}</a>
+        ${age !== null ? `<div class="map-how">${age <= 3 ? escapeHtml(t("mapLiveBadge")) + " • " : ""}${escapeHtml(t("mapUpdated"))} ${age} ${escapeHtml(t("mapMinAgo"))}</div>` : ""}
+        ${c ? `<button type="button" class="job-btn" data-dist="${c.lat},${c.lng}">${escapeHtml(t("mapDistBtn"))}</button><div class="dist-out"></div><a class="job-btn" href="${escapeHtml(dirUrl(c))}" target="_blank" rel="noopener">${escapeHtml(t("mapRoute"))}</a>` : ""}
+      </div>`;
+    }
+    document.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-dist]");
+      if (!b) return;
+      const [la, ln] = b.dataset.dist.split(",").map(Number);
+      const out = b.parentElement.querySelector(".dist-out");
+      out.textContent = "⏳";
+      try { const me = await getGPS(); out.textContent = "📏 " + etaText(me, { lat: la, lng: ln }); }
+      catch (err) { out.textContent = t("mapGpsFail"); }
+    });
+    function saveMyLocation(lat, lng, silent) {
+      const cur = Storage.get(profileKey(), { name: "", phone: "", city: "" });
+      cur.mapLink = gmapsUrl(lat, lng);
+      cur.mapTs = Date.now();
+      Storage.set(profileKey(), cur);
+      const el = document.getElementById("pf-map");
+      if (el) el.value = cur.mapLink;
+      if (!silent) { renderProfile(); showToast(t("mapGpsOk")); }
+    }
+    let liveWatch = null, liveTimer = null, livePos = null, liveSent = "";
+    function liveFlush() {
+      if (!livePos) return;
+      const key = livePos.lat.toFixed(5) + "," + livePos.lng.toFixed(5);
+      if (key === liveSent) return;
+      liveSent = key;
+      saveMyLocation(livePos.lat, livePos.lng, true);
+    }
+    function startLive() {
+      if (liveWatch !== null || !navigator.geolocation) return;
+      livePos = null; liveSent = "";
+      liveWatch = navigator.geolocation.watchPosition((p) => {
+        const first = !livePos;
+        livePos = { lat: p.coords.latitude, lng: p.coords.longitude };
+        if (first) liveFlush();
+      }, (err) => {
+        // समय पर नई जगह न मिले (रुके हुए फ़ोन में) तो बंद नहीं करना; सिर्फ़ अनुमति न मिलने पर बंद
+        if (err && err.code === 1) { stopLive(); renderProfile(); showToast(t("mapGpsFail")); }
+      }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 60000 });
+      liveTimer = setInterval(liveFlush, 20000);
+    }
+    function stopLive() {
+      if (liveWatch !== null) { navigator.geolocation.clearWatch(liveWatch); liveWatch = null; }
+      if (liveTimer !== null) { clearInterval(liveTimer); liveTimer = null; }
+    }
 
     // Google Maps का लिंक: सिर्फ़ गूगल के असली पते स्वीकार (सुरक्षा के लिए)
     function cleanMapLink(txt) {
@@ -2670,7 +2761,7 @@ textarea.pf-input.pf-about { min-height:110px; }
           ${j.desc ? `<div class="job-desc">${escapeHtml(j.desc)}</div>` : ""}
           <div class="job-actions">
             ${own ? "" : `<button type="button" class="job-btn${mine ? " on" : ""}" data-act="${mine ? "withdraw" : "accept"}" data-id="${escapeHtml(j.id)}">${escapeHtml(t(mine ? "jobAccepted" : "jobIWill"))}</button>`}
-            ${cleanMapLink(j.mapLink) ? `<a class="job-btn map" href="${escapeHtml(cleanMapLink(j.mapLink))}" target="_blank" rel="noopener">${escapeHtml(t("mapOpenBtn"))}</a>` : ""}
+            ${mapBlockHtml(j.mapLink, null, "job")}
             ${(!own && digits.length === 10) ? `<a class="job-btn" href="tel:+91${digits}">${escapeHtml(t("jobCall"))}</a>` : ""}
             ${own ? `<button type="button" class="job-btn" data-act="del" data-id="${escapeHtml(j.id)}">${escapeHtml(t("jobDelete"))}</button>` : ""}
           </div>
@@ -2722,6 +2813,10 @@ textarea.pf-input.pf-about { min-height:110px; }
     }
 
     document.getElementById("jf-paste").addEventListener("click", () => pasteInto("jf-map"));
+    document.getElementById("jf-gps").addEventListener("click", async () => {
+      try { const g = await getGPS(); document.getElementById("jf-map").value = gmapsUrl(g.lat, g.lng); showToast(t("mapGpsOk")); }
+      catch (err) { showToast(t("mapGpsFail")); }
+    });
     document.getElementById("jf-openmaps").addEventListener("click", openMapsHome);
     document.getElementById("jf-cancel").addEventListener("click", () => { jobOverlay.hidden = true; });
     document.getElementById("jf-post").addEventListener("click", async () => {
@@ -2888,6 +2983,8 @@ textarea.pf-input.pf-about { min-height:110px; }
           <div style="font-weight:800; margin-bottom:4px;">${escapeHtml(t(role === "customer" ? "mapCustTitle" : "mapMyTitle"))}</div>
           <div class="map-how">${escapeHtml(t(role === "customer" ? "mapCustHint" : "mapMyHint"))}</div>
           <input class="pf-input" id="pf-map" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="${escapeHtml(p.mapLink || "")}">
+          <div class="map-row"><button type="button" class="map-btn save" id="pf-map-gps">${escapeHtml(t("mapGps"))}</button>${role === "worker" ? `<button type="button" class="map-btn${liveWatch !== null ? " save" : ""}" id="pf-live">${escapeHtml(t(liveWatch !== null ? "mapLiveStop" : "mapLiveStart"))}</button>` : ""}</div>
+          ${role === "worker" ? `<div class="map-how">${escapeHtml(t("mapLiveNote"))}</div>` : ""}
           <div class="map-row"><button type="button" class="map-btn" id="pf-map-paste">${escapeHtml(t("mapPaste"))}</button><button type="button" class="map-btn" id="pf-map-open">${escapeHtml(t("mapOpenMaps"))}</button></div>
           <div class="map-row"><button type="button" class="map-btn save" id="pf-map-save">${escapeHtml(t("mapSave"))}</button>${p.mapLink ? `<button type="button" class="map-btn" id="pf-map-clear">${escapeHtml(t("mapRemove"))}</button>` : ""}</div>
         </div>` : ""}
@@ -2925,6 +3022,7 @@ textarea.pf-input.pf-about { min-height:110px; }
 
     document.getElementById("screen-profile").addEventListener("click", (e) => {
       if (e.target.closest("#pf-logout")) {
+        stopLive();
         cloud.logout();
         Storage.set("mb_session", "");
         switchScreen("home");
@@ -2932,6 +3030,15 @@ textarea.pf-input.pf-about { min-height:110px; }
         return;
       }
       if (e.target.closest("#pf-role")) { showOnboard("role"); return; }
+      if (e.target.closest("#pf-map-gps")) {
+        getGPS().then((g) => saveMyLocation(g.lat, g.lng)).catch(() => showToast(t("mapGpsFail")));
+        return;
+      }
+      if (e.target.closest("#pf-live")) {
+        if (liveWatch !== null) stopLive(); else startLive();
+        renderProfile();
+        return;
+      }
       if (e.target.closest("#pf-map-paste")) { pasteInto("pf-map"); return; }
       if (e.target.closest("#pf-map-open")) { openMapsHome(); return; }
       if (e.target.closest("#pf-map-save") || e.target.closest("#pf-map-clear")) {
@@ -2939,7 +3046,7 @@ textarea.pf-input.pf-about { min-height:110px; }
         const link = clearing ? "" : cleanMapLink(document.getElementById("pf-map").value);
         if (!clearing && !link) { showToast(t("mapBad")); return; }
         const cur = Storage.get(profileKey(), { name: "", phone: "", city: "" });
-        cur.mapLink = link;
+        cur.mapLink = link; cur.mapTs = link ? Date.now() : 0;
         Storage.set(profileKey(), cur);
         renderProfile();
         showToast(t(clearing ? "mapRemoved" : "mapSaved"));
