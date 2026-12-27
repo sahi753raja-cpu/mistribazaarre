@@ -1011,6 +1011,11 @@ textarea.pf-input.pf-about { min-height:110px; }
 .city-chips::-webkit-scrollbar { display:none; }
 .city-chip { flex:none; padding:8px 12px; font:inherit; font-size:13.5px; font-weight:800; color:#000; background:#fff; border:2px solid #000; border-radius:999px; cursor:pointer; }
 .city-chip.on { background:#2563eb; color:#fff; }
+.map-row { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+.map-btn { flex:1; min-width:120px; padding:11px 10px; font:inherit; font-size:14px; font-weight:800; color:#000; background:#fff; border:2px solid #000; border-radius:12px; cursor:pointer; }
+.map-btn.save { background:#fdba74; }
+.map-how { margin-top:6px; font-size:12.5px; font-weight:600; line-height:1.4; color:#000; }
+.job-btn.map { background:#bfdbfe; }
 </style>
 </head>
 <body>
@@ -1330,6 +1335,10 @@ textarea.pf-input.pf-about { min-height:110px; }
 <select class="pf-input" id="jf-city"></select>
 <label class="pf-label" for="jf-place" data-i18n="jfPlace">जगह / इलाका (जैसे: सेक्टर 5)</label>
 <input class="pf-input" id="jf-place" type="text" maxlength="80">
+<label class="pf-label" for="jf-map" data-i18n="jfMap">📍 जगह का Google Maps लिंक (ज़रूरी नहीं)</label>
+<input class="pf-input" id="jf-map" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="map-row"><button type="button" class="map-btn" id="jf-paste" data-i18n="mapPaste">📋 चिपकाएँ</button><button type="button" class="map-btn" id="jf-openmaps" data-i18n="mapOpenMaps">🗺️ Google Maps खोलें</button></div>
+<div class="map-how" data-i18n="jfMapHow">Google Maps खोलकर अपनी जगह चुनिए → Share → Copy link, फिर यहाँ चिपकाइए।</div>
 <label class="pf-label" for="jf-desc" data-i18n="jfDesc">काम के बारे में लिखें</label>
 <textarea class="pf-input" id="jf-desc" rows="3" maxlength="300" style="resize:none;"></textarea>
 <div class="ob-err" id="jf-err"></div>
@@ -1444,7 +1453,7 @@ textarea.pf-input.pf-about { min-height:110px; }
         await this.db("PATCH", "users/" + uid, { phone: ph, role, wtype, need: Storage.get("mb_need_" + ph, ""), wprofile: wp, profile: pr });
         if (photo && photo !== this.sentU) { await this.db("PUT", "users/" + uid + "/photo", photo); this.sentU = photo; }
         if (role === "worker" && wp) {
-          await this.db("PATCH", "workers/" + uid, { name: wp.name, skill: mapSkill(wp.skill), city: pr.city || "", rate: wp.rate || "", exp: wp.exp || "", phone: ph, about: pr.about || "", wtype, online: Storage.get("mb_online_" + ph, true) !== false });
+          await this.db("PATCH", "workers/" + uid, { name: wp.name, skill: mapSkill(wp.skill), city: pr.city || "", rate: wp.rate || "", exp: wp.exp || "", phone: ph, about: pr.about || "", mapLink: cleanMapLink(pr.mapLink), wtype, online: Storage.get("mb_online_" + ph, true) !== false });
           if (photo && photo !== this.sentW) { await this.db("PUT", "workers/" + uid + "/photo", photo); this.sentW = photo; }
         } else if (role) {
           await this.db("DELETE", "workers/" + uid);
@@ -1534,7 +1543,12 @@ textarea.pf-input.pf-about { min-height:110px; }
         obCustTitle: "आप क्या काम करवाना चाहते हैं?", obCustSub: "अपना काम यहाँ लिखें, जैसे: घर में टाइल लगाने के लिए मिस्त्री चाहिए",
         obNext: "आगे बढ़ें →", obErrNeed: "पहले अपना काम लिखें", needLabel: "आपका काम",
         obWProfTitle: "अपनी जानकारी लिखें", obWProfSub: "ग्राहक यही जानकारी देखेंगे", wfName: "आपका नाम",
-        wfSkill: "🔍 आपको कौन सा काम आता है? लिखकर खोजिए या नीचे से चुनिए", stripA: "🇮🇳 सभी शहरों के मिस्त्री एक जगह", stripB: "🛡️ सुरक्षित • आसान", stripC: "📞 सीधे कॉल",
+        wfSkill: "🔍 आपको कौन सा काम आता है? लिखकर खोजिए या नीचे से चुनिए", jfMap: "📍 जगह का Google Maps लिंक (ज़रूरी नहीं)", jfMapHow: "Google Maps खोलकर अपनी जगह चुनिए → Share → Copy link, फिर यहाँ चिपकाइए।",
+        mapPaste: "📋 चिपकाएँ", mapOpenMaps: "🗺️ Google Maps खोलें", mapOpenBtn: "📍 Google Maps में खोलें", mapWorkerBtn: "📍 कारीगर की लोकेशन (Google Maps)",
+        mapBad: "सही Google Maps लिंक चिपकाइए", mapPasteFail: "चिपकाने की इजाज़त नहीं मिली, लिंक खुद चिपकाइए", mapSave: "💾 लोकेशन सेव करें", mapRemove: "🗑️ हटाएँ",
+        mapSaved: "लोकेशन सेव हो गई", mapRemoved: "लोकेशन हटा दी", mapMyTitle: "📍 मेरी लाइव लोकेशन",
+        mapMyHint: "Google Maps → Share → Copy link, फिर यहाँ चिपकाइए। यह लिंक सभी को दिखेगा, काम खत्म होने पर हटा दीजिए।",
+        stripA: "🇮🇳 सभी शहरों के मिस्त्री एक जगह", stripB: "🛡️ सुरक्षित • आसान", stripC: "📞 सीधे कॉल",
         hbTitle1: "मिस्त्री चाहिए?", hbTitle2: "अब ढूँढना हुआ आसान!", hbP1: "✅ सभी शहरों में मिस्त्री", hbP2: "✅ सभी प्रकार का काम", hbP3: "✅ सीधे मोबाइल पर कॉल", hbBtn1: "🔍 अभी खोजें →",
         hb2a: "काम ढूँढ रहे हैं?", hb2b: "अपनी प्रोफ़ाइल बनाइए", hb2c: "ग्राहक आपको सीधे कॉल करेंगे", hbBtn2: "👤 प्रोफ़ाइल देखें →",
         hb3a: "डेली काम या दूर का काम", hb3b: "काम देखिए, \"मैं करूँगा\" दबाइए", hbBtn3: "🛠️ काम देखें →",
@@ -1626,7 +1640,12 @@ textarea.pf-input.pf-about { min-height:110px; }
         obCustTitle: "What work do you want done?", obCustSub: "Write your work here, e.g. I need a mason to lay tiles at home",
         obNext: "Continue →", obErrNeed: "Please write your work first", needLabel: "Your work",
         obWProfTitle: "Write your details", obWProfSub: "Customers will see this", wfName: "Your name",
-        wfSkill: "🔍 What work do you know? Type to search or pick below", stripA: "🇮🇳 Mistris of all cities in one place", stripB: "🛡️ Safe • Easy", stripC: "📞 Direct call",
+        wfSkill: "🔍 What work do you know? Type to search or pick below", jfMap: "📍 Google Maps link of the place (optional)", jfMapHow: "Open Google Maps, pick your place → Share → Copy link, then paste it here.",
+        mapPaste: "📋 Paste", mapOpenMaps: "🗺️ Open Google Maps", mapOpenBtn: "📍 Open in Google Maps", mapWorkerBtn: "📍 Worker's location (Google Maps)",
+        mapBad: "Paste a valid Google Maps link", mapPasteFail: "Paste permission denied, paste the link manually", mapSave: "💾 Save location", mapRemove: "🗑️ Remove",
+        mapSaved: "Location saved", mapRemoved: "Location removed", mapMyTitle: "📍 My live location",
+        mapMyHint: "Google Maps → Share → Copy link, then paste here. This link is visible to everyone, remove it when the work is done.",
+        stripA: "🇮🇳 Mistris of all cities in one place", stripB: "🛡️ Safe • Easy", stripC: "📞 Direct call",
         hbTitle1: "Need a Mistri?", hbTitle2: "Finding one is now easy!", hbP1: "✅ Mistris in all cities", hbP2: "✅ Every kind of work", hbP3: "✅ Call directly on mobile", hbBtn1: "🔍 Search now →",
         hb2a: "Looking for work?", hb2b: "Create your profile", hb2c: "Customers will call you directly", hbBtn2: "👤 See profile →",
         hb3a: "Daily work or work far away", hb3b: "See the work, tap \"I will do it\"", hbBtn3: "🛠️ See work →",
@@ -2564,6 +2583,7 @@ textarea.pf-input.pf-about { min-height:110px; }
           ${distRow}
           ${worker.about ? `<div style="margin-top:8px; font-size:13px; line-height:1.5; white-space:pre-wrap;">${escapeHtml(String(worker.about))}</div>` : ""}
         </div>
+        ${cleanMapLink(worker.mapLink) ? `<a class="job-btn map" style="margin-top:10px;" href="${escapeHtml(cleanMapLink(worker.mapLink))}" target="_blank" rel="noopener">${escapeHtml(t("mapWorkerBtn"))}</a>` : ""}
         ${(cloud.s && worker.id !== cloud.s.uid) ? `<div class="rate-row"><span class="rate-l">${escapeHtml(t("rateTitle"))}</span>${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="rate-btn${worker.myRate >= n ? " on" : ""}" data-rate="${n}" data-wid="${escapeHtml(String(worker.id))}">★</button>`).join("")}</div>${worker.rCount ? `<div class="rate-l">⭐ ${worker.rAvg.toFixed(1)} (${worker.rCount})</div>` : ""}` : ""}
         ${contactActionsHtml}
         <div class="modal-actions">
@@ -2578,6 +2598,26 @@ textarea.pf-input.pf-about { min-height:110px; }
         workerModal.classList.remove("open");
       }
     });
+
+    // Google Maps का लिंक: सिर्फ़ गूगल के असली पते स्वीकार (सुरक्षा के लिए)
+    function cleanMapLink(txt) {
+      const m = String(txt || "").match(/https?:\/\/[^\s"'<>]+/);
+      if (!m) return "";
+      try {
+        const u = new URL(m[0]);
+        const h = u.hostname.toLowerCase();
+        const okHost = h === "maps.app.goo.gl" || h === "maps.google.com" || (h === "goo.gl" && u.pathname.startsWith("/maps")) ||
+          (/^(www\.)?google\.[a-z.]+$/.test(h) && u.pathname.startsWith("/maps"));
+        return (u.protocol === "https:" && okHost) ? u.href : "";
+      } catch (err) { return ""; }
+    }
+    async function pasteInto(id) {
+      try {
+        const txt = await navigator.clipboard.readText();
+        document.getElementById(id).value = txt;
+      } catch (err) { showToast(t("mapPasteFail")); }
+    }
+    const openMapsHome = () => window.open("https://maps.google.com", "_blank", "noopener");
 
     // डेली काम / दूर का काम: ग्राहक काम डालते हैं, कारीगर "मैं करूँगा" दबाते हैं (Firebase: openBookings)
     let jobsCache = [];
@@ -2623,6 +2663,7 @@ textarea.pf-input.pf-about { min-height:110px; }
           ${j.desc ? `<div class="job-desc">${escapeHtml(j.desc)}</div>` : ""}
           <div class="job-actions">
             ${own ? "" : `<button type="button" class="job-btn${mine ? " on" : ""}" data-act="${mine ? "withdraw" : "accept"}" data-id="${escapeHtml(j.id)}">${escapeHtml(t(mine ? "jobAccepted" : "jobIWill"))}</button>`}
+            ${cleanMapLink(j.mapLink) ? `<a class="job-btn map" href="${escapeHtml(cleanMapLink(j.mapLink))}" target="_blank" rel="noopener">${escapeHtml(t("mapOpenBtn"))}</a>` : ""}
             ${(!own && digits.length === 10) ? `<a class="job-btn" href="tel:+91${digits}">${escapeHtml(t("jobCall"))}</a>` : ""}
             ${own ? `<button type="button" class="job-btn" data-act="del" data-id="${escapeHtml(j.id)}">${escapeHtml(t("jobDelete"))}</button>` : ""}
           </div>
@@ -2667,12 +2708,14 @@ textarea.pf-input.pf-about { min-height:110px; }
       document.getElementById("jf-title").textContent = t(kind === "far" ? "jfTitleFar" : "jfTitleDaily");
       document.getElementById("jf-cat").innerHTML = CATS.map((c) => `<optgroup label="${escapeHtml(catLabel(c.id))}">` + WORKS.filter((w) => w.c === c.id).map((w) => `<option value="${escapeHtml(w.v)}">${w.ic} ${escapeHtml(valueLabel(w.v))}</option>`).join("") + "</optgroup>").join("");
       document.getElementById("jf-city").innerHTML = `<option value="">${escapeHtml(t("jfCityPick"))}</option>` + PROFILE_CITIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(valueLabel(c))}</option>`).join("");
-      ["jf-days", "jf-wage", "jf-place", "jf-desc"].forEach((id) => { document.getElementById(id).value = ""; });
+      ["jf-days", "jf-wage", "jf-place", "jf-desc", "jf-map"].forEach((id) => { document.getElementById(id).value = ""; });
       document.getElementById("jf-count").value = "1";
       document.getElementById("jf-err").textContent = "";
       jobOverlay.hidden = false;
     }
 
+    document.getElementById("jf-paste").addEventListener("click", () => pasteInto("jf-map"));
+    document.getElementById("jf-openmaps").addEventListener("click", openMapsHome);
     document.getElementById("jf-cancel").addEventListener("click", () => { jobOverlay.hidden = true; });
     document.getElementById("jf-post").addEventListener("click", async () => {
       const errEl = document.getElementById("jf-err");
@@ -2680,11 +2723,14 @@ textarea.pf-input.pf-about { min-height:110px; }
       const wage = num("jf-wage"), city = document.getElementById("jf-city").value;
       if (!wage) { errEl.textContent = t("jfErrWage"); return; }
       if (jobForm.kind === "far" && !city) { errEl.textContent = t("jfErrCity"); return; }
+      const rawMap = document.getElementById("jf-map").value.trim();
+      const mapLink = cleanMapLink(rawMap);
+      if (rawMap && !mapLink) { errEl.textContent = t("mapBad"); return; }
       const wp = Storage.get("mb_wprofile_" + cloud.s.phone, null);
       const job = {
         ownerId: cloud.s.uid, kind: jobForm.kind, cat: document.getElementById("jf-cat").value,
         count: Number(num("jf-count")) || 1, days: num("jf-days"), wage, city,
-        place: document.getElementById("jf-place").value.trim(), desc: document.getElementById("jf-desc").value.trim(),
+        place: document.getElementById("jf-place").value.trim(), mapLink, desc: document.getElementById("jf-desc").value.trim(),
         name: (wp && wp.name) || Storage.get(profileKey(), {}).name || "", phone: cloud.s.phone, createdAt: Date.now(),
       };
       const id = "j" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -2831,6 +2877,13 @@ textarea.pf-input.pf-about { min-height:110px; }
           <button type="button" class="btn btn-primary btn-block" id="pf-save" style="margin-top:12px;">${escapeHtml(t("profileSave"))}</button>
         </div>
         ${role === "worker" ? `<div class="card"><button type="button" class="job-btn${isOnline ? " on" : ""}" id="pf-online">${escapeHtml(t(isOnline ? "onlineOn" : "onlineOff"))}</button></div>` : ""}
+        ${role === "worker" ? `<div class="card">
+          <div style="font-weight:800; margin-bottom:4px;">${escapeHtml(t("mapMyTitle"))}</div>
+          <div class="map-how">${escapeHtml(t("mapMyHint"))}</div>
+          <input class="pf-input" id="pf-map" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="${escapeHtml(p.mapLink || "")}">
+          <div class="map-row"><button type="button" class="map-btn" id="pf-map-paste">${escapeHtml(t("mapPaste"))}</button><button type="button" class="map-btn" id="pf-map-open">${escapeHtml(t("mapOpenMaps"))}</button></div>
+          <div class="map-row"><button type="button" class="map-btn save" id="pf-map-save">${escapeHtml(t("mapSave"))}</button>${p.mapLink ? `<button type="button" class="map-btn" id="pf-map-clear">${escapeHtml(t("mapRemove"))}</button>` : ""}</div>
+        </div>` : ""}
         <div class="card points-card">
           <div style="font-size:26px;">🎁</div>
           <div>
@@ -2872,6 +2925,19 @@ textarea.pf-input.pf-about { min-height:110px; }
         return;
       }
       if (e.target.closest("#pf-role")) { showOnboard("role"); return; }
+      if (e.target.closest("#pf-map-paste")) { pasteInto("pf-map"); return; }
+      if (e.target.closest("#pf-map-open")) { openMapsHome(); return; }
+      if (e.target.closest("#pf-map-save") || e.target.closest("#pf-map-clear")) {
+        const clearing = !!e.target.closest("#pf-map-clear");
+        const link = clearing ? "" : cleanMapLink(document.getElementById("pf-map").value);
+        if (!clearing && !link) { showToast(t("mapBad")); return; }
+        const cur = Storage.get(profileKey(), { name: "", phone: "", city: "" });
+        cur.mapLink = link;
+        Storage.set(profileKey(), cur);
+        renderProfile();
+        showToast(t(clearing ? "mapRemoved" : "mapSaved"));
+        return;
+      }
       if (e.target.closest("#pf-online")) {
         const ph = Storage.get("mb_session", "");
         Storage.set("mb_online_" + ph, Storage.get("mb_online_" + ph, true) === false);
