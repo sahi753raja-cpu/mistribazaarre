@@ -1543,7 +1543,9 @@ textarea.pf-input.pf-about { min-height:110px; }
         obCustTitle: "आप क्या काम करवाना चाहते हैं?", obCustSub: "अपना काम यहाँ लिखें, जैसे: घर में टाइल लगाने के लिए मिस्त्री चाहिए",
         obNext: "आगे बढ़ें →", obErrNeed: "पहले अपना काम लिखें", needLabel: "आपका काम",
         obWProfTitle: "अपनी जानकारी लिखें", obWProfSub: "ग्राहक यही जानकारी देखेंगे", wfName: "आपका नाम",
-        wfSkill: "🔍 आपको कौन सा काम आता है? लिखकर खोजिए या नीचे से चुनिए", jfMap: "📍 जगह का Google Maps लिंक (ज़रूरी नहीं)", jfMapHow: "Google Maps खोलकर अपनी जगह चुनिए → Share → Copy link, फिर यहाँ चिपकाइए।",
+        wfSkill: "🔍 आपको कौन सा काम आता है? लिखकर खोजिए या नीचे से चुनिए", mapCustTitle: "📍 मेरे घर / काम की जगह की लोकेशन", mapCustHint: "Google Maps → Share → Copy link, फिर यहाँ चिपकाइए। कारीगर को बुलाते समय आप उसे यह WhatsApp पर भेज सकते हैं।",
+        mapSendWa: "📍 मेरी लोकेशन WhatsApp पर भेजें", mapAddMine: "📍 अपनी लोकेशन जोड़ें", mapWaMsg: "नमस्ते, मेरी काम की जगह की लोकेशन:",
+        jfMap: "📍 जगह का Google Maps लिंक (ज़रूरी नहीं)", jfMapHow: "Google Maps खोलकर अपनी जगह चुनिए → Share → Copy link, फिर यहाँ चिपकाइए।",
         mapPaste: "📋 चिपकाएँ", mapOpenMaps: "🗺️ Google Maps खोलें", mapOpenBtn: "📍 Google Maps में खोलें", mapWorkerBtn: "📍 कारीगर की लोकेशन (Google Maps)",
         mapBad: "सही Google Maps लिंक चिपकाइए", mapPasteFail: "चिपकाने की इजाज़त नहीं मिली, लिंक खुद चिपकाइए", mapSave: "💾 लोकेशन सेव करें", mapRemove: "🗑️ हटाएँ",
         mapSaved: "लोकेशन सेव हो गई", mapRemoved: "लोकेशन हटा दी", mapMyTitle: "📍 मेरी लाइव लोकेशन",
@@ -1640,7 +1642,9 @@ textarea.pf-input.pf-about { min-height:110px; }
         obCustTitle: "What work do you want done?", obCustSub: "Write your work here, e.g. I need a mason to lay tiles at home",
         obNext: "Continue →", obErrNeed: "Please write your work first", needLabel: "Your work",
         obWProfTitle: "Write your details", obWProfSub: "Customers will see this", wfName: "Your name",
-        wfSkill: "🔍 What work do you know? Type to search or pick below", jfMap: "📍 Google Maps link of the place (optional)", jfMapHow: "Open Google Maps, pick your place → Share → Copy link, then paste it here.",
+        wfSkill: "🔍 What work do you know? Type to search or pick below", mapCustTitle: "📍 Location of my home / work place", mapCustHint: "Google Maps → Share → Copy link, then paste here. When you call a worker you can send it to them on WhatsApp.",
+        mapSendWa: "📍 Send my location on WhatsApp", mapAddMine: "📍 Add my location", mapWaMsg: "Hello, this is the location of my work place:",
+        jfMap: "📍 Google Maps link of the place (optional)", jfMapHow: "Open Google Maps, pick your place → Share → Copy link, then paste it here.",
         mapPaste: "📋 Paste", mapOpenMaps: "🗺️ Open Google Maps", mapOpenBtn: "📍 Open in Google Maps", mapWorkerBtn: "📍 Worker's location (Google Maps)",
         mapBad: "Paste a valid Google Maps link", mapPasteFail: "Paste permission denied, paste the link manually", mapSave: "💾 Save location", mapRemove: "🗑️ Remove",
         mapSaved: "Location saved", mapRemoved: "Location removed", mapMyTitle: "📍 My live location",
@@ -2584,6 +2588,9 @@ textarea.pf-input.pf-about { min-height:110px; }
           ${worker.about ? `<div style="margin-top:8px; font-size:13px; line-height:1.5; white-space:pre-wrap;">${escapeHtml(String(worker.about))}</div>` : ""}
         </div>
         ${cleanMapLink(worker.mapLink) ? `<a class="job-btn map" style="margin-top:10px;" href="${escapeHtml(cleanMapLink(worker.mapLink))}" target="_blank" rel="noopener">${escapeHtml(t("mapWorkerBtn"))}</a>` : ""}
+        ${(cloud.s && worker.id !== cloud.s.uid) ? (cleanMapLink(Storage.get(profileKey(), {}).mapLink)
+          ? `<a class="job-btn map" style="margin-top:10px;" target="_blank" rel="noopener" href="https://wa.me/91${digits}?text=${encodeURIComponent(t("mapWaMsg") + " " + cleanMapLink(Storage.get(profileKey(), {}).mapLink))}">${escapeHtml(t("mapSendWa"))}</a>`
+          : `<button type="button" class="job-btn map" style="margin-top:10px;" data-gotoprofile="1">${escapeHtml(t("mapAddMine"))}</button>`) : ""}
         ${(cloud.s && worker.id !== cloud.s.uid) ? `<div class="rate-row"><span class="rate-l">${escapeHtml(t("rateTitle"))}</span>${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="rate-btn${worker.myRate >= n ? " on" : ""}" data-rate="${n}" data-wid="${escapeHtml(String(worker.id))}">★</button>`).join("")}</div>${worker.rCount ? `<div class="rate-l">⭐ ${worker.rAvg.toFixed(1)} (${worker.rCount})</div>` : ""}` : ""}
         ${contactActionsHtml}
         <div class="modal-actions">
@@ -2877,9 +2884,9 @@ textarea.pf-input.pf-about { min-height:110px; }
           <button type="button" class="btn btn-primary btn-block" id="pf-save" style="margin-top:12px;">${escapeHtml(t("profileSave"))}</button>
         </div>
         ${role === "worker" ? `<div class="card"><button type="button" class="job-btn${isOnline ? " on" : ""}" id="pf-online">${escapeHtml(t(isOnline ? "onlineOn" : "onlineOff"))}</button></div>` : ""}
-        ${role === "worker" ? `<div class="card">
-          <div style="font-weight:800; margin-bottom:4px;">${escapeHtml(t("mapMyTitle"))}</div>
-          <div class="map-how">${escapeHtml(t("mapMyHint"))}</div>
+        ${(role === "worker" || role === "customer") ? `<div class="card">
+          <div style="font-weight:800; margin-bottom:4px;">${escapeHtml(t(role === "customer" ? "mapCustTitle" : "mapMyTitle"))}</div>
+          <div class="map-how">${escapeHtml(t(role === "customer" ? "mapCustHint" : "mapMyHint"))}</div>
           <input class="pf-input" id="pf-map" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="${escapeHtml(p.mapLink || "")}">
           <div class="map-row"><button type="button" class="map-btn" id="pf-map-paste">${escapeHtml(t("mapPaste"))}</button><button type="button" class="map-btn" id="pf-map-open">${escapeHtml(t("mapOpenMaps"))}</button></div>
           <div class="map-row"><button type="button" class="map-btn save" id="pf-map-save">${escapeHtml(t("mapSave"))}</button>${p.mapLink ? `<button type="button" class="map-btn" id="pf-map-clear">${escapeHtml(t("mapRemove"))}</button>` : ""}</div>
@@ -2991,6 +2998,12 @@ textarea.pf-input.pf-about { min-height:110px; }
       Storage.set(profileKey(), cur);
       syncWorkerRecord();
       showToast(t("profileSaved"));
+    });
+
+    document.getElementById("worker-modal-content").addEventListener("click", (e) => {
+      if (!e.target.closest("[data-gotoprofile]")) return;
+      workerModal.classList.remove("open");
+      switchScreen("profile");
     });
 
     document.getElementById("worker-modal-content").addEventListener("click", async (e) => {
